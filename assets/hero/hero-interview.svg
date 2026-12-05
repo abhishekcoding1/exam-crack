@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 10 460 380" fill="none">
+  <defs>
+    <style>
+      @keyframes interviewFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      @keyframes candidateNod{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+      @keyframes interviewerNod{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+      @keyframes bubblePop{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.035);opacity:1}}
+      @keyframes talkPulse{0%,100%{opacity:.48;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+      @keyframes badgePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.82}}
+      .interview-scene{animation:interviewFloat 5.8s ease-in-out infinite}
+      .candidate{transform-box:fill-box;transform-origin:center bottom;animation:candidateNod 3.8s ease-in-out infinite}
+      .interviewer{transform-box:fill-box;transform-origin:center bottom;animation:interviewerNod 4.2s ease-in-out infinite}
+      .prompt-bubble{transform-box:fill-box;transform-origin:center;animation:bubblePop 3.6s ease-in-out infinite}
+      .answer-bubble{transform-box:fill-box;transform-origin:center;animation:bubblePop 3.6s ease-in-out infinite;animation-delay:-1.8s}
+      .talk-pulse{transform-box:fill-box;transform-origin:center;animation:talkPulse 1.8s ease-in-out infinite}
+      .confidence-badge{transform-box:fill-box;transform-origin:center;animation:badgePulse 3s ease-in-out infinite}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    </style>
+    <linearGradient id="interviewPanel" x1="84" y1="35" x2="428" y2="349" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#293644"/>
+      <stop offset="1" stop-color="#151c25"/>
+    </linearGradient>
+    <linearGradient id="candidateJacket" x1="148" y1="196" x2="232" y2="304" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5E6E5"/>
+      <stop offset="1" stop-color="#4F9B9E"/>
+    </linearGradient>
+    <linearGradient id="interviewerJacket" x1="299" y1="197" x2="387" y2="303" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9A8F5"/>
+      <stop offset="1" stop-color="#7364B2"/>
+    </linearGradient>
+    <radialGradient id="sceneGlow" cx="0" cy="0" r="1" gradientTransform="matrix(0 178 -215 0 260 155)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C7E82" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#24313D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="panelShadow" x="30" y="12" width="460" height="374" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="blur"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g class="interview-scene">
+    <g filter="url(#panelShadow)">
+      <rect x="57" y="35" width="406" height="310" rx="24" fill="url(#interviewPanel)" stroke="#526172"/>
+      <rect x="58" y="36" width="404" height="309" rx="23" fill="url(#sceneGlow)"/>
+      <circle cx="86" cy="61" r="4" fill="#D7FA79"/>
+      <text x="100" y="64" fill="#A5E6E5" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">INTERVIEW PRACTICE</text>
+      <rect x="78" y="78" width="364" height="1" fill="#3A4654"/>
+    </g>
+
+    <g class="prompt-bubble">
+      <rect x="80" y="94" width="187" height="41" rx="12" fill="#202B36" stroke="#526172"/>
+      <path d="m105 135-7 9 18-9" fill="#202B36" stroke="#526172" stroke-linejoin="round"/>
+      <circle cx="96" cy="109" r="3" fill="#D7FA79"/>
+      <text x="106" y="112" fill="#E8EDF2" font-family="Arial,sans-serif" font-size="8" font-weight="700">TELL ME ABOUT YOURSELF</text>
+      <path d="M96 122h119" stroke="#778493" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="answer-bubble">
+      <rect x="282" y="112" width="151" height="42" rx="12" fill="#253322" stroke="#718447"/>
+      <path d="m405 154 7 9-18-9" fill="#253322" stroke="#718447" stroke-linejoin="round"/>
+      <circle cx="298" cy="127" r="3" fill="#A5E6E5"/>
+      <text x="308" y="130" fill="#E8EDF2" font-family="Arial,sans-serif" font-size="8" font-weight="700">I LED A TEAM OF FOUR...</text>
+      <path d="M298 140h99" stroke="#A8D94C" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <path d="M147 205v67m226-67v67" stroke="#43515F" stroke-width="10" stroke-linecap="round"/>
+    <path d="M135 274h48m194 0h48" stroke="#586777" stroke-width="6" stroke-linecap="round"/>
+    <g class="candidate">
+      <path d="M149 226c4-25 21-39 43-39 23 0 41 16 44 42l5 39h-96l4-42Z" fill="url(#candidateJacket)"/>
+      <path d="M177 190h29l-4 39h-22l-3-39Z" fill="#E7FF9A"/>
+      <path d="M186 171c-17 0-29-13-29-30v-13c0-18 12-30 30-30 18 0 30 12 30 30v13c0 17-13 30-31 30Z" fill="#C98D69"/>
+      <path d="M157 135c-4-25 9-44 32-44 19 0 32 12 35 31-10-4-17-10-21-17-8 12-23 18-46 17v13Z" fill="#202630"/>
+      <circle cx="176" cy="136" r="2" fill="#27242A"/>
+      <circle cx="197" cy="136" r="2" fill="#27242A"/>
+      <path d="M179 149c4 3 9 3 13 0" stroke="#8B574B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M155 218c-10 5-18 16-22 29l-5 15c-2 7 2 13 9 15 6 2 13-1 16-7l12-24m72-24c10 5 16 16 19 28l5 16c2 6-2 12-8 14-7 2-13-1-16-7l-10-23" fill="#C98D69"/>
+    </g>
+    <g class="interviewer">
+      <path d="M299 227c3-24 20-40 43-40 22 0 39 15 43 40l5 42h-96l5-42Z" fill="url(#interviewerJacket)"/>
+      <path d="M327 191h30l-5 38h-21l-4-38Z" fill="#E8EDF2"/>
+      <path d="M337 171c-17 0-29-13-29-30v-12c0-18 12-30 30-30 18 0 30 12 30 30v13c0 17-13 29-31 29Z" fill="#D9A77F"/>
+      <path d="M307 127c0-21 13-36 33-36 18 0 31 12 33 32-8-4-14-10-17-17-8 10-24 16-49 14v7Z" fill="#382F43"/>
+      <path d="M308 128c-5 11-2 31 8 41l-7 5c-13-10-18-34-12-48l11 2Zm60 0c5 11 2 31-8 41l7 5c13-10 18-34 12-48l-11 2Z" fill="#382F43"/>
+      <circle cx="326" cy="136" r="2" fill="#27242A"/>
+      <circle cx="348" cy="136" r="2" fill="#27242A"/>
+      <path d="M329 149c4 3 9 3 13 0" stroke="#8B574B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M307 218c-10 5-16 16-19 28l-5 16c-2 6 2 12 8 14 7 2 13-1 16-7l10-23m73-28c10 5 18 16 22 29l5 15c2 7-2 13-9 15-6 2-13-1-16-7l-12-24" fill="#D9A77F"/>
+    </g>
+
+    <path d="M134 286h253l-14 20H148l-14-20Z" fill="#344352" stroke="#5B6B7C"/>
+    <path d="M172 307v13m177-13v13" stroke="#586777" stroke-width="7" stroke-linecap="round"/>
+    <rect x="231" y="268" width="58" height="39" rx="5" fill="#1B232D" stroke="#596879"/>
+    <path d="M239 278h41m-41 7h30m-30 7h35" stroke="#A5E6E5" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M245 260v-8m13 8v-13m13 13v-6" stroke="#D7FA79" stroke-width="3" stroke-linecap="round"/>
+    <circle class="talk-pulse" cx="245" cy="247" r="3" fill="#D7FA79"/>
+    <circle class="talk-pulse" cx="258" cy="242" r="3" fill="#A5E6E5" style="animation-delay:.3s"/>
+    <circle class="talk-pulse" cx="271" cy="249" r="3" fill="#D7FA79" style="animation-delay:.6s"/>
+
+    <g class="confidence-badge">
+      <circle cx="425" cy="190" r="22" fill="#D7FA79"/>
+      <path d="m415 190 7 7 14-15" stroke="#182111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M101 191h16m-8-8v16" stroke="#A5E6E5" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="409" cy="275" r="5" fill="#A5E6E5"/>
+    <path d="M404 91h15m-7.5-7.5v15" stroke="#D7FA79" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

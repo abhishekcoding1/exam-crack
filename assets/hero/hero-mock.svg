@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="35 15 450 370" fill="none">
+  <defs>
+    <style>
+      @keyframes mockPanelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      @keyframes timerTurn{to{transform:rotate(360deg)}}
+      @keyframes timerGlow{0%,100%{opacity:.68}50%{opacity:1}}
+      @keyframes mockProgress{0%,100%{transform:scaleX(.55)}55%{transform:scaleX(1)}}
+      @keyframes answerGlow{0%,100%{opacity:.72}50%{opacity:1}}
+      @keyframes mockBubble{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.05)}}
+      @keyframes mockSparkle{0%,100%{opacity:.5;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+      .mock-panel{animation:mockPanelFloat 5.8s ease-in-out infinite}
+      .timer-arc,.clock-hands{transform-origin:366px 155px;animation:timerTurn 24s linear infinite}
+      .timer-readout{animation:timerGlow 2.8s ease-in-out infinite}
+      .mock-progress-fill{transform-box:fill-box;transform-origin:left center;animation:mockProgress 4s ease-in-out infinite}
+      .selected-answer{animation:answerGlow 2.7s ease-in-out infinite}
+      .mock-check{transform-box:fill-box;transform-origin:center;animation:mockBubble 3.2s ease-in-out infinite}
+      .mock-sparkle{transform-box:fill-box;transform-origin:center;animation:mockSparkle 2.8s ease-in-out infinite}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    </style>
+    <linearGradient id="card" x1="112" y1="53" x2="412" y2="335" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#293644"/>
+      <stop offset="1" stop-color="#151c25"/>
+    </linearGradient>
+    <linearGradient id="dial" x1="330" y1="86" x2="422" y2="178" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7FF9A"/>
+      <stop offset="1" stop-color="#A8D94C"/>
+    </linearGradient>
+  </defs>
+  <g class="mock-panel">
+    <rect x="101" y="69" width="318" height="252" rx="22" fill="url(#card)" stroke="#526172"/>
+    <circle cx="130" cy="93" r="4" fill="#D7FA79"/>
+    <text x="144" y="97" fill="#A5E6E5" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">TIMED MOCK</text>
+    <rect x="124" y="113" width="270" height="1" fill="#3A4654"/>
+    <text x="126" y="144" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">TIME REMAINING</text>
+    <text class="timer-readout" x="124" y="187" fill="#F5F7FA" font-family="Arial,sans-serif" font-size="40" font-weight="700" letter-spacing="-2">09:42</text>
+    <circle cx="366" cy="155" r="37" stroke="#3B4856" stroke-width="8"/>
+    <path class="timer-arc" d="M366 118a37 37 0 0 1 36 29" stroke="url(#dial)" stroke-width="8" stroke-linecap="round"/>
+    <path class="clock-hands" d="M366 134v22l15 9" stroke="#D7FA79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="126" y="211" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">QUESTION 04 <tspan fill="#647181">/ 10</tspan></text>
+    <rect x="126" y="222" width="265" height="6" rx="3" fill="#35414F"/>
+    <rect class="mock-progress-fill" x="126" y="222" width="106" height="6" rx="3" fill="#A5E6E5"/>
+    <rect x="126" y="246" width="265" height="23" rx="7" fill="#1B232D" stroke="#374351"/>
+    <circle cx="141" cy="257.5" r="6" fill="#2A3542"/>
+    <text x="139" y="260" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="7" font-weight="700">A</text>
+    <path d="M157 257h87" stroke="#778493" stroke-width="4" stroke-linecap="round"/>
+    <rect class="selected-answer" x="126" y="277" width="265" height="23" rx="7" fill="#243021" stroke="#718447"/>
+    <circle cx="141" cy="288.5" r="6" fill="#D7FA79"/>
+    <text x="139" y="291" fill="#182111" font-family="Arial,sans-serif" font-size="7" font-weight="700">B</text>
+    <path d="M157 288h123" stroke="#D7FA79" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g class="mock-check">
+  <circle cx="433" cy="232" r="20" fill="#A5E6E5"/>
+  <path d="m425 232 6 6 11-13" stroke="#172125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle class="mock-sparkle" cx="84" cy="157" r="7" fill="#D7FA79"/>
+  <g class="mock-sparkle">
+  <path d="M88 287h18m-9-9v18" stroke="#A5E6E5" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

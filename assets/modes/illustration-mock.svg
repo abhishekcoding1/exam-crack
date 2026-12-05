@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+  <defs>
+    <linearGradient id="screen" x1="105" y1="45" x2="422" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#293948"/>
+      <stop offset="1" stop-color="#151C25"/>
+    </linearGradient>
+    <linearGradient id="timer" x1="344" y1="96" x2="411" y2="174" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7FF9A"/>
+      <stop offset="1" stop-color="#A8D94C"/>
+    </linearGradient>
+    <filter id="shadow" x="54" y="12" width="412" height="320" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="blur"/>
+      <feOffset dy="10"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="260" cy="170" r="132" fill="#D7FA79" fill-opacity=".035"/>
+  <circle cx="260" cy="170" r="108" stroke="#D7FA79" stroke-opacity=".14" stroke-dasharray="3 9"/>
+  <g filter="url(#shadow)">
+    <rect x="100" y="49" width="320" height="247" rx="20" fill="url(#screen)" stroke="#526172"/>
+    <circle cx="126" cy="68" r="3" fill="#D7FA79"/>
+    <text x="140" y="72" fill="#A5E6E5" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">MOCK TEST · LIVE PREVIEW</text>
+    <path d="M123 89h274" stroke="#465564"/>
+    <text x="126" y="115" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">TIME LEFT</text>
+    <text x="124" y="157" fill="#F5F7FA" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="-1.5">08:42</text>
+    <circle cx="366" cy="132" r="35" stroke="#3B4856" stroke-width="7"/>
+    <path d="M366 97a35 35 0 1 1-31 18" stroke="url(#timer)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M366 111v22l14 8" stroke="#D7FA79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="126" y="181" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">QUESTION 04 <tspan fill="#647181">/ 10</tspan></text>
+    <rect x="126" y="192" width="266" height="6" rx="3" fill="#35414F"/>
+    <rect x="126" y="192" width="108" height="6" rx="3" fill="#A5E6E5"/>
+    <rect x="126" y="211" width="266" height="26" rx="8" fill="#202A34" stroke="#3B4957"/>
+    <circle cx="144" cy="224" r="7" fill="#303B48"/>
+    <text x="141" y="227" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="7" font-weight="700">A</text>
+    <path d="M161 224h101" stroke="#778493" stroke-width="4" stroke-linecap="round"/>
+    <rect x="126" y="245" width="266" height="26" rx="8" fill="#263323" stroke="#738746"/>
+    <circle cx="144" cy="258" r="7" fill="#D7FA79"/>
+    <text x="141" y="261" fill="#182111" font-family="Arial,sans-serif" font-size="7" font-weight="700">B</text>
+    <path d="M161 258h142" stroke="#D7FA79" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle cx="430" cy="220" r="20" fill="#A5E6E5"/>
+  <path d="m422 220 6 6 11-13" stroke="#172125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="83" cy="148" r="7" fill="#D7FA79"/>
+  <path d="M91 275h18m-9-9v18" stroke="#A5E6E5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

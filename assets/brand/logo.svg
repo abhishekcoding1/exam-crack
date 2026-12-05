@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="examCrackMarkTitle">
+  <title id="examCrackMarkTitle">Exam Crack</title>
+  <!-- Rising arrow: dark outline first, lime stroke on top -->
+  <path d="M20 82C22 112 72 112 88 72C95 55 99 41 102 28" fill="none" stroke="#0d1117" stroke-width="16" stroke-linecap="round"/>
+  <!-- Answer sheet -->
+  <g transform="rotate(-7 62 70)">
+    <rect x="34" y="34" width="58" height="72" rx="8" fill="#eef2f6" stroke="#0d1117" stroke-width="4"/>
+    <rect x="42" y="50" width="15" height="15" rx="3.5" fill="#1d2430"/>
+    <path d="M45.5 57.5l3.5 3.5 5.5-7" fill="none" stroke="#d7fa79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="62" y="51.5" width="22" height="5" rx="2.5" fill="#9aa6b5"/>
+    <rect x="62" y="59" width="15" height="4" rx="2" fill="#c3ccd6"/>
+    <rect x="42" y="72" width="15" height="15" rx="3.5" fill="#1d2430"/>
+    <path d="M45.5 79.5l3.5 3.5 5.5-7" fill="none" stroke="#d7fa79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="62" y="73.5" width="22" height="5" rx="2.5" fill="#9aa6b5"/>
+    <rect x="62" y="81" width="15" height="4" rx="2" fill="#c3ccd6"/>
+    <rect x="42" y="95" width="38" height="4" rx="2" fill="#c3ccd6"/>
+  </g>
+  <path d="M20 82C22 112 72 112 88 72C95 55 99 41 102 28" fill="none" stroke="#d7fa79" stroke-width="8" stroke-linecap="round"/>
+  <path d="M90 30L109 12L111 38Z" fill="#d7fa79" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Graduation cap -->
+  <path d="M28 33v13c0 9 42 9 42 0V33L49 42Z" fill="#1d2430" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M8 28L49 11L90 28L49 45Z" fill="#2c3547" stroke="#0d1117" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M20 27L49 15L62 20.5" fill="none" stroke="#3d4860" stroke-width="3" stroke-linecap="round"/>
+  <path d="M49 28L22 34V52" fill="none" stroke="#d7fa79" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="28" r="4" fill="#d7fa79" stroke="#0d1117" stroke-width="2"/>
+  <path d="M17 51h10l2.5 13h-15Z" fill="#d7fa79" stroke="#0d1117" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

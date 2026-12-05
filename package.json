@@ -1,0 +1,19 @@
+{
+  "name": "exam-crack",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server/server.js",
+    "sync": "node server/server.js --sync-once",
+    "admin:password": "node server/admin-password.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.26.1",
+    "nodemailer": "^6.10.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

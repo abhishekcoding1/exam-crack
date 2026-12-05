@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+  <defs>
+    <linearGradient id="room" x1="92" y1="34" x2="433" y2="306" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#293948"/>
+      <stop offset="1" stop-color="#151C25"/>
+    </linearGradient>
+    <linearGradient id="jacketLeft" x1="138" y1="189" x2="245" y2="299" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5E6E5"/>
+      <stop offset="1" stop-color="#4C9D9F"/>
+    </linearGradient>
+    <linearGradient id="jacketRight" x1="289" y1="189" x2="392" y2="299" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7FA79"/>
+      <stop offset="1" stop-color="#91B84B"/>
+    </linearGradient>
+    <filter id="shadow" x="44" y="12" width="432" height="320" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="blur"/>
+      <feOffset dy="10"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="260" cy="170" r="132" fill="#A5E6E5" fill-opacity=".035"/>
+  <circle cx="260" cy="170" r="108" stroke="#A5E6E5" stroke-opacity=".14" stroke-dasharray="3 9"/>
+  <g filter="url(#shadow)">
+    <rect x="93" y="46" width="334" height="249" rx="20" fill="url(#room)" stroke="#526172"/>
+    <circle cx="119" cy="66" r="3" fill="#D7FA79"/>
+    <text x="133" y="70" fill="#A5E6E5" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">INTERVIEW PRACTICE</text>
+    <path d="M116 88h288" stroke="#465564"/>
+    <path d="M126 124c0-14 11-25 25-25h95c14 0 25 11 25 25v24c0 14-11 25-25 25h-51l-25 18 5-18h-24c-14 0-25-11-25-25v-24Z" fill="#202A34" stroke="#516171"/>
+    <text x="147" y="125" fill="#D7FA79" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing=".8">TELL ME ABOUT YOURSELF</text>
+    <path d="M147 139h75m-75 9h52" stroke="#8A98A7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M270 191c0-12 10-22 22-22h77c12 0 22 10 22 22v20c0 12-10 22-22 22h-16l5 16-23-16h-43c-12 0-22-10-22-22v-20Z" fill="#263323" stroke="#718447"/>
+    <text x="289" y="194" fill="#D7FA79" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing=".7">I'M PROUD OF A PROJECT</text>
+    <path d="M289 207h66m-66 8h42" stroke="#A7B497" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="175" cy="229" r="21" fill="#D6A27B"/>
+    <path d="M154 229c-2-22 10-36 25-36 13 0 22 10 24 24-9-2-16-8-20-14-5 8-15 13-29 13v13Z" fill="#202630"/>
+    <path d="M135 291c2-31 18-48 40-48s38 17 40 48h-80Z" fill="url(#jacketLeft)"/>
+    <path d="m164 251 11 17 10-17m-11 17v18" stroke="#E8F2ED" stroke-width="2"/>
+    <circle cx="343" cy="256" r="19" fill="#DCA77F"/>
+    <path d="M324 255c-1-20 9-33 23-33 13 0 22 10 23 23-8-2-14-7-18-13-5 7-14 11-27 11v12Z" fill="#34313A"/>
+    <path d="M307 292c2-27 16-42 36-42s34 15 36 42h-72Z" fill="url(#jacketRight)"/>
+    <path d="m331 255 12 16 11-16m-11 16v18" stroke="#263323" stroke-width="2"/>
+  </g>
+  <circle cx="402" cy="108" r="20" fill="#D7FA79"/>
+  <path d="m393 108 6 6 12-14" stroke="#182111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="82" cy="207" r="7" fill="#A5E6E5"/>
+  <path d="M421 255h16m-8-8v16" stroke="#A5E6E5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

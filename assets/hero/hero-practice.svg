@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" fill="none">
+  <defs>
+    <style>
+      @keyframes practiceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      @keyframes ringTurn{to{transform:rotate(360deg)}}
+      @keyframes skillGrow{0%,100%{transform:scaleX(.78)}55%{transform:scaleX(1)}}
+      @keyframes chartDraw{0%{stroke-dashoffset:500;opacity:.35}65%,100%{stroke-dashoffset:0;opacity:1}}
+      @keyframes checkPulse{0%,100%{opacity:.78}50%{opacity:1}}
+      @keyframes practiceSparkle{0%,100%{opacity:.5;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+      .practice-panel{animation:practiceFloat 5.6s ease-in-out infinite}
+      .practice-ring{transform-origin:367px 151px;animation:ringTurn 14s linear infinite}
+      .skill-fill{transform-box:fill-box;transform-origin:left center;animation:skillGrow 4.2s ease-in-out infinite}
+      .skill-fill-two{animation-delay:-2.1s}
+      .chart-bars,.chart-trend{stroke-dasharray:500;stroke-dashoffset:500;animation:chartDraw 5.2s ease-in-out infinite}
+      .chart-trend{animation-delay:.45s}
+      .practice-check{animation:checkPulse 2.8s ease-in-out infinite}
+      .practice-sparkle{transform-box:fill-box;transform-origin:center;animation:practiceSparkle 2.8s ease-in-out infinite}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    </style>
+    <linearGradient id="panel" x1="109" y1="62" x2="406" y2="318" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#293644"/>
+      <stop offset="1" stop-color="#151c25"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="337" y1="121" x2="391" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7FF9A"/>
+      <stop offset="1" stop-color="#A8D94C"/>
+    </linearGradient>
+  </defs>
+  <g class="practice-panel">
+    <rect x="101" y="73" width="318" height="246" rx="22" fill="url(#panel)" stroke="#526172"/>
+    <path d="M124 97h202" stroke="#586777" stroke-width="1"/>
+    <circle cx="128" cy="87" r="3" fill="#D7FA79"/>
+    <text x="143" y="91" fill="#A5E6E5" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">PRACTICE OVERVIEW</text>
+    <text x="126" y="127" fill="#F5F7FA" font-family="Arial,sans-serif" font-size="13" font-weight="700">Weekly progress</text>
+    <circle cx="367" cy="151" r="33" stroke="#3B4856" stroke-width="8"/>
+    <path class="practice-ring" d="M367 118a33 33 0 1 1-30.5 45.6" stroke="url(#ring)" stroke-width="8" stroke-linecap="round"/>
+    <text x="349" y="155" fill="#D7FA79" font-family="Arial,sans-serif" font-size="15" font-weight="700">92%</text>
+    <text x="126" y="153" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="9">Questions answered</text>
+    <rect x="126" y="174" width="265" height="1" fill="#374351"/>
+    <circle class="practice-check" cx="135" cy="198" r="10" fill="#293A2A"/>
+    <path d="m131 198 3 3 6-7" stroke="#D7FA79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="154" y="196" fill="#E8EDF2" font-family="Arial,sans-serif" font-size="10" font-weight="700">Quantitative Aptitude</text>
+    <rect x="154" y="203" width="160" height="5" rx="2.5" fill="#384452"/>
+    <rect class="skill-fill" x="154" y="203" width="132" height="5" rx="2.5" fill="#A5E6E5"/>
+    <text x="353" y="203" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="9">82%</text>
+    <circle class="practice-check" cx="135" cy="238" r="10" fill="#293A2A"/>
+    <path d="m131 238 3 3 6-7" stroke="#D7FA79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="154" y="236" fill="#E8EDF2" font-family="Arial,sans-serif" font-size="10" font-weight="700">Reasoning</text>
+    <rect x="154" y="243" width="160" height="5" rx="2.5" fill="#384452"/>
+    <rect class="skill-fill skill-fill-two" x="154" y="243" width="112" height="5" rx="2.5" fill="#D7FA79"/>
+    <text x="353" y="243" fill="#AAB4C3" font-family="Arial,sans-serif" font-size="9">70%</text>
+    <path d="M126 277h266" stroke="#374351"/>
+    <path class="chart-bars" d="M137 300v-8m19 8v-15m19 15v-11m19 11v-22m19 22v-16m19 16v-28m19 28v-18m19 18v-24m19 24v-14m19 14v-20m19 20v-30m19 30v-25" stroke="#A5E6E5" stroke-width="5" stroke-linecap="round"/>
+    <path class="chart-trend" d="m131 281 24-9 20 4 20-16 20 5 19-16 20 7 19-14 20 5 20-12 20 8 24-20" stroke="#D7FA79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle class="practice-sparkle" cx="435" cy="106" r="24" fill="#D7FA79"/>
+  <path d="m426 106 6 6 13-14" stroke="#182111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="practice-sparkle" cx="83" cy="235" r="7" fill="#A5E6E5"/>
+  <g class="practice-sparkle">
+  <path d="M91 125h16m-8-8v16" stroke="#D7FA79" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

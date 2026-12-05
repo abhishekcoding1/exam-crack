@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" fill="none">
+  <defs>
+    <style>
+      @keyframes panelDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      @keyframes learnerSway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-.35deg)}}
+      @keyframes confidencePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.07);opacity:.84}}
+      @keyframes studySparkle{0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+      @keyframes progressGlow{0%,100%{opacity:.65}50%{opacity:1}}
+      .study-panel{animation:panelDrift 5.8s ease-in-out infinite}
+      .study-learner{transform-box:fill-box;transform-origin:center bottom;animation:learnerSway 4.2s ease-in-out infinite}
+      .confidence-check{transform-box:fill-box;transform-origin:center;animation:confidencePulse 3.2s ease-in-out infinite}
+      .study-sparkle{transform-box:fill-box;transform-origin:center;animation:studySparkle 2.8s ease-in-out infinite}
+      .progress-glow{animation:progressGlow 2.6s ease-in-out infinite}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    </style>
+    <linearGradient id="card" x1="95" y1="40" x2="412" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#273443"/>
+      <stop offset="1" stop-color="#151c25"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="170" y1="160" x2="325" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7ff9a"/>
+      <stop offset="1" stop-color="#a8d94c"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="217" y1="193" x2="324" y2="302" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a5e6e5"/>
+      <stop offset="1" stop-color="#4ca5a5"/>
+    </linearGradient>
+    <filter id="shadow" x="48" y="12" width="424" height="370" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feGaussianBlur in="BackgroundImageFix" stdDeviation="12"/>
+      <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="12"/>
+      <feGaussianBlur stdDeviation="12"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+      <feBlend in2="effect1_backgroundBlur" result="effect2_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect2_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <g class="study-panel" filter="url(#shadow)">
+    <path d="M142 92c0-9 7-16 16-16h206c9 0 16 7 16 16v157c0 9-7 16-16 16H158c-9 0-16-7-16-16V92Z" fill="url(#card)" stroke="#526172"/>
+    <path d="M166 107h190v120H166z" fill="#111820" stroke="#394655"/>
+    <path class="progress-glow" d="M186 128h80" stroke="#A5E6E5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M186 146h137" stroke="#687686" stroke-width="4" stroke-linecap="round"/>
+    <path d="M186 164h104" stroke="#687686" stroke-width="4" stroke-linecap="round"/>
+    <rect x="186" y="184" width="14" height="14" rx="4" fill="#D7FA79"/>
+    <path d="m190 191 3 3 5-6" stroke="#182111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210 191h98" stroke="#9AA7B5" stroke-width="4" stroke-linecap="round"/>
+    <rect x="186" y="205" width="14" height="14" rx="4" fill="#283443" stroke="#708092"/>
+    <path d="M210 212h74" stroke="#687686" stroke-width="4" stroke-linecap="round"/>
+    <path d="M157 267h217l-17 13H174l-17-13Z" fill="#354454"/>
+    <path d="M250 267v18" stroke="#5B6B7C" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="study-learner">
+    <path d="M106 290h310c9 0 16 7 16 16v10H90v-10c0-9 7-16 16-16Z" fill="#293644" stroke="#536170"/>
+    <path d="M135 316v31m256-31v31" stroke="#596879" stroke-width="7" stroke-linecap="round"/>
+    <path d="M112 348h58m187 0h58" stroke="#596879" stroke-width="7" stroke-linecap="round"/>
+    <path d="M210 201c-9 2-17 11-21 22l-17 50c-3 9 2 17 11 19 8 2 16-2 19-10l17-38" fill="#D19A73"/>
+    <path d="M243 184c-17 0-31 12-36 29l-17 64h116l-10-66c-3-16-16-27-33-27h-20Z" fill="url(#shirt)"/>
+    <path d="M252 173c-20 0-34-16-34-36V111c0-21 15-37 36-37 21 0 36 16 36 37v26c0 20-16 36-38 36Z" fill="#DCA77F"/>
+    <path d="M217 126c-4-31 14-54 42-54 21 0 38 14 42 36-10-4-20-10-26-18-9 13-27 21-58 21v15Z" fill="#202630"/>
+    <path d="M246 139c3 2 7 2 10 0" stroke="#8B574B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="240" cy="126" r="2.5" fill="#27242A"/>
+    <circle cx="265" cy="126" r="2.5" fill="#27242A"/>
+    <path d="M274 199c13 4 22 17 26 31l11 30c3 8-1 16-9 19-8 3-16-1-20-9l-13-28" fill="#DCA77F"/>
+    <path d="M293 252h40l-5 30h-42l7-30Z" fill="#D7FA79"/>
+    <path d="M297 260h26m-27 8h20m-21 8h14" stroke="#4F6731" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M204 292h105l-16 18h-92l3-18Z" fill="#202934" stroke="#647284"/>
+    <path d="M215 293c14-7 29-8 42-3 11 4 21 4 33-1l6 17c-13 6-26 7-39 2-12-5-26-4-39 2l-3-17Z" fill="url(#lime)" stroke="#DFFB9A"/>
+    <path d="M249 293v18" stroke="#849E53" stroke-width="2"/>
+  </g>
+  <g>
+    <g class="confidence-check">
+    <circle cx="383" cy="88" r="31" fill="#D7FA79"/>
+    <path d="m369 88 9 9 19-20" stroke="#182111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle class="study-sparkle" cx="129" cy="166" r="7" fill="#A5E6E5"/>
+    <circle class="study-sparkle" cx="400" cy="223" r="5" fill="#D7FA79"/>
+    <g class="study-sparkle">
+    <path d="M104 117h17m-8.5-8.5v17" stroke="#A5E6E5" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
