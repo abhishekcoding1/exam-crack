@@ -983,8 +983,11 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,select:focus-visible,
 .newsletter-field-label{color:#dbe3eb;font-size:.7rem;font-weight:750}
 .footer-brand .brand{width:max-content;margin-bottom:12px}
 .footer-brand p{max-width:370px;margin:0 0 16px;font-size:.88rem}
-.footer-note{display:inline-flex;align-items:center;gap:8px;color:#c5cfdb;font-size:.75rem}
-.footer-note .ui-icon{width:15px;height:15px;color:var(--lime-ink)}
+.footer-social{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.footer-social a{display:grid;width:40px;height:40px;place-items:center;border:1px solid var(--line);border-radius:12px;color:#c5cfdb;background:rgba(255,255,255,.03);transition:color .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease}
+.footer-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.footer-social a:hover{color:var(--lime-ink);border-color:rgba(215,250,121,.45);background:rgba(215,250,121,.08);transform:translateY(-1px)}
+.footer-social a:focus-visible{outline:2px solid var(--lime-ink);outline-offset:2px}
 .footer-column{display:grid;align-content:start;justify-items:start;gap:0}
 .footer-column h2{margin:5px 0 12px;color:var(--ink);font-size:.88rem;letter-spacing:0}
 .footer-column a,.footer-link,.footer-bottom a{
@@ -1475,7 +1478,7 @@ html[data-theme="light"] .choice.correct{border-color:#4c9a3f;background:#e7f6e3
 html[data-theme="light"] .choice.wrong{border-color:#d9534f;background:#fdecec}
 html[data-theme="light"] .score-index{background:#eef8d6}
 html[data-theme="light"] .site-footer{background:radial-gradient(ellipse at 12% 0,rgba(215,250,121,.18),transparent 42%),linear-gradient(180deg,#eef1ea,#f4f6f1)}
-html[data-theme="light"] .footer-note{color:var(--muted)}
+html[data-theme="light"] .footer-social a{color:var(--muted);background:var(--panel)}
 html[data-theme="light"] .footer-bottom{border-top-color:var(--line)}
 html[data-theme="light"] .site-notice{background:#e4f6f5;border-bottom-color:#b6e2e0}
 html[data-theme="light"] .site-notice.warning{background:#fdf3d7;border-bottom-color:#f0d58c;color:#5c4300}

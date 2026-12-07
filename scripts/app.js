@@ -1018,8 +1018,6 @@ async function restoreSession() {
     serverAccounts=true;
     const note=document.querySelector(".test-auth-note");
     if(note) note.textContent="Your account and study progress are saved securely to Exam Crack, so you can continue on any device.";
-    const footerNote=document.querySelector(".footer-note");
-    if(footerNote?.lastChild) footerNote.lastChild.textContent=" Progress saves automatically to your Exam Crack account.";
     if(server.authenticated) {
       startServerSession(server);
       return;
