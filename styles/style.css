@@ -223,8 +223,8 @@ nav button[aria-pressed=true]{
 .landing-benefits{padding:12px 0 56px}
 /* Latest notifications ticker (landing page) */
 .landing-notices{display:flex;align-items:center;gap:14px;margin:0 0 34px;padding:10px 12px;border:1px solid rgba(165,230,229,.2);border-radius:14px;background:linear-gradient(145deg,rgba(29,36,48,.92),rgba(17,23,31,.9))}
-.landing-notices-label{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0;padding:7px 12px;border-radius:999px;background:var(--lime);color:#101319;font-size:.64rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.landing-notices-label span{width:7px;height:7px;border-radius:50%;background:#101319;animation:notice-pulse 1.6s ease-in-out infinite}
+.landing-notices-label{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0;padding:7px 12px;border-radius:999px;background:var(--lime);color:#101319;font-size:.72rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.landing-notices-label span{width:7px;height:7px;border-radius:50%;background:#101319}
 .landing-notices-viewport{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .landing-notices-track{display:flex;width:max-content;margin:0;padding:4px 0;list-style:none;animation:notice-marquee var(--notice-duration,60s) linear infinite}
 .landing-notices:hover .landing-notices-track,.landing-notices:focus-within .landing-notices-track{animation-play-state:paused}
@@ -232,16 +232,15 @@ nav button[aria-pressed=true]{
 .landing-notices-track li::after{width:5px;height:5px;margin:0 20px;border-radius:50%;background:var(--line);content:""}
 .landing-notices-track a{display:inline-flex;align-items:baseline;gap:8px;color:var(--ink);font-size:.84rem;font-weight:650;text-decoration:none;white-space:nowrap}
 .landing-notices-track a:hover span,.landing-notices-track a:focus-visible span{color:var(--lime-ink);text-decoration:underline;text-underline-offset:3px}
-.landing-notices-track b{color:var(--lime-ink);font-size:.68rem;font-weight:850;letter-spacing:.08em}
+.landing-notices-track b{color:var(--lime-ink);font-size:.72rem;font-weight:850;letter-spacing:.08em}
 .landing-notices-track small{color:var(--muted);font-size:.74rem;font-weight:600}
 @keyframes notice-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes notice-pulse{50%{opacity:.35}}
 @media(max-width:640px){
   .landing-notices{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:26px;padding:10px}
   .landing-notices-label{align-self:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
-  .landing-notices-track,.landing-notices-label span{animation:none}
+  .landing-notices-track{animation:none}
   .landing-notices-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .landing-notices-track li[aria-hidden="true"]{display:none}
 }
