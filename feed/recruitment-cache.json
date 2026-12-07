@@ -6,45 +6,50 @@
       "site": "https://ssc.gov.in/",
       "note": "Read from the official SSC notice board.",
       "state": "ok",
-      "lastUpdated": "2026-12-07T09:08:46.234Z",
-      "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-      "error": null
+      "lastUpdated": "2026-12-07T09:49:50.930Z",
+      "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
     },
     "upsc": {
       "name": "Union Public Service Commission",
       "site": "https://www.upsc.gov.in/active-examinations/",
       "note": "Read from UPSC Active Examinations and the official advertisements feed.",
       "state": "ok",
-      "lastUpdated": "2026-12-07T09:08:46.234Z",
-      "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-      "error": null
+      "lastUpdated": "2026-12-07T09:49:50.930Z",
+      "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
     },
     "ibps": {
       "name": "Institute of Banking Personnel Selection",
       "site": "https://www.ibps.in/",
       "note": "Read from the latest notices on the official IBPS website.",
       "state": "ok",
-      "lastUpdated": "2026-12-07T09:08:46.234Z",
-      "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-      "error": null
+      "lastUpdated": "2026-12-07T09:49:50.930Z",
+      "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
     },
     "nta": {
       "name": "National Testing Agency · UGC NET",
       "site": "https://ugcnet.nta.ac.in/",
       "note": "Read from the official UGC NET website.",
       "state": "ok",
-      "lastUpdated": "2026-12-07T09:08:46.234Z",
-      "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-      "error": null
+      "lastUpdated": "2026-12-07T09:49:50.930Z",
+      "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
     },
     "mppsc": {
       "name": "Madhya Pradesh Public Service Commission",
       "site": "https://mppsc.mp.gov.in/",
       "note": "Read from the official MPPSC website.",
       "state": "ok",
-      "lastUpdated": "2026-12-07T09:08:46.234Z",
-      "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-      "error": null
+      "lastUpdated": "2026-12-07T09:49:50.930Z",
+      "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
     }
   },
   "updates": [

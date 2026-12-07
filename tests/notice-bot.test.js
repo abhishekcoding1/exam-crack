@@ -95,3 +95,30 @@ test("the public feed shows matching notices, the board's latest and the officia
   assert.equal(feed.exams["RRB NTPC"].source, null);
   assert.equal(feed.exams["RRB NTPC"].officialSite.url, "https://www.rrbapply.gov.in/");
 });
+
+test("the landing ticker lists recent and still-open notices, not old undated ones", () => {
+  const { headlines } = require("../server/recruitment");
+  let snapshot = mergeSourceResult(createEmptySnapshot(), "nta", {
+    ok: true,
+    records: [{ id: "old", title: "Information Bulletin December 2023", noticeUrl: "https://ugcnet.nta.ac.in/old.pdf", examNames: [] }]
+  }, "2026-12-01T00:00:00.000Z");
+  snapshot = mergeSourceResult(snapshot, "nta", {
+    ok: true,
+    records: [
+      { id: "old", title: "Information Bulletin December 2023", noticeUrl: "https://ugcnet.nta.ac.in/old.pdf", examNames: [] },
+      { id: "new", title: "Opening of the online portal for UGC-NET December 2026", noticeUrl: "https://ugcnet.nta.ac.in/new.pdf", examNames: [] }
+    ]
+  }, "2026-12-06T00:00:00.000Z");
+  snapshot = mergeSourceResult(snapshot, "upsc", {
+    ok: true,
+    records: [
+      { id: "open", title: "Combined Defence Services Examination (I), 2027", noticeUrl: "https://upsc.gov.in/cds.pdf", deadline: "2026-12-22", examNames: ["CDS"] },
+      { id: "stale", title: "Engineering Services (Preliminary) Examination, 2026", noticeUrl: "https://upsc.gov.in/ese.pdf", publishedAt: "2026-01-10T00:00:00.000Z", examNames: [] }
+    ]
+  }, "2026-12-06T00:00:00.000Z");
+  const titles = headlines(snapshot, new Date("2026-12-07T00:00:00.000Z")).map(item => `${item.source}: ${item.title}`);
+  assert.deepEqual(titles.sort(), [
+    "UGC NET: Opening of the online portal for UGC-NET December 2026",
+    "UPSC: Combined Defence Services Examination (I), 2027"
+  ]);
+});

@@ -455,7 +455,6 @@ const $=id=>document.getElementById(id);
 const home=$("home"), workspace=$("workspace");
 let mode="practice", filter="All", interviewFilter="All", active=null, clock=null, interviewClock=null, interviewPractice=null, interviewMock=null, modeSwitchTimer=null, questionLanguage="en";
 let records=[];
-const recruitmentRequests=new Map();
 try {
   const savedLanguage=localStorage.getItem("exammantra-question-language");
   if(questionLanguages.some(([code])=>code===savedLanguage)) questionLanguage=savedLanguage;
@@ -1562,7 +1561,6 @@ function renderRecruitmentUpdates(parent,exam) {
   const showError=()=>{
     freshness.textContent="Official notices could not be loaded right now.";
     button(footer,"Try again",()=>{
-      recruitmentRequests.delete(exam.name);
       recruitmentFeed=null;
       section.remove();
       renderRecruitmentUpdates(parent,exam);
@@ -1572,42 +1570,73 @@ function renderRecruitmentUpdates(parent,exam) {
     freshness.textContent="Open the website online to see the latest official notices.";
     return;
   }
-  let request=recruitmentRequests.get(exam.name);
-  if(!request) {
-    // The Exam Crack server answers from its live notice bot; static hosting (GitHub Pages)
-    // uses the feed file the notice bot publishes every few hours.
-    request=fetch(`api/recruitment-updates?exam=${encodeURIComponent(exam.name)}`)
-      .then(response=>{
-        if(!response.ok||!(response.headers.get("content-type")||"").includes("json")) throw new Error("No server");
-        return response.json();
-      })
-      .catch(()=>loadRecruitmentFeed().then(feed=>({...(feed.exams?.[exam.name]||{}),checkedAt:feed.generatedAt})))
-      .catch(error=>{
-        recruitmentRequests.delete(exam.name);
-        throw error;
-      });
-    recruitmentRequests.set(exam.name,request);
-  }
-  request.then(data=>{
-    if(section.isConnected) showUpdates(data);
+  loadRecruitmentFeed().then(feed=>{
+    if(section.isConnected) showUpdates({...(feed.exams?.[exam.name]||{}),checkedAt:feed.generatedAt});
   }).catch(()=>{
     if(section.isConnected) showError();
   });
 }
+// The notice bot's feed. The Exam Crack server sends it live; on GitHub Pages the bot's workflow
+// publishes it to the notice-feed branch every 6 hours, so no commit to main is ever needed.
+// The copy inside the site is only a last fallback.
+const NOTICE_FEED_URLS=[
+  "https://raw.githubusercontent.com/abhishekcoding1/exam-crack/notice-feed/recruitment.json",
+  "feed/recruitment.json"
+];
 let recruitmentFeed=null;
 function loadRecruitmentFeed() {
   if(!recruitmentFeed) {
-    recruitmentFeed=fetch("feed/recruitment.json",{cache:"no-cache"})
-      .then(response=>{
-        if(!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
+    const urls=location.hostname.endsWith("github.io")?NOTICE_FEED_URLS:["api/recruitment-feed",...NOTICE_FEED_URLS];
+    recruitmentFeed=urls.reduce((previous,url)=>previous.catch(()=>fetch(url,{cache:"no-cache"}).then(response=>{
+      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }).then(feed=>{
+      if(!feed||!feed.exams) throw new Error("Not a notice feed");
+      return feed;
+    })),Promise.reject(new Error("start")))
       .catch(error=>{
         recruitmentFeed=null;
         throw error;
       });
   }
   return recruitmentFeed;
+}
+// Landing page ticker: the newest official notices slide past; each one opens the official notice.
+function renderLandingNotices() {
+  const strip=$("landingNotices");
+  const track=$("landingNoticesTrack");
+  if(!strip||!track||location.protocol==="file:") return;
+  loadRecruitmentFeed().then(feed=>{
+    const notices=(feed.latest||[]).filter(notice=>notice.title&&notice.noticeUrl).slice(0,14);
+    if(!notices.length) return;
+    const item=(notice,copy)=>{
+      const li=document.createElement("li");
+      const link=document.createElement("a");
+      link.href=notice.noticeUrl;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.title=notice.title;
+      add(link,"b",notice.source||"Official");
+      add(link,"span",notice.title.length>96?`${notice.title.slice(0,93).trim()}…`:notice.title);
+      const when=notice.deadline&&notice.deadline>=recruitmentToday()
+        ?`Last date ${formatRecruitmentDate(notice.deadline)}`
+        :notice.publishedAt?formatRecruitmentDate(notice.publishedAt):"";
+      if(when) add(link,"small",`${when} ↗`);
+      if(copy) {
+        li.setAttribute("aria-hidden","true");
+        link.tabIndex=-1;
+      }
+      li.append(link);
+      return li;
+    };
+    // A second, hidden copy makes the loop seamless.
+    track.replaceChildren(...notices.map(notice=>item(notice,false)),...notices.map(notice=>item(notice,true)));
+    strip.hidden=false;
+    requestAnimationFrame(()=>{
+      const distance=track.scrollWidth/2;
+      track.style.setProperty("--notice-duration",`${Math.max(30,Math.round(distance/55))}s`);
+    });
+  }).catch(()=>{});
 }
 function recruitmentToday() {
   return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
@@ -2693,6 +2722,8 @@ $("themeToggle").addEventListener("click",()=>{
     new IntersectionObserver(([entry])=>tour.classList.toggle("is-offscreen",!entry.isIntersecting),{threshold:.25}).observe(tour);
   }
 })();
+
+renderLandingNotices();
 
 // Service worker: repeat visits load from the device; pages are always fetched fresh when online (see /sw.js).
 if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol.startsWith("http")) {

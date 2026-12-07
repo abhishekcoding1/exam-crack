@@ -13,7 +13,7 @@ Built with plain HTML, CSS and JavaScript on the front end, and Node.js with MyS
 - **Question languages:** translated questions switch between English, Hindi, Punjabi (Gurmukhi) and Hinglish. IELTS, IT and interview content is in English only, and English-only questions are labelled.
 - **My progress:** subject-level strengths and focus areas, plus a report you can save as PDF.
 - **Self-study certificate:** available after at least one checked answer or completed mock. Each certificate has a unique ID (`EC-YYYY-XXXX-XXXX`) and downloads as SVG or PDF. It is a practice certificate, not an official qualification, government certificate or exam result.
-- **Recruitment updates:** official notices shown on the preparation screen (see [Recruitment updates](#recruitment-updates)).
+- **Recruitment updates:** official notices shown on the preparation screen, plus a sliding **Latest notifications** strip on the landing page (see [Recruitment updates](#recruitment-updates)).
 - **Light and dark theme:** a switcher in the header.
 - **Landing page:** exam-focused headline, key points for each study mode, and a short tour of the screens learners see after signing in.
 
@@ -103,18 +103,21 @@ The **notice bot** reads the official websites itself and shows each new notice 
 
 A notice is listed under an exam only when its title names that exam. When nothing names the exam, the box shows the latest five notices from the same board. Links are accepted only on the board's own domain.
 
+The landing page shows a **Latest notifications** strip that slides the newest notices from all boards (applications still open, or published in the last 45 days). It pauses on hover or keyboard focus, and stays still for visitors who turn off animations.
+
 Not read automatically, so these exams show their official website link only:
 
 - **RRB:** the application portal is a JavaScript app, and the regional RRB sites failed TLS certificate validation (the check is not bypassed).
 - **RBI:** the vacancies page sits behind a bot-protection challenge, which the bot does not try to get around.
 - State commissions other than MPPSC, police and teaching boards: links to their official sites.
 
-**Where it runs**
+**Where it runs (fully automatic)**
 
-- **Server (`npm start`):** the bot runs at startup and then every six hours. Results are saved in `data/recruitment-cache.json`.
-- **GitHub Pages:** the `Notice bot` workflow (`.github/workflows/notice-bot.yml`) runs every six hours on GitHub, writes `feed/recruitment.json` and commits it only when the notices changed. The page reads that file when there is no server. You can also run it by hand from the repository's **Actions** tab (**Notice bot → Run workflow**), or locally with `npm run bot`.
+- **Server (`npm start`):** the bot runs at startup and then every six hours. Results are saved in `data/recruitment-cache.json` and sent to the page from `/api/recruitment-feed`.
+- **GitHub Pages:** the `Notice bot` workflow (`.github/workflows/notice-bot.yml`) runs on GitHub every six hours. It publishes `recruitment.json` to a separate `notice-feed` branch, which the page reads directly. It **never commits to `main`**, so you never need to pull, push or redeploy for notices to update. It also runs once whenever the bot's code changes, and you can run it any time from **Actions → Notice bot → Run workflow**.
+- `feed/recruitment.json` in `main` is only a fallback copy. `npm run bot` refreshes it locally.
 
-If a website cannot be reached (government sites sometimes block or time out), its last good notices are kept. Because the workflow commits to `main`, run `git pull` before pushing your own changes.
+If a website cannot be reached (government sites sometimes block or time out), its last good notices are kept.
 
 The bot matches notices with rules on the official titles; it does not rewrite or summarise them, so what learners see is always the board's own wording.
 
@@ -142,7 +145,7 @@ styles/     Site styles, including the light and dark themes
 server/     Node server, MySQL schemas, admin and learner systems, notice bot (notice-bot.js, notice-sources.js)
 tests/      Automated tests (node --test)
 sw.js       Service worker for fast repeat visits
-feed/       Notice bot output for GitHub Pages (recruitment.json), updated by the workflow
+feed/       Fallback copy of the notice feed (the live one is on the notice-feed branch)
 data/       Server recruitment cache, created at runtime (not in Git)
 ```
 

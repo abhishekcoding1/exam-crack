@@ -5,7 +5,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const zlib = require("node:zlib");
-const { updatesForExam } = require("./recruitment");
+const { buildPublicFeed, updatesForExam } = require("./recruitment");
 const { loadSnapshot, runNoticeBot, writeJson } = require("./notice-bot");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -169,6 +169,10 @@ async function handleRequest(request, response) {
       "X-Content-Type-Options": "nosniff"
     });
     response.end(sitemap);
+    return;
+  }
+  if (requestUrl.pathname === "/api/recruitment-feed") {
+    sendJson(response, 200, buildPublicFeed(snapshot));
     return;
   }
   if (requestUrl.pathname === "/api/recruitment-updates") {

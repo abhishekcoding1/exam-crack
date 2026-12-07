@@ -1,6 +1,106 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T09:08:46.648Z",
+  "generatedAt": "2026-12-07T09:49:53.995Z",
+  "latest": [
+    {
+      "source": "UPSC",
+      "title": "Combined Defence Services Examination (I), 2027 (Notice 04/2027)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+      "publishedAt": null,
+      "deadline": "2026-12-22"
+    },
+    {
+      "source": "UPSC",
+      "title": "National Defence Academy and Naval Academy Examination (I), 2027 (Notice 03/2027)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+      "publishedAt": null,
+      "deadline": "2026-12-22"
+    },
+    {
+      "source": "UPSC",
+      "title": "CISF AC(EXE) LDCE-2027",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+      "publishedAt": null,
+      "deadline": "2026-12-15"
+    },
+    {
+      "source": "SSC",
+      "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+      "publishedAt": "2026-12-04T11:59:34.503Z",
+      "deadline": null
+    },
+    {
+      "source": "SSC",
+      "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+      "publishedAt": "2026-12-04T11:54:24.357Z",
+      "deadline": null
+    },
+    {
+      "source": "SSC",
+      "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+      "publishedAt": "2026-12-03T11:46:27.548Z",
+      "deadline": null
+    },
+    {
+      "source": "SSC",
+      "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+      "publishedAt": "2026-12-02T06:36:56.777Z",
+      "deadline": null
+    },
+    {
+      "source": "MPPSC",
+      "title": "ग्रंथपाल परीक्षा - 2024 के पद हेतु साक्षात्‍कार आयोजन संबंधी सूचना, दिनांक 02/12/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Librarian_Exam_2024_Dated_02_12_2026.pdf",
+      "publishedAt": "2026-12-02T00:00:00.000+05:30",
+      "deadline": null
+    },
+    {
+      "source": "IBPS",
+      "title": "PSB Lateral Recruitment of Specialist Officers",
+      "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+      "publishedAt": "2026-12-01T00:00:00.000+05:30",
+      "deadline": null
+    },
+    {
+      "source": "MPPSC",
+      "title": "ग्रंथपाल परीक्षा - 2024 के पद हेतु उम्‍मीदवारी निरस्‍त किए जाने संबंधी सूचना, दिनांक 01/12/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Candidature_Rejection_Librarian_Exam_2024_Dated_01_12_2026.pdf",
+      "publishedAt": "2026-12-01T00:00:00.000+05:30",
+      "deadline": null
+    },
+    {
+      "source": "MPPSC",
+      "title": "सहायक प्राध्‍यापक (रसायनशास्‍त्र) परीक्षा - 2024 के पद हेतु उम्‍मीदवारी निरस्‍त किए आवेदकों से प्राप्‍त आपत्ति अभ्‍यावेदनो का निराकरण किए जाने की सूचना, दिनांक 01/12/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Assistant_Professor_Chemistry_Exam_2024_Dated_01_12_2026.pdf",
+      "publishedAt": "2026-12-01T00:00:00.000+05:30",
+      "deadline": null
+    },
+    {
+      "source": "IBPS",
+      "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+      "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+      "publishedAt": "2026-11-30T00:00:00.000+05:30",
+      "deadline": null
+    },
+    {
+      "source": "UPSC",
+      "title": "Advertisement No. 14 - 2026",
+      "noticeUrl": "https://www.upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf",
+      "publishedAt": "2026-11-27T16:50:00.000Z",
+      "deadline": null
+    },
+    {
+      "source": "IBPS",
+      "title": "IEB Direct Recruitment Drive for Management Trainees and Managers",
+      "noticeUrl": "https://ibpsreg.ibps.in/iebmtmnov26/",
+      "publishedAt": "2026-11-27T00:00:00.000+05:30",
+      "deadline": null
+    }
+  ],
   "exams": {
     "SSC CGL": {
       "exam": "SSC CGL",
@@ -9,9 +109,10 @@
         "site": "https://ssc.gov.in/",
         "note": "Read from the official SSC notice board.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [],
       "latest": [
@@ -92,9 +193,10 @@
         "site": "https://ssc.gov.in/",
         "note": "Read from the official SSC notice board.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -190,9 +292,10 @@
         "site": "https://ssc.gov.in/",
         "note": "Read from the official SSC notice board.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -288,9 +391,10 @@
         "site": "https://ssc.gov.in/",
         "note": "Read from the official SSC notice board.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -386,9 +490,10 @@
         "site": "https://ssc.gov.in/",
         "note": "Read from the official SSC notice board.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -512,9 +617,10 @@
         "site": "https://ssc.gov.in/",
         "note": "Read from the official SSC notice board.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [],
       "latest": [
@@ -595,9 +701,10 @@
         "site": "https://ssc.gov.in/",
         "note": "Read from the official SSC notice board.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [],
       "latest": [
@@ -678,9 +785,10 @@
         "site": "https://www.upsc.gov.in/active-examinations/",
         "note": "Read from UPSC Active Examinations and the official advertisements feed.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -776,9 +884,10 @@
         "site": "https://www.upsc.gov.in/active-examinations/",
         "note": "Read from UPSC Active Examinations and the official advertisements feed.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -872,9 +981,10 @@
         "site": "https://www.upsc.gov.in/active-examinations/",
         "note": "Read from UPSC Active Examinations and the official advertisements feed.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -982,9 +1092,10 @@
         "site": "https://www.upsc.gov.in/active-examinations/",
         "note": "Read from UPSC Active Examinations and the official advertisements feed.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [],
       "latest": [
@@ -1065,9 +1176,10 @@
         "site": "https://www.ibps.in/",
         "note": "Read from the latest notices on the official IBPS website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -1163,9 +1275,10 @@
         "site": "https://www.ibps.in/",
         "note": "Read from the latest notices on the official IBPS website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [],
       "latest": [
@@ -1248,9 +1361,10 @@
         "site": "https://www.ibps.in/",
         "note": "Read from the latest notices on the official IBPS website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -1346,9 +1460,10 @@
         "site": "https://www.ibps.in/",
         "note": "Read from the latest notices on the official IBPS website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -1444,9 +1559,10 @@
         "site": "https://www.ibps.in/",
         "note": "Read from the latest notices on the official IBPS website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [],
       "latest": [
@@ -1529,9 +1645,10 @@
         "site": "https://www.ibps.in/",
         "note": "Read from the latest notices on the official IBPS website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [],
       "latest": [
@@ -1614,9 +1731,10 @@
         "site": "https://ugcnet.nta.ac.in/",
         "note": "Read from the official UGC NET website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {
@@ -1794,9 +1912,10 @@
         "site": "https://mppsc.mp.gov.in/",
         "note": "Read from the official MPPSC website.",
         "state": "ok",
-        "lastUpdated": "2026-12-07T09:08:46.234Z",
-        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
-        "error": null
+        "lastUpdated": "2026-12-07T09:49:50.930Z",
+        "lastAttemptAt": "2026-12-07T09:49:50.930Z",
+        "error": null,
+        "firstSyncedAt": "2026-12-07T09:49:50.930Z"
       },
       "updates": [
         {

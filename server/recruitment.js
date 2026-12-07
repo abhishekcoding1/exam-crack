@@ -4,26 +4,31 @@
 const SOURCE_DETAILS = {
   ssc: {
     name: "Staff Selection Commission",
+    short: "SSC",
     site: "https://ssc.gov.in/",
     note: "Read from the official SSC notice board."
   },
   upsc: {
     name: "Union Public Service Commission",
+    short: "UPSC",
     site: "https://www.upsc.gov.in/active-examinations/",
     note: "Read from UPSC Active Examinations and the official advertisements feed."
   },
   ibps: {
     name: "Institute of Banking Personnel Selection",
+    short: "IBPS",
     site: "https://www.ibps.in/",
     note: "Read from the latest notices on the official IBPS website."
   },
   nta: {
     name: "National Testing Agency · UGC NET",
+    short: "UGC NET",
     site: "https://ugcnet.nta.ac.in/",
     note: "Read from the official UGC NET website."
   },
   mppsc: {
     name: "Madhya Pradesh Public Service Commission",
+    short: "MPPSC",
     site: "https://mppsc.mp.gov.in/",
     note: "Read from the official MPPSC website."
   }
@@ -106,6 +111,9 @@ const OFFICIAL_SITES = {
 const MAX_NOTICES_PER_SOURCE = 60;
 const LATEST_FROM_SOURCE = 5;
 const MATCHING_PER_EXAM = 8;
+const HEADLINE_DAYS = 45;
+const MAX_HEADLINES = 14;
+const HEADLINES_PER_SOURCE = 4;
 
 function createEmptySnapshot() {
   const sources = {};
@@ -285,6 +293,7 @@ function mergeSourceResult(snapshot, sourceId, result, attemptedAt) {
   if (!result.ok) return { ...snapshot, sources };
 
   sources[sourceId].lastUpdated = attemptedAt;
+  sources[sourceId].firstSyncedAt = source.firstSyncedAt || attemptedAt;
   const existing = snapshot.updates.filter(notice => notice.sourceId === sourceId);
   const merged = new Map(dedupeNotices(existing, sourceId).map(notice => [noticeKey(notice, sourceId), notice]));
   for (const incoming of dedupeNotices(result.records || [], sourceId)) {
@@ -337,12 +346,41 @@ function updatesForExam(snapshot, examName, now = new Date()) {
   return { exam: examName, source, updates, latest, officialSite };
 }
 
-// The static file published for hosts without the Node server (GitHub Pages): one entry per exam.
+// Newest notices across all boards for the landing-page ticker: applications still open,
+// notices published in the last 45 days, or undated notices that appeared after the first read.
+function headlines(snapshot, now = new Date()) {
+  const today = indiaToday(now);
+  const since = now.getTime() - HEADLINE_DAYS * 24 * 60 * 60 * 1000;
+  const time = value => Date.parse(value || "") || 0;
+  const isRecent = notice => {
+    if (notice.deadline && notice.deadline >= today) return true;
+    if (notice.publishedAt) return time(notice.publishedAt) >= since;
+    const firstSynced = snapshot.sources[notice.sourceId]?.firstSyncedAt;
+    return Boolean(firstSynced) && time(notice.firstSeenAt) > time(firstSynced) && time(notice.firstSeenAt) >= since;
+  };
+  const perSource = {};
+  return snapshot.updates
+    .filter(notice => SOURCE_DETAILS[notice.sourceId] && notice.noticeUrl && isRecent(notice))
+    .sort((a, b) => time(b.publishedAt || b.firstSeenAt) - time(a.publishedAt || a.firstSeenAt))
+    .filter(notice => (perSource[notice.sourceId] = (perSource[notice.sourceId] || 0) + 1) <= HEADLINES_PER_SOURCE)
+    .slice(0, MAX_HEADLINES)
+    .map(notice => ({
+      source: SOURCE_DETAILS[notice.sourceId].short,
+      title: notice.title,
+      noticeUrl: notice.noticeUrl,
+      publishedAt: notice.publishedAt || null,
+      deadline: notice.deadline || null
+    }));
+}
+
+// The feed the site reads: one entry per exam plus the ticker headlines. The server sends it
+// from /api/recruitment-feed; on GitHub Pages it comes from the notice-feed branch.
 function buildPublicFeed(snapshot, now = new Date()) {
   const examNames = [...new Set([...Object.values(EXAMS_BY_SOURCE).flat(), ...Object.keys(OFFICIAL_SITES)])];
   return {
     version: 1,
     generatedAt: now.toISOString(),
+    latest: headlines(snapshot, now),
     exams: Object.fromEntries(examNames.map(name => [name, updatesForExam(snapshot, name, now)]))
   };
 }
@@ -353,6 +391,7 @@ module.exports = {
   SOURCE_DETAILS,
   applicationStatus,
   buildPublicFeed,
+  headlines,
   createEmptySnapshot,
   dedupeNotices,
   decodeXml,
