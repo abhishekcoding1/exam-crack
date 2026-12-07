@@ -47,7 +47,7 @@ MySQL must be running before `npm start`. If it is not, the server stops with `E
 
 The public homepage targets relevant Indian exam searches naturally: government exam preparation, SSC, RRB and UPSC Civil Services, banking, police and teaching exams, topic-wise questions, timed mock tests and interview practice. These terms are used in the page title, description and visible copy rather than a keyword-stuffed or obsolete `meta keywords` tag.
 
-The server generates the homepage canonical URL, social preview URLs, WebSite structured data, `robots.txt` and `sitemap.xml` from `APP_ORIGIN`. Before launch, set `APP_ORIGIN` to the final HTTPS domain. The sitemap currently lists only the homepage because the study modes are sections of one page; the admin console stays out of search results.
+The server generates the homepage SEO metadata, `robots.txt` and `sitemap.xml` from `APP_ORIGIN`; it also adds canonical URLs to the Privacy Policy and Terms pages. Before launch, set `APP_ORIGIN` to the final HTTPS domain. The sitemap lists the homepage and these legal pages; the admin console stays out of search results. Add the official support/privacy contact details to the legal pages before launch.
 
 The homepage carousel shows clearly labelled testimonial placeholders until genuine, approved reviews are added under Admin > App settings. Admins can add up to six entries; photos must be JPG, PNG or WebP files (up to 3 MB) in `assets/testimonials/`, referenced by their `/assets/testimonials/<filename>` path. No review or rating structured data is used.
 

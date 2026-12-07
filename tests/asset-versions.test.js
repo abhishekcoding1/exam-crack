@@ -12,8 +12,12 @@ async function makeSite(css) {
   await fs.mkdir(path.join(dir, "styles"));
   await fs.mkdir(path.join(dir, "admin"));
   await fs.writeFile(path.join(dir, "styles", "style.css"), css);
-  await fs.writeFile(path.join(dir, "index.html"), '<link rel="stylesheet" href="styles/style.css?v=1"><img src="other.png?v=1">');
+  const page = '<link rel="stylesheet" href="styles/style.css?v=1"><img src="other.png?v=1">';
+  await fs.writeFile(path.join(dir, "index.html"), page);
   await fs.writeFile(path.join(dir, "admin", "index.html"), "<p>no versioned files</p>");
+  for (const name of ["privacy-policy.html", "terms-and-conditions.html"]) {
+    await fs.writeFile(path.join(dir, name), page);
+  }
   return dir;
 }
 
@@ -27,11 +31,12 @@ test("stamps a content hash on versioned files only", async () => {
 
 test("a changed file gets a new version and stamping is idempotent", async () => {
   const dir = await makeSite("body{color:red}");
-  assert.deepEqual(await stampPages(dir), ["index.html"]);
+  const versionedPages = ["index.html", "privacy-policy.html", "terms-and-conditions.html"];
+  assert.deepEqual(await stampPages(dir), versionedPages);
   const first = await fs.readFile(path.join(dir, "index.html"), "utf8");
   assert.deepEqual(await stampPages(dir), []);
   await fs.writeFile(path.join(dir, "styles", "style.css"), "body{color:blue}");
-  assert.deepEqual(await stampPages(dir), ["index.html"]);
+  assert.deepEqual(await stampPages(dir), versionedPages);
   const second = await fs.readFile(path.join(dir, "index.html"), "utf8");
   assert.notEqual(first, second);
 });

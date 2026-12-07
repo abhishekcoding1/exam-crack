@@ -46,7 +46,9 @@ function buildRobotsTxt(origin) {
 
 function buildSitemapXml(origin) {
   if (!origin) return null;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${origin}/</loc>\n  </url>\n</urlset>\n`;
+  const paths = ["/", "/privacy-policy.html", "/terms-and-conditions.html"];
+  const entries = paths.map(route => `  <url>\n    <loc>${origin}${route}</loc>\n  </url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
 module.exports = {

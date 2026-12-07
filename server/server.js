@@ -24,9 +24,25 @@ const DATA_DIR = path.join(ROOT, "data");
 const CACHE_FILE = path.join(DATA_DIR, "recruitment-cache.json");
 const SYNC_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const TESTIMONIAL_ASSET_PATTERN = /^\/assets\/testimonials\/([A-Za-z0-9][A-Za-z0-9_-]{0,49}\.(?:png|jpe?g|webp))$/i;
+const VERSIONED_PAGES = new Set([
+  "index.html",
+  "admin/index.html",
+  "privacy-policy.html",
+  "terms-and-conditions.html"
+]);
+const PUBLIC_PAGE_PATHS = new Map([
+  ["privacy-policy.html", "/privacy-policy.html"],
+  ["terms-and-conditions.html", "/terms-and-conditions.html"]
+]);
 const STATIC_FILES = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/privacy-policy", "privacy-policy.html"],
+  ["/privacy-policy/", "privacy-policy.html"],
+  ["/privacy-policy.html", "privacy-policy.html"],
+  ["/terms-and-conditions", "terms-and-conditions.html"],
+  ["/terms-and-conditions/", "terms-and-conditions.html"],
+  ["/terms-and-conditions.html", "terms-and-conditions.html"],
   ["/sw.js", "sw.js"],
   ["/admin", "admin/index.html"],
   ["/admin/", "admin/index.html"],
@@ -35,6 +51,7 @@ const STATIC_FILES = new Map([
   ["/admin/admin.js", "admin/admin.js"],
   ["/styles/style.css", "styles/style.css"],
   ["/scripts/app.js", "scripts/app.js"],
+  ["/scripts/legal-page.js", "scripts/legal-page.js"],
   ["/assets/brand/logo.svg", "assets/brand/logo.svg"],
   ["/assets/brand/logo-full.svg", "assets/brand/logo-full.svg"],
   ["/assets/brand/logo-full.png", "assets/brand/logo-full.png"],
@@ -205,9 +222,12 @@ async function handleRequest(request, response) {
     }
     throw error;
   }
-  if (requestedFile === "index.html" || requestedFile === "admin/index.html") {
+  if (VERSIONED_PAGES.has(requestedFile)) {
     let html = await stampAssetVersions(content.toString("utf8"));
     if (requestedFile === "index.html" && siteOrigin) html = html.replace("</head>", `${buildHomepageSeoTags(siteOrigin)}</head>`);
+    else if (PUBLIC_PAGE_PATHS.has(requestedFile) && siteOrigin) {
+      html = html.replace("</head>", `<link rel="canonical" href="${siteOrigin}${PUBLIC_PAGE_PATHS.get(requestedFile)}"></head>`);
+    }
     content = Buffer.from(html, "utf8");
   }
   const extension = path.extname(filePath).toLowerCase();

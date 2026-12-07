@@ -10,12 +10,18 @@ const path = require("node:path");
 const VERSIONED_ASSETS = [
   "styles/style.css",
   "scripts/app.js",
+  "scripts/legal-page.js",
   "admin/admin.css",
   "admin/admin.js",
   "assets/brand/logo-full.webp",
   "assets/brand/logo.svg"
 ];
-const PAGES = ["index.html", "admin/index.html"];
+const PAGES = [
+  "index.html",
+  "admin/index.html",
+  "privacy-policy.html",
+  "terms-and-conditions.html"
+];
 
 function createAssetVersioner(rootDir) {
   const versions = new Map();

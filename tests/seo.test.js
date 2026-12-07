@@ -23,13 +23,16 @@ test("homepage SEO URLs and structured data follow the configured domain", () =>
   assert.match(tags, /"url":"https:\/\/examcrack\.in\/"/);
 });
 
-test("robots and sitemap expose only the public landing page", () => {
+test("robots and sitemap expose public pages without exposing the admin console", () => {
   const origin = "https://examcrack.in";
   const robots = buildRobotsTxt(origin);
   const sitemap = buildSitemapXml(origin);
   assert.match(robots, /Disallow: \/admin/);
   assert.match(robots, /Sitemap: https:\/\/examcrack\.in\/sitemap\.xml/);
   assert.match(sitemap, /<loc>https:\/\/examcrack\.in\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/examcrack\.in\/privacy-policy\.html<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/examcrack\.in\/terms-and-conditions\.html<\/loc>/);
+  assert.doesNotMatch(sitemap, /about-us/);
   assert.doesNotMatch(sitemap, /\/admin/);
   assert.equal(buildSitemapXml(null), null);
 });
