@@ -1799,3 +1799,17 @@ html[data-theme="light"] .tour-screen[data-tour-theme=light]{display:block}
   #logoutBtn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 }
 html,body{max-width:100%;overflow-x:clip}
+
+/* Phones: a larger header logo that grows with the screen while leaving room for the header buttons
+   (34px on 320px screens, about 49px on 412px, at most 54px). */
+@media(max-width:640px){
+  .bar .brand img.brand-wordmark{height:clamp(34px,calc(16vw - 17px),54px)}
+}
+/* Phones: dialogs fit the visible screen. 100vh includes the area under the mobile browser's
+   address bar, which pushed the top of the progress report off screen; dvh measures what is visible. */
+@supports(height:100dvh){
+  dialog{max-height:80dvh}
+  @media(max-width:640px){
+    #progress{max-height:calc(100dvh - 24px)}
+  }
+}
