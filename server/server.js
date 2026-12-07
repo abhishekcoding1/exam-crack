@@ -32,6 +32,7 @@ const TESTIMONIAL_ASSET_PATTERN = /^\/assets\/testimonials\/([A-Za-z0-9][A-Za-z0
 const STATIC_FILES = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/sw.js", "sw.js"],
   ["/admin", "admin/index.html"],
   ["/admin/", "admin/index.html"],
   ["/admin/index.html", "admin/index.html"],
@@ -75,6 +76,35 @@ const CONTENT_TYPES = {
   ".png": "image/png",
   ".webp": "image/webp"
 };
+// Files the pages link with "?v=". The server replaces that number with a hash of the file,
+// so any change reaches visitors at once and long browser caching never serves an old copy.
+const VERSIONED_ASSETS = [
+  "styles/style.css",
+  "scripts/app.js",
+  "admin/admin.css",
+  "admin/admin.js",
+  "assets/brand/logo-full.webp",
+  "assets/brand/logo.svg"
+];
+const assetVersions = new Map();
+
+async function assetVersion(file) {
+  const stat = await fs.stat(path.join(ROOT, file));
+  const known = assetVersions.get(file);
+  if (known && known.mtimeMs === stat.mtimeMs && known.size === stat.size) return known.hash;
+  const hash = crypto.createHash("sha1").update(await fs.readFile(path.join(ROOT, file))).digest("hex").slice(0, 10);
+  assetVersions.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, hash });
+  return hash;
+}
+
+async function stampAssetVersions(html) {
+  for (const file of VERSIONED_ASSETS) {
+    const pattern = new RegExp(`(["'(]/?${file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\?v=[^"')\\s]*`, "g");
+    if (pattern.test(html)) html = html.replace(pattern, `$1?v=${await assetVersion(file)}`);
+  }
+  return html;
+}
+
 // Text files are compressed before sending; images are already compressed.
 const COMPRESSIBLE = new Set([".html", ".css", ".js", ".svg"]);
 const compressedCache = new Map();
@@ -83,7 +113,7 @@ const compressedCache = new Map();
 // Pages revalidate on every visit; other files are kept for a day.
 function cacheControlFor(requestedFile, requestUrl, isTestimonial) {
   if (requestedFile.startsWith("admin/")) return "no-store";
-  if (path.extname(requestedFile) === ".html") return "no-cache";
+  if (path.extname(requestedFile) === ".html" || requestedFile === "sw.js") return "no-cache";
   if (isTestimonial) return "public, max-age=3600";
   if (requestUrl.searchParams.has("v")) return "public, max-age=31536000, immutable";
   return "public, max-age=86400";
@@ -260,8 +290,9 @@ async function handleRequest(request, response) {
     }
     throw error;
   }
-  if (requestedFile === "index.html" && siteOrigin) {
-    const html = content.toString("utf8").replace("</head>", `${buildHomepageSeoTags(siteOrigin)}</head>`);
+  if (requestedFile === "index.html" || requestedFile === "admin/index.html") {
+    let html = await stampAssetVersions(content.toString("utf8"));
+    if (requestedFile === "index.html" && siteOrigin) html = html.replace("</head>", `${buildHomepageSeoTags(siteOrigin)}</head>`);
     content = Buffer.from(html, "utf8");
   }
   const extension = path.extname(filePath).toLowerCase();

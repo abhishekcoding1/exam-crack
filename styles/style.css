@@ -1789,3 +1789,13 @@ html[data-theme="light"] .tour-screen[data-tour-theme=light]{display:block}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   #backToTop{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Phones, signed in: keep the header inside the screen so the page never needs zooming out.
+   The name moves out of the bar and "Sign out" becomes an icon button (its text stays for screen readers). */
+@media(max-width:480px){
+  body.authenticated .account-greeting{display:none}
+  body.authenticated .header-auth{gap:6px;min-width:0}
+  #logoutBtn{width:38px;min-width:38px;padding:0;justify-content:center}
+  #logoutBtn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+html,body{max-width:100%;overflow-x:clip}

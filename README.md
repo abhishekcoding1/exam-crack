@@ -104,8 +104,9 @@ Opening `index.html` directly in a browser still runs practice and mock tests, b
 ## Performance and caching
 
 - The server compresses HTML, CSS, JavaScript and SVG with Brotli or gzip.
-- Files requested with a version (`style.css?v=57`, `app.js?v=29`, `logo-full.webp?v=1`) are cached by the browser for a year. **When you change one of these files, increase its `?v=` number** in `index.html` (and `admin/index.html` for the logo), or visitors keep the old copy.
+- **Automatic versions:** when the server sends `index.html` or `admin/index.html`, it replaces each `?v=` on the main CSS, JS and logo files with a hash of that file. Browsers keep these files for a year, and any change gets a new URL straight away. You never need to bump `?v=` by hand.
 - Pages are rechecked on every visit, and other images are cached for a day.
+- **Service worker (`sw.js`):** repeat visits load from the device. The landing page is always fetched fresh when online (the saved copy is used only offline). Versioned files are served from the device, images refresh in the background, and API, login and admin requests are never cached. To clear every cache on all devices, change `CACHE_VERSION` in `sw.js`. Service workers run only on HTTPS or on localhost.
 - The pages use resized WebP images (`logo-full.webp` and `illustration-*.webp`). The large PNG originals are kept for the downloadable certificate and as sources.
 
 ## Project structure
@@ -117,6 +118,7 @@ scripts/    Browser app (app.js): exams, question banks, practice, mock, intervi
 styles/     Site styles, including the light and dark themes
 server/     Node server, MySQL schemas, admin and learner systems, recruitment sync
 tests/      Automated tests (node --test)
+sw.js       Service worker for fast repeat visits
 data/       Recruitment cache, created at runtime (not in Git)
 ```
 

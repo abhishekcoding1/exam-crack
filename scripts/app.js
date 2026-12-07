@@ -2160,14 +2160,26 @@ function setupSectionReveals() {
     revealAll();
     return;
   }
+  // Reveal as soon as any part of a section enters the screen. A percentage threshold never
+  // fires for sections taller than the screen (the exam catalogue is ~13,000px on phones).
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(!entry.isIntersecting) return;
       entry.target.classList.add("is-revealed");
       observer.unobserve(entry.target);
     });
-  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  },{rootMargin:"0px 0px -6% 0px",threshold:0});
   sections.forEach(section=>observer.observe(section));
+  // Safety net: anything already above the bottom of the screen (fast scrolls, jumps, restored scroll) is shown too.
+  const revealPassed=()=>sections.forEach(section=>{
+    if(!section.classList.contains("is-revealed")&&section.getBoundingClientRect().top<window.innerHeight) {
+      section.classList.add("is-revealed");
+      observer.unobserve(section);
+    }
+  });
+  window.addEventListener("scroll",revealPassed,{passive:true});
+  window.addEventListener("pageshow",revealPassed);
+  requestAnimationFrame(revealPassed);
 }
 function setupTestimonialCarousel() {
   const carousel=$("landingTestimonialCarousel");
@@ -2651,3 +2663,10 @@ $("themeToggle").addEventListener("click",()=>{
     new IntersectionObserver(([entry])=>tour.classList.toggle("is-offscreen",!entry.isIntersecting),{threshold:.25}).observe(tour);
   }
 })();
+
+// Service worker: repeat visits load from the device; pages are always fetched fresh when online (see /sw.js).
+if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol.startsWith("http")) {
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("/sw.js").catch(()=>{});
+  });
+}
