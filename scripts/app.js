@@ -1994,7 +1994,7 @@ function showProgress() {
   reportView.id="progressReport";
   const brand=add(reportView,"div",undefined,"progress-report-brand");
   const logo=add(brand,"img");
-  logo.src=ORIGINAL_LOGO_SRC;
+  logo.src="assets/brand/logo-full.webp?v=1";
   logo.alt="Exam Crack";
   logo.width=900;
   logo.height=300;

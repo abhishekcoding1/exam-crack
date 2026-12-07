@@ -928,8 +928,9 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
 .progress-report-section>p:last-child{margin-bottom:0}
 .progress-report-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .progress-report-brand img{width:150px;height:auto;flex:none}
-.progress-report-brand strong{font-size:.9rem}
-.progress-report-brand span{display:block;color:var(--muted);font-size:.7rem}
+.progress-report-brand>div{min-width:0}
+.progress-report-brand strong{display:block;overflow-wrap:anywhere;font-size:.9rem}
+.progress-report-brand span{display:block;overflow-wrap:anywhere;color:var(--muted);font-size:.7rem}
 .progress-insights{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .progress-insight{padding:14px;border:1px solid var(--line);border-radius:10px;background:#121923}
 .progress-insight h4{margin:0 0 8px;font-size:.82rem}
@@ -1227,6 +1228,12 @@ html.supports-reveal .reveal-section.is-revealed .journey-steps li{opacity:1;tra
   #filters button{flex:0 0 auto}
   #examGrid{grid-template-columns:1fr}
   .card{min-height:170px}
+  #progress{width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:16px}
+  .progress-report-brand{align-items:flex-start}
+  .progress-report-brand img{width:clamp(80px,32vw,120px)}
+  .progress-stat{min-width:0;padding:12px 8px}
+  .progress-stat strong{overflow-wrap:anywhere;font-size:clamp(1rem,5vw,1.25rem)}
+  .progress-report-section{min-width:0;padding:13px}
   .progress-dashboard{grid-template-columns:repeat(2,1fr)}
   .progress-insights{grid-template-columns:1fr}
   .bar,main,footer{padding-inline:14px}

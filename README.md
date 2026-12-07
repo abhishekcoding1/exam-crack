@@ -101,6 +101,13 @@ To keep syncing while your computer is off, deploy the server to an always-on ho
 
 Opening `index.html` directly in a browser still runs practice and mock tests, but only as a local test mode. Accounts and progress are kept in that browser only, and recruitment updates do not load. This mode is not secure authentication. Use `npm start` for real use.
 
+## Performance and caching
+
+- The server compresses HTML, CSS, JavaScript and SVG with Brotli or gzip.
+- Files requested with a version (`style.css?v=57`, `app.js?v=29`, `logo-full.webp?v=1`) are cached by the browser for a year. **When you change one of these files, increase its `?v=` number** in `index.html` (and `admin/index.html` for the logo), or visitors keep the old copy.
+- Pages are rechecked on every visit, and other images are cached for a day.
+- The pages use resized WebP images (`logo-full.webp` and `illustration-*.webp`). The large PNG originals are kept for the downloadable certificate and as sources.
+
 ## Project structure
 
 ```

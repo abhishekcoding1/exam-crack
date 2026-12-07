@@ -3,6 +3,8 @@
 const http = require("node:http");
 const fs = require("node:fs/promises");
 const path = require("node:path");
+const crypto = require("node:crypto");
+const zlib = require("node:zlib");
 const {
   SOURCE_DETAILS,
   createEmptySnapshot,
@@ -40,6 +42,7 @@ const STATIC_FILES = new Map([
   ["/assets/brand/logo.svg", "assets/brand/logo.svg"],
   ["/assets/brand/logo-full.svg", "assets/brand/logo-full.svg"],
   ["/assets/brand/logo-full.png", "assets/brand/logo-full.png"],
+  ["/assets/brand/logo-full.webp", "assets/brand/logo-full.webp"],
   ["/assets/hero/hero-study.svg", "assets/hero/hero-study.svg"],
   ["/assets/hero/hero-practice.svg", "assets/hero/hero-practice.svg"],
   ["/assets/hero/hero-mock.svg", "assets/hero/hero-mock.svg"],
@@ -51,6 +54,11 @@ const STATIC_FILES = new Map([
   ["/assets/modes/illustration-mock.svg", "assets/modes/illustration-mock.svg"],
   ["/assets/modes/illustration-interview.png", "assets/modes/illustration-interview.png"],
   ["/assets/modes/illustration-interview.svg", "assets/modes/illustration-interview.svg"],
+  // Smaller WebP versions of the mode illustrations, used by the pages.
+  ...["preparation", "mock", "interview"].map(mode => {
+    const file = `assets/modes/illustration-${mode}.webp`;
+    return [`/${file}`, file];
+  }),
   // Landing "inside your account" tour: real app screens, one set per theme.
   ...["catalogue", "practice", "mock", "progress"].flatMap(screen => ["dark", "light"].map(theme => {
     const file = `assets/landing/tour/tour-${screen}-${theme}.webp`;
@@ -67,6 +75,39 @@ const CONTENT_TYPES = {
   ".png": "image/png",
   ".webp": "image/webp"
 };
+// Text files are compressed before sending; images are already compressed.
+const COMPRESSIBLE = new Set([".html", ".css", ".js", ".svg"]);
+const compressedCache = new Map();
+
+// Versioned URLs (?v=) never change, so browsers may keep them for a year.
+// Pages revalidate on every visit; other files are kept for a day.
+function cacheControlFor(requestedFile, requestUrl, isTestimonial) {
+  if (requestedFile.startsWith("admin/")) return "no-store";
+  if (path.extname(requestedFile) === ".html") return "no-cache";
+  if (isTestimonial) return "public, max-age=3600";
+  if (requestUrl.searchParams.has("v")) return "public, max-age=31536000, immutable";
+  return "public, max-age=86400";
+}
+
+function pickEncoding(request) {
+  const accepted = String(request.headers["accept-encoding"] || "");
+  if (/\bbr\b/.test(accepted)) return "br";
+  if (/\bgzip\b/.test(accepted)) return "gzip";
+  return null;
+}
+
+function compressContent(content, encoding, etag) {
+  const key = `${etag}:${encoding}`;
+  let body = compressedCache.get(key);
+  if (!body) {
+    body = encoding === "br"
+      ? zlib.brotliCompressSync(content, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: content.length } })
+      : zlib.gzipSync(content, { level: 9 });
+    if (compressedCache.size >= 64) compressedCache.clear();
+    compressedCache.set(key, body);
+  }
+  return body;
+}
 let snapshot;
 let syncInFlight;
 
@@ -223,13 +264,31 @@ async function handleRequest(request, response) {
     const html = content.toString("utf8").replace("</head>", `${buildHomepageSeoTags(siteOrigin)}</head>`);
     content = Buffer.from(html, "utf8");
   }
-  response.writeHead(200, {
-    "Content-Type": CONTENT_TYPES[path.extname(filePath).toLowerCase()],
+  const extension = path.extname(filePath).toLowerCase();
+  const etag = `"${crypto.createHash("sha1").update(content).digest("base64url").slice(0, 27)}"`;
+  const compressible = COMPRESSIBLE.has(extension);
+  const headers = {
+    "Content-Type": CONTENT_TYPES[extension],
+    "Cache-Control": cacheControlFor(requestedFile, requestUrl, Boolean(testimonialAsset)),
+    "ETag": etag,
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Frame-Options": "DENY",
-    ...(requestedFile.startsWith("admin/") ? { "Cache-Control": "no-store" } : {})
-  });
+    ...(compressible ? { "Vary": "Accept-Encoding" } : {})
+  };
+  const knownTags = String(request.headers["if-none-match"] || "").split(",").map(tag => tag.trim().replace(/^W\//, ""));
+  if (knownTags.includes(etag)) {
+    response.writeHead(304, headers);
+    response.end();
+    return;
+  }
+  const encoding = compressible && content.length > 1024 ? pickEncoding(request) : null;
+  if (encoding) {
+    content = compressContent(content, encoding, etag);
+    headers["Content-Encoding"] = encoding;
+  }
+  headers["Content-Length"] = content.length;
+  response.writeHead(200, headers);
   response.end(content);
 }
 
