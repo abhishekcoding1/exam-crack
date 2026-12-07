@@ -18,6 +18,7 @@ const { createDb } = require("./db");
 const mailer = require("nodemailer");
 const { createAdminSystem } = require("./admin-system");
 const { createLearnerSystem } = require("./learner-system");
+const { buildHomepageSeoTags, buildRobotsTxt, buildSitemapXml, normalizeSiteOrigin } = require("./seo");
 const database = createDb(process.env.DATABASE_URL, mysql);
 const adminSystem = createAdminSystem({ pool: database, mailer, rootDir: ROOT });
 const learnerSystem = createLearnerSystem({ pool: database, rootDir: ROOT });
@@ -25,6 +26,7 @@ const DATA_DIR = path.join(ROOT, "data");
 const CACHE_FILE = path.join(DATA_DIR, "recruitment-cache.json");
 const SYNC_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 20_000;
+const TESTIMONIAL_ASSET_PATTERN = /^\/assets\/testimonials\/([A-Za-z0-9][A-Za-z0-9_-]{0,49}\.(?:png|jpe?g|webp))$/i;
 const STATIC_FILES = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
@@ -60,6 +62,8 @@ const CONTENT_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp"
 };
@@ -160,6 +164,31 @@ async function handleRequest(request, response) {
     sendJson(response, 405, { error: "Method not allowed." });
     return;
   }
+  const siteOrigin = normalizeSiteOrigin(process.env.APP_ORIGIN);
+  if (requestUrl.pathname === "/robots.txt") {
+    response.writeHead(200, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+      "X-Content-Type-Options": "nosniff"
+    });
+    response.end(buildRobotsTxt(siteOrigin));
+    return;
+  }
+  if (requestUrl.pathname === "/sitemap.xml") {
+    const sitemap = buildSitemapXml(siteOrigin);
+    if (!sitemap) {
+      response.writeHead(503, { "Content-Type": "text/plain; charset=utf-8" });
+      response.end("Set APP_ORIGIN to publish the sitemap.");
+      return;
+    }
+    response.writeHead(200, {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+      "X-Content-Type-Options": "nosniff"
+    });
+    response.end(sitemap);
+    return;
+  }
   if (requestUrl.pathname === "/api/recruitment-updates") {
     const exam = requestUrl.searchParams.get("exam");
     if (!exam || exam.length > 120) {
@@ -170,16 +199,32 @@ async function handleRequest(request, response) {
     return;
   }
 
-  const requestedFile = STATIC_FILES.get(requestUrl.pathname);
+  const testimonialAsset = requestUrl.pathname.match(TESTIMONIAL_ASSET_PATTERN);
+  const requestedFile = STATIC_FILES.get(requestUrl.pathname)
+    || (testimonialAsset ? path.join("assets", "testimonials", testimonialAsset[1]) : null);
   if (!requestedFile) {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" });
     response.end("Not found");
     return;
   }
   const filePath = path.join(ROOT, requestedFile);
-  const content = await fs.readFile(filePath);
+  let content;
+  try {
+    content = await fs.readFile(filePath);
+  } catch (error) {
+    if (testimonialAsset && error.code === "ENOENT") {
+      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" });
+      response.end("Not found");
+      return;
+    }
+    throw error;
+  }
+  if (requestedFile === "index.html" && siteOrigin) {
+    const html = content.toString("utf8").replace("</head>", `${buildHomepageSeoTags(siteOrigin)}</head>`);
+    content = Buffer.from(html, "utf8");
+  }
   response.writeHead(200, {
-    "Content-Type": CONTENT_TYPES[path.extname(filePath)],
+    "Content-Type": CONTENT_TYPES[path.extname(filePath).toLowerCase()],
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Frame-Options": "DENY",

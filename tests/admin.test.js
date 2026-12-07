@@ -19,6 +19,29 @@ test("public settings default every mode to on and cap the announcement", () => 
   assert.equal(settings.maintenanceMode, false);
 });
 
+test("public settings keep only complete testimonials with local photo paths and cap the list", () => {
+  const entries = Array.from({ length: 7 }, (_, index) => ({
+    name: ` Learner ${index + 1} `,
+    exam: " SSC CGL ",
+    quote: " Approved feedback ",
+    image: `/assets/testimonials/learner-${index + 1}.jpg`
+  }));
+  const settings = normalizeSettings({
+    testimonials: [
+      ...entries,
+      { ...entries[0], image: "/assets/testimonials/../private.jpg" },
+      { ...entries[0], quote: " " }
+    ]
+  });
+  assert.equal(settings.testimonials.length, 6);
+  assert.deepEqual(settings.testimonials[0], {
+    name: "Learner 1",
+    exam: "SSC CGL",
+    quote: "Approved feedback",
+    image: "/assets/testimonials/learner-1.jpg"
+  });
+});
+
 test("learner passwords are salted scrypt hashes that verify only the right password", async () => {
   const hash = await hashPassword("correct horse");
   assert.match(hash, /^scrypt\$/);

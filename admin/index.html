@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Admin console · Exam Crack</title>
   <link rel="icon" href="/assets/brand/logo.svg?v=2">
-  <link rel="stylesheet" href="/admin/admin.css?v=4">
-  <script defer src="/admin/admin.js?v=2"></script>
+  <link rel="stylesheet" href="/admin/admin.css?v=5">
+  <script defer src="/admin/admin.js?v=3"></script>
 </head>
 <body>
   <main class="admin-shell">
@@ -17,7 +17,7 @@
       <span>Back to home</span>
     </a>
     <section class="auth-card" id="authView" aria-labelledby="authTitle" hidden>
-      <a class="brand" href="/"><img class="brand-wordmark" src="/assets/brand/logo-full.png?v=3" alt="Exam Crack" width="252" height="84"></a>
+      <a class="brand" href="/"><img class="brand-wordmark" src="/assets/brand/logo-full.png?v=4" alt="Exam Crack" width="252" height="84"></a>
       <p class="eyebrow">SECURE ADMIN ACCESS</p>
       <h1 id="authTitle">Sign in to your console</h1>
       <p class="muted">Super Admin and invited partners only. Sign in with your admin email and password.</p>
@@ -50,7 +50,7 @@
 
     <section class="dashboard" id="dashboardView" hidden>
       <aside class="sidebar">
-        <a class="brand" href="/"><img class="brand-wordmark" src="/assets/brand/logo-full.png?v=3" alt="Exam Crack" width="252" height="84"></a>
+        <a class="brand" href="/"><img class="brand-wordmark" src="/assets/brand/logo-full.png?v=4" alt="Exam Crack" width="252" height="84"></a>
         <div class="side-label">INSIGHTS</div>
         <nav class="side-nav" aria-label="Admin sections">
           <button type="button" class="nav-item active" data-view="overview" data-permission="view_dashboard"><span aria-hidden="true">◫</span> Overview</button>
@@ -254,6 +254,13 @@
                 <label class="check-row"><input type="checkbox" name="mode" value="practice"><span><strong>Preparation</strong><small>Topic-wise study and answer explanations.</small></span></label>
                 <label class="check-row"><input type="checkbox" name="mode" value="mock"><span><strong>Mock Test</strong><small>Timed mini-mock exams.</small></span></label>
                 <label class="check-row"><input type="checkbox" name="mode" value="interview"><span><strong>Interview</strong><small>Guided interview practice and mock interviews.</small></span></label>
+              </fieldset>
+              <fieldset class="testimonial-editor">
+                <legend>Landing-page testimonials</legend>
+                <p class="testimonial-editor-note">Add genuine reviews only, with permission to publish the quote, name and photo. Leave a blank entry unpublished.</p>
+                <p class="testimonial-editor-note">Place a JPG, PNG or WebP photo (up to 3 MB) in <code>assets/testimonials/</code>, then enter its path below.</p>
+                <div id="testimonialEntries" class="testimonial-entries"></div>
+                <button class="button button-quiet button-small" id="addTestimonial" type="button">+ Add testimonial</button>
               </fieldset>
               <button class="button button-primary" type="submit">Save app settings <span aria-hidden="true">✓</span></button>
               <p class="status" id="settingsStatus" role="status" aria-live="polite"></p>

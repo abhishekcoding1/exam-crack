@@ -997,11 +997,88 @@ async function invitePartner(event) {
 
 /* ---------------- Settings ---------------- */
 
+const TESTIMONIAL_LIMIT = 6;
+const TESTIMONIAL_PHOTO_PATTERN = /^\/assets\/testimonials\/[A-Za-z0-9][A-Za-z0-9_-]{0,49}\.(?:png|jpe?g|webp)$/i;
+
+function updateTestimonialEntryLabels() {
+  const entries = [...$("#testimonialEntries").children];
+  entries.forEach((entry, index) => {
+    entry.querySelector("legend").textContent = `Testimonial ${index + 1}`;
+    entry.querySelector(".testimonial-remove").setAttribute("aria-label", `Remove testimonial ${index + 1}`);
+  });
+  $("#addTestimonial").disabled = entries.length >= TESTIMONIAL_LIMIT;
+}
+
+function addTestimonialEntry(testimonial = {}) {
+  const entries = $("#testimonialEntries");
+  if (entries.children.length >= TESTIMONIAL_LIMIT) return;
+
+  const fieldset = el("fieldset", { className: "testimonial-entry" });
+  fieldset.append(el("legend", { text: `Testimonial ${entries.children.length + 1}` }));
+  const header = el("div", { className: "testimonial-entry-head" });
+  const remove = el("button", {
+    className: "button button-quiet button-small testimonial-remove",
+    text: "Remove",
+    attrs: { type: "button", "aria-label": `Remove testimonial ${entries.children.length + 1}` }
+  });
+  remove.addEventListener("click", () => {
+    fieldset.remove();
+    if (!entries.children.length) addTestimonialEntry();
+    updateTestimonialEntryLabels();
+  });
+  header.append(remove);
+  fieldset.append(header);
+
+  const fields = el("div", { className: "testimonial-entry-fields" });
+  const addField = (labelText, name, placeholder, maxLength, value, wide = false) => {
+    const label = el("label", { className: wide ? "wide" : "" });
+    label.append(el("span", { text: labelText }));
+    const control = name === "quote"
+      ? el("textarea", { attrs: { maxlength: maxLength, placeholder, "data-testimonial-field": name, rows: 4 } })
+      : el("input", { attrs: { type: "text", maxlength: maxLength, placeholder, "data-testimonial-field": name } });
+    control.value = value || "";
+    label.append(control);
+    fields.append(label);
+  };
+  addField("Reviewer display name", "name", "Learner name", 80, testimonial.name);
+  addField("Exam or preparation track", "exam", "Exam / preparation track", 80, testimonial.exam);
+  addField("Approved review", "quote", "Add the learner’s approved review", 500, testimonial.quote, true);
+  addField("Photo path", "image", "/assets/testimonials/learner-photo.jpg", 140, testimonial.image, true);
+  fieldset.append(fields);
+  entries.append(fieldset);
+  updateTestimonialEntryLabels();
+}
+
+function collectTestimonials() {
+  const testimonials = [...$("#testimonialEntries").children].map(entry =>
+    Object.fromEntries([...entry.querySelectorAll("[data-testimonial-field]")].map(input => [
+      input.dataset.testimonialField,
+      input.value.trim()
+    ]))
+  ).filter(testimonial => Object.values(testimonial).some(Boolean));
+
+  const status = $("#settingsStatus");
+  for (const testimonial of testimonials) {
+    if (!testimonial.name || !testimonial.exam || !testimonial.quote || !testimonial.image) {
+      setStatus(status, "Complete every field for each testimonial, or leave the whole entry blank.", true);
+      return null;
+    }
+    if (!TESTIMONIAL_PHOTO_PATTERN.test(testimonial.image)) {
+      setStatus(status, "Use a local photo path like /assets/testimonials/learner-photo.jpg.", true);
+      return null;
+    }
+  }
+  return testimonials;
+}
+
 async function loadSettings() {
   try {
     const settings = await api("/api/admin/settings");
     $("#announcement").value = settings.announcement;
     $("#maintenanceMode").checked = settings.maintenanceMode;
+    $("#testimonialEntries").replaceChildren();
+    (settings.testimonials || []).forEach(addTestimonialEntry);
+    if (!settings.testimonials?.length) addTestimonialEntry();
     document.querySelectorAll('input[name="mode"]').forEach(input => {
       input.checked = settings.modes[input.value] !== false;
     });
@@ -1014,13 +1091,15 @@ async function saveSettings(event) {
   event.preventDefault();
   const status = $("#settingsStatus");
   const modes = Object.fromEntries([...document.querySelectorAll('input[name="mode"]')].map(input => [input.value, input.checked]));
+  const testimonials = collectTestimonials();
+  if (testimonials === null) return;
   if (!Object.values(modes).some(Boolean) && !confirm("All study modes are switched off. Learners will not be able to study. Save anyway?")) return;
   try {
     await api("/api/admin/settings", {
       method: "PUT",
-      body: JSON.stringify({ announcement: $("#announcement").value.trim(), maintenanceMode: $("#maintenanceMode").checked, modes })
+      body: JSON.stringify({ announcement: $("#announcement").value.trim(), maintenanceMode: $("#maintenanceMode").checked, modes, testimonials })
     });
-    setStatus(status, "Settings saved. Learners see them the next time they load the site.");
+    setStatus(status, `Settings saved with ${testimonials.length} testimonial${testimonials.length === 1 ? "" : "s"}. Learners see them the next time they load the site.`);
   } catch (error) {
     setStatus(status, error.message, true);
   }
@@ -1192,6 +1271,7 @@ function initialize() {
     setStatus($("#inviteStatus"), "");
   });
   $("#settingsForm").addEventListener("submit", saveSettings);
+  $("#addTestimonial").addEventListener("click", () => addTestimonialEntry());
   $("#closeLearner").addEventListener("click", () => $("#learnerDialog").close());
   $("#learnerDialog").addEventListener("click", event => {
     if (event.target === event.currentTarget) event.currentTarget.close();

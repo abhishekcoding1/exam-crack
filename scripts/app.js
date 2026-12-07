@@ -1,5 +1,7 @@
 "use strict";
 
+document.documentElement.classList.add("supports-reveal");
+
 const exams = [
   ["SSC","SSC CGL|SSC CHSL|SSC MTS|SSC GD|SSC CPO|SSC Selection Post","math reasoning english gk"],
   ["Railways","RRB NTPC|RRB Group D|RRB ALP|RRB Technician|RRB JE|RPF Constable|RPF SI","math reasoning science gk"],
@@ -470,7 +472,7 @@ const practiceStats=()=>records.filter(row=>row.type==="practice");
 const mocks=()=>records.filter(row=>row.type==="mock");
 // Server accounts are used whenever the page is served by the Exam Crack Node server with a database.
 // Opening index.html directly keeps the original browser-only test accounts.
-let serverAccounts=false, currentLearner=null, syncTimer=null, syncInFlight=null, authReady=Promise.resolve();
+let serverAccounts=false, currentLearner=null, syncTimer=null, syncInFlight=null, authReady=Promise.resolve(), pendingStudyMode=null;
 let publicSettings={announcement:"",maintenanceMode:false,modes:{practice:true,mock:true,interview:true}};
 const pendingSyncPrefix="exammantra-pending-sync:";
 function newClientId() {
@@ -581,6 +583,7 @@ function showSiteNotice(message,tone) {
   notice.hidden=!message;
   notice.textContent=message||"";
 }
+let refreshTestimonialCarousel=()=>{};
 function applyPublicSettings(settings) {
   publicSettings=settings;
   const message=settings.maintenanceMode
@@ -606,8 +609,13 @@ async function loadPublicSettings() {
   if(!location.protocol.startsWith("http")) return;
   try {
     const response=await fetch("/api/public-settings",{cache:"no-cache"});
-    if(response.ok) applyPublicSettings(await response.json());
-  } catch {}
+    if(!response.ok) throw new Error(`Public settings request failed with HTTP ${response.status}.`);
+    const settings=await response.json();
+    applyPublicSettings(settings);
+    renderLandingTestimonials(settings.testimonials);
+  } catch(error) {
+    console.error("[public-settings] Could not load public settings:",error);
+  }
 }
 function add(parent, tag, value, className) {
   const el=document.createElement(tag);
@@ -615,6 +623,60 @@ function add(parent, tag, value, className) {
   if(className) el.className=className;
   parent.append(el);
   return el;
+}
+function renderLandingTestimonials(testimonials) {
+  const entries=Array.isArray(testimonials)?testimonials.slice(0,6).filter(entry=>
+    entry&&typeof entry.name==="string"&&entry.name.trim()
+    &&typeof entry.exam==="string"&&entry.exam.trim()
+    &&typeof entry.quote==="string"&&entry.quote.trim()
+    &&typeof entry.image==="string"&&/^\/assets\/testimonials\/[A-Za-z0-9][A-Za-z0-9_-]{0,49}\.(?:png|jpe?g|webp)$/i.test(entry.image)
+  ):[];
+  if(!entries.length) return;
+
+  const section=document.querySelector(".landing-testimonials");
+  const eyebrow=document.querySelector(".landing-testimonials .landing-section-heading .eyebrow");
+  const title=$("landingTestimonialsTitle");
+  const description=document.querySelector(".landing-testimonials .landing-section-heading>p:last-child");
+  const track=$("landingTestimonialTrack");
+  const carousel=$("landingTestimonialCarousel");
+  if(!section||!eyebrow||!title||!description||!track||!carousel) return;
+  eyebrow.textContent="LEARNER STORIES";
+  title.textContent="Hear from learners preparing for what’s next.";
+  description.textContent="Shared with permission by learners using Exam Crack for their preparation.";
+  carousel.setAttribute("aria-label","Learner testimonials");
+  $("testimonialPagination").setAttribute("aria-label","Choose a page of learner testimonials");
+  $("testimonialPrevious").setAttribute("aria-label","Previous testimonials");
+  $("testimonialNext").setAttribute("aria-label","Next testimonials");
+  track.replaceChildren(...entries.map((entry,index)=>{
+    const card=document.createElement("article");
+    card.className="landing-testimonial-card";
+    card.setAttribute("role","group");
+    card.setAttribute("aria-roledescription","slide");
+    card.setAttribute("aria-label",`Testimonial ${index+1} of ${entries.length}`);
+
+    const top=add(card,"div",undefined,"testimonial-card-top");
+    add(top,"span",String(index+1).padStart(2,"0"),"highlight-number").setAttribute("aria-hidden","true");
+    add(top,"span",entry.exam.trim(),"highlight-category");
+    add(card,"blockquote",entry.quote.trim());
+
+    const footer=add(card,"footer");
+    const avatar=add(footer,"img",undefined,"testimonial-avatar");
+    avatar.src=entry.image;
+    avatar.alt="";
+    avatar.loading="lazy";
+    avatar.addEventListener("error",()=>{
+      const fallback=document.createElement("span");
+      fallback.className="testimonial-avatar-fallback";
+      fallback.textContent=entry.name.trim().charAt(0).toUpperCase();
+      avatar.replaceWith(fallback);
+    },{once:true});
+    const identity=add(footer,"span");
+    add(identity,"strong",entry.name.trim());
+    add(identity,"small",entry.exam.trim());
+    return card;
+  }));
+  section.hidden=false;
+  refreshTestimonialCarousel();
 }
 const svgNamespace="http://www.w3.org/2000/svg";
 const iconPaths={
@@ -735,6 +797,8 @@ function openAuthDialog(view) {
 function enterStudyApp(account) {
   const dialog=$("welcomeAuthPanel");
   if(dialog.open) dialog.close();
+  if(pendingStudyMode && publicSettings.modes[pendingStudyMode]!==false) mode=pendingStudyMode;
+  pendingStudyMode=null;
   document.body.classList.add("authenticated");
   [$("practiceTab"),$("mockTab"),$("interviewTab")].forEach(tab=>{
     tab.setAttribute("aria-pressed",String(tab.id===`${mode}Tab`));
@@ -746,6 +810,7 @@ function enterStudyApp(account) {
   $("accountGreeting").hidden=false;
   $("accountGreeting").textContent=account.name;
   $("logoutBtn").hidden=false;
+  updateModeContent();
   if(publicSettings.modes[mode]===false) applyPublicSettings(publicSettings);
 }
 function returnToLanding(message) {
@@ -884,6 +949,12 @@ function initializeLocalAuth() {
   document.querySelectorAll("[data-landing-auth]").forEach(button=>{
     button.onclick=()=>openAuthDialog("signup");
   });
+  document.querySelectorAll("[data-landing-mode]").forEach(button=>{
+    button.onclick=()=>{
+      pendingStudyMode=button.dataset.landingMode;
+      openAuthDialog("login");
+    };
+  });
   $("logoutBtn").onclick=async()=>{
     if(serverAccounts) {
       const button=$("logoutBtn");
@@ -906,6 +977,21 @@ function initializeLocalAuth() {
   };
   document.querySelectorAll("[data-auth-view]").forEach(button=>{
     button.onclick=()=>openAuthDialog(button.dataset.authView);
+  });
+  document.querySelectorAll(".auth-password-toggle").forEach(button=>{
+    const input=document.getElementById(button.getAttribute("aria-controls"));
+    if(!(input instanceof HTMLInputElement)) {
+      console.error("Password visibility control is missing its input.");
+      return;
+    }
+    button.addEventListener("click",()=>{
+      const visible=input.type==="password";
+      input.type=visible?"text":"password";
+      const label=visible?"Hide password":"Show password";
+      button.setAttribute("aria-pressed",String(visible));
+      button.setAttribute("aria-label",label);
+      button.title=label;
+    });
   });
   $("signupForm").addEventListener("submit",event=>{
     event.preventDefault();
@@ -932,7 +1018,7 @@ async function restoreSession() {
     const note=document.querySelector(".test-auth-note");
     if(note) note.textContent="Your account and study progress are saved securely to Exam Crack, so you can continue on any device.";
     const footerNote=document.querySelector(".footer-note");
-    if(footerNote?.lastChild) footerNote.lastChild.textContent=" Your progress is saved to your Exam Crack account.";
+    if(footerNote?.lastChild) footerNote.lastChild.textContent=" Progress saves automatically to your Exam Crack account.";
     if(server.authenticated) {
       startServerSession(server);
       return;
@@ -1154,7 +1240,23 @@ function updateModeContent() {
 }
 function setMode(next) {
   if(!document.body.classList.contains("authenticated")) {
-    openAuthDialog("login");
+    if(next===mode || modeSwitchTimer!==null) {
+      $("landing").hidden=true;
+      home.hidden=false;
+      updateModeContent();
+      window.scrollTo({top:0,behavior:"instant"});
+      return;
+    }
+    if(publicSettings.modes[next]===false) {
+      studyAllowed(next);
+      return;
+    }
+    pendingStudyMode=null;
+    mode=next;
+    $("landing").hidden=true;
+    home.hidden=false;
+    updateModeContent();
+    window.scrollTo({top:0,behavior:"instant"});
     return;
   }
   if(next===mode || modeSwitchTimer!==null) return;
@@ -1216,6 +1318,11 @@ function startSheet(title,meta) {
   return sheet;
 }
 function openExam(exam) {
+  if(!document.body.classList.contains("authenticated")) {
+    pendingStudyMode=mode;
+    openAuthDialog("signup");
+    return;
+  }
   if(!studyAllowed(mode)) return;
   active=null;
   window.scrollTo(0,0);
@@ -1253,6 +1360,11 @@ function openIeltsTasks(exam) {
   render();
 }
 function startInterviewPractice(category) {
+  if(!document.body.classList.contains("authenticated")) {
+    pendingStudyMode="interview";
+    openAuthDialog("signup");
+    return;
+  }
   if(!studyAllowed("interview")) return;
   if(!leave()) return;
   interviewPractice={category,index:0,answers:Array(category.questions.length).fill(""),showGuide:false};
@@ -1740,7 +1852,7 @@ function svgBrandMark(x,y,size) {
   return `<g transform="translate(${x} ${y}) scale(${scale})">${brandMarkArtwork}</g>`;
 }
 // The original Exam Crack wordmark, embedded as a data URL so the downloaded certificate stays one self-contained file.
-const ORIGINAL_LOGO_SRC="assets/brand/logo-full.png?v=3";
+const ORIGINAL_LOGO_SRC="assets/brand/logo-full.png?v=4";
 let certificateLogoDataUrl=null, certificateLogoRequest=null;
 function loadCertificateLogo() {
   if(!certificateLogoRequest) {
@@ -2033,6 +2145,150 @@ document.querySelector("[data-footer-progress]").onclick=()=>{
   }
   $("progressBtn").click();
 };
+function setupSectionReveals() {
+  const sections=[...document.querySelectorAll(
+    "#landing > section, #home > section, footer > .footer-newsletter, footer > .footer-main, footer > .footer-bottom"
+  )];
+  sections.forEach(section=>{
+    section.classList.add("reveal-section");
+    section.querySelectorAll(".landing-benefit-card,.landing-mode-card,.landing-testimonial-card,.journey-steps li").forEach((item,index)=>{
+      item.style.setProperty("--reveal-order",index);
+    });
+  });
+  const revealAll=()=>sections.forEach(section=>section.classList.add("is-revealed"));
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)) {
+    revealAll();
+    return;
+  }
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  sections.forEach(section=>observer.observe(section));
+}
+function setupTestimonialCarousel() {
+  const carousel=$("landingTestimonialCarousel");
+  const track=$("landingTestimonialTrack");
+  const controls=$("testimonialControls");
+  const pagination=$("testimonialPagination");
+  const previous=$("testimonialPrevious");
+  const next=$("testimonialNext");
+  if(!carousel||!track||!controls||!pagination||!previous||!next) return;
+
+  let cards=[];
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let pageStarts=[];
+  let pageOffsets=[];
+  let visibleCount=1;
+  let currentPage=0;
+  let scrollFrame=0;
+  let resizeFrame=0;
+
+  function updateControls() {
+    [...pagination.children].forEach((button,index)=>{
+      button.setAttribute("aria-current",String(index===currentPage));
+      button.setAttribute("aria-label",`Show slides ${pageStarts[index]+1} to ${Math.min(cards.length,pageStarts[index]+visibleCount)}`);
+    });
+  }
+  function goToPage(index) {
+    if(!pageOffsets.length) return;
+    currentPage=(index+pageOffsets.length)%pageOffsets.length;
+    updateControls();
+    track.scrollTo({
+      left:pageOffsets[currentPage],
+      behavior:reducedMotion.matches?"auto":"smooth"
+    });
+  }
+  function syncPageToScroll() {
+    const scrollLeft=track.scrollLeft;
+    let nearestPage=0;
+    let nearestDistance=Infinity;
+    pageOffsets.forEach((offset,index)=>{
+      const distance=Math.abs(offset-scrollLeft);
+      if(distance<nearestDistance) {
+        nearestDistance=distance;
+        nearestPage=index;
+      }
+    });
+    if(nearestPage!==currentPage) {
+      currentPage=nearestPage;
+      updateControls();
+    }
+  }
+  function rebuildPages() {
+    cards=[...track.querySelectorAll(".landing-testimonial-card")];
+    if(!cards.length) {
+      pageStarts=[];
+      pageOffsets=[];
+      pagination.replaceChildren();
+      controls.hidden=true;
+      return;
+    }
+    const gap=parseFloat(getComputedStyle(track).columnGap)||0;
+    const cardWidth=cards[0].getBoundingClientRect().width;
+    if(!track.clientWidth||!cardWidth) return;
+    visibleCount=Math.max(1,Math.min(cards.length,Math.floor((track.clientWidth+gap)/(cardWidth+gap))));
+    const lastStart=Math.max(0,cards.length-visibleCount);
+    pageStarts=[];
+    for(let start=0;start<cards.length;start+=visibleCount) {
+      pageStarts.push(Math.min(start,lastStart));
+    }
+    pageStarts=[...new Set(pageStarts)];
+    pageOffsets=pageStarts.map(start=>{
+      const trackRect=track.getBoundingClientRect();
+      const cardRect=cards[start].getBoundingClientRect();
+      return Math.max(0,cardRect.left-trackRect.left+track.scrollLeft-track.clientLeft);
+    });
+    currentPage=Math.min(currentPage,pageStarts.length-1);
+
+    if(pagination.children.length!==pageStarts.length) {
+      pagination.replaceChildren(...pageStarts.map((start,index)=>{
+        const button=document.createElement("button");
+        button.className="testimonial-dot";
+        button.type="button";
+        button.addEventListener("click",()=>goToPage(index));
+        return button;
+      }));
+    }
+    controls.hidden=pageStarts.length<2;
+    syncPageToScroll();
+    updateControls();
+  }
+
+  previous.addEventListener("click",()=>goToPage(currentPage-1));
+  next.addEventListener("click",()=>goToPage(currentPage+1));
+  track.addEventListener("scroll",()=>{
+    if(scrollFrame) return;
+    scrollFrame=window.requestAnimationFrame(()=>{
+      scrollFrame=0;
+      syncPageToScroll();
+    });
+  },{passive:true});
+  track.addEventListener("keydown",event=>{
+    const destinations={ArrowLeft:currentPage-1,ArrowRight:currentPage+1,Home:0,End:pageStarts.length-1};
+    if(!Object.prototype.hasOwnProperty.call(destinations,event.key)) return;
+    event.preventDefault();
+    goToPage(destinations[event.key]);
+  });
+  window.addEventListener("resize",()=>{
+    if(resizeFrame) window.cancelAnimationFrame(resizeFrame);
+    resizeFrame=window.requestAnimationFrame(()=>{
+      resizeFrame=0;
+      rebuildPages();
+    });
+  });
+  refreshTestimonialCarousel=()=>{
+    currentPage=0;
+    track.scrollLeft=0;
+    rebuildPages();
+  };
+  rebuildPages();
+}
+setupSectionReveals();
+setupTestimonialCarousel();
 $("footerYear").textContent=new Date().getFullYear();
 $("examTrackCount").textContent=String(exams.length);
 $("questionLanguageCount").textContent=String(questionLanguages.length);
@@ -2300,7 +2556,43 @@ $("themeToggle").addEventListener("click",()=>{
     });
     if(focus) tab.focus();
   }
-  tabs.forEach(tab=>tab.addEventListener("click",()=>selectTab(tab,false)));
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const hoverCapable=window.matchMedia("(hover: hover) and (pointer: fine)");
+  let autoAdvance=null;
+  const pauseAutoAdvance=()=>{clearInterval(autoAdvance);autoAdvance=null;};
+  const hasPauseReason=()=>reducedMotion.matches||document.hidden
+    ||(hoverCapable.matches&&tablist.matches(":hover"))
+    ||Boolean(tablist.querySelector(":focus-visible"));
+  function startAutoAdvance() {
+    pauseAutoAdvance();
+    if(hasPauseReason()) return;
+    autoAdvance=window.setInterval(()=>{
+      if(hasPauseReason()) {
+        pauseAutoAdvance();
+        return;
+      }
+      const current=tabs.findIndex(tab=>tab.getAttribute("aria-selected")==="true");
+      selectTab(tabs[(current+1)%tabs.length],false);
+    },4200);
+  }
+  tabs.forEach(tab=>tab.addEventListener("click",()=>{
+    selectTab(tab,false);
+    startAutoAdvance();
+  }));
+  tablist.addEventListener("mouseenter",pauseAutoAdvance);
+  tablist.addEventListener("mouseleave",startAutoAdvance);
+  tablist.addEventListener("focusin",pauseAutoAdvance);
+  tablist.addEventListener("focusout",event=>{
+    if(!tablist.contains(event.relatedTarget)) startAutoAdvance();
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) pauseAutoAdvance();
+    else startAutoAdvance();
+  });
+  reducedMotion.addEventListener?.("change",()=>{
+    if(reducedMotion.matches) pauseAutoAdvance();
+    else startAutoAdvance();
+  });
   tablist.addEventListener("keydown",event=>{
     const index=tabs.indexOf(document.activeElement);
     if(index<0) return;
@@ -2309,6 +2601,7 @@ $("themeToggle").addEventListener("click",()=>{
     event.preventDefault();
     selectTab(tabs[(next+tabs.length)%tabs.length],true);
   });
+  startAutoAdvance();
 })();
 
 // Landing "inside your account" tour: real app screens that play like a short video.

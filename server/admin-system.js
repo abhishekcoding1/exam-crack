@@ -30,8 +30,12 @@ const ALLOWED_PERMISSIONS = new Set(Object.keys(PERMISSIONS));
 const DEFAULT_SETTINGS = Object.freeze({
   announcement: "",
   maintenanceMode: false,
-  modes: { practice: true, mock: true, interview: true }
+  modes: { practice: true, mock: true, interview: true },
+  testimonials: []
 });
+const MAX_TESTIMONIALS = 6;
+const MAX_TESTIMONIAL_PHOTO_BYTES = 3 * 1024 * 1024;
+const TESTIMONIAL_PHOTO_PATTERN = /^\/assets\/testimonials\/[A-Za-z0-9][A-Za-z0-9_-]{0,49}\.(?:png|jpe?g|webp)$/i;
 const MAGIC_LINK_MINUTES = 15;
 const SESSION_DAYS = 30;
 const INVITE_DAYS = 14;
@@ -40,6 +44,24 @@ const SESSION_COOKIE = "exam_admin_session";
 const IST_OFFSET_MINUTES = 330;
 const UUID_PATTERN = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 const CERTIFICATE_PATTERN = /^E[MC]-\d{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
+
+function isValidTestimonial(value) {
+  return Boolean(value && typeof value === "object"
+    && typeof value.name === "string" && value.name.trim().length > 0 && value.name.length <= 80
+    && typeof value.exam === "string" && value.exam.trim().length > 0 && value.exam.length <= 80
+    && typeof value.quote === "string" && value.quote.trim().length > 0 && value.quote.length <= 500
+    && typeof value.image === "string" && TESTIMONIAL_PHOTO_PATTERN.test(value.image));
+}
+
+function normalizeTestimonials(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, MAX_TESTIMONIALS).map(entry => ({
+    name: typeof entry?.name === "string" ? entry.name.trim().slice(0, 80) : "",
+    exam: typeof entry?.exam === "string" ? entry.exam.trim().slice(0, 80) : "",
+    quote: typeof entry?.quote === "string" ? entry.quote.trim().slice(0, 500) : "",
+    image: typeof entry?.image === "string" ? entry.image.trim().slice(0, 140) : ""
+  })).filter(isValidTestimonial);
+}
 
 function normalizePermissions(value) {
   if (!Array.isArray(value)) return [];
@@ -59,7 +81,8 @@ function normalizeSettings(value) {
       practice: modes.practice !== false,
       mock: modes.mock !== false,
       interview: modes.interview !== false
-    }
+    },
+    testimonials: normalizeTestimonials(settings.testimonials)
   };
 }
 
@@ -956,22 +979,44 @@ function createAdminSystem({ pool, mailer, rootDir }) {
     });
   }
 
+  async function verifyTestimonialPhotos(testimonials) {
+    for (const testimonial of testimonials) {
+      const filePath = path.join(rootDir, "assets", "testimonials", path.basename(testimonial.image));
+      let photo;
+      try {
+        photo = await fs.stat(filePath);
+      } catch (error) {
+        if (error.code === "ENOENT") {
+          throw httpError(400, "A testimonial photo was not found. Add it under assets/testimonials/ and check its path.");
+        }
+        throw error;
+      }
+      if (!photo.isFile() || photo.size > MAX_TESTIMONIAL_PHOTO_BYTES) {
+        throw httpError(400, "Testimonial photos must be image files no larger than 3 MB.");
+      }
+    }
+  }
+
   async function saveSettings(request, user) {
     const body = await readJson(request);
     if (typeof body.announcement !== "string" || body.announcement.length > 240
       || typeof body.maintenanceMode !== "boolean"
       || !body.modes || typeof body.modes !== "object"
-      || ["practice", "mock", "interview"].some(key => typeof body.modes[key] !== "boolean")) {
-      throw httpError(400, "Settings are invalid. Keep the announcement under 241 characters and choose a value for every study mode.");
+      || ["practice", "mock", "interview"].some(key => typeof body.modes[key] !== "boolean")
+      || !Array.isArray(body.testimonials) || body.testimonials.length > MAX_TESTIMONIALS
+      || body.testimonials.some(testimonial => !isValidTestimonial(testimonial))) {
+      throw httpError(400, "Settings are invalid. Check the announcement, study modes and testimonial fields.");
     }
     const value = normalizeSettings(body);
+    await verifyTestimonialPhotos(value.testimonials);
     await inTransaction(async client => {
       await client.query(
         "UPDATE app_settings SET value = $1, updated_by = $2, updated_at = UTC_TIMESTAMP(3) WHERE setting_key = 'public'",
         [JSON.stringify(value), user.id]
       );
       await audit(client, user, "settings.updated", "public", {
-        announcement: value.announcement ? "set" : "cleared", maintenanceMode: value.maintenanceMode, modes: value.modes
+        announcement: value.announcement ? "set" : "cleared", maintenanceMode: value.maintenanceMode,
+        modes: value.modes, testimonialCount: value.testimonials.length
       });
     });
     return value;
