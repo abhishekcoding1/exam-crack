@@ -1092,9 +1092,12 @@ html.supports-reveal .reveal-section.is-revealed .journey-steps li{opacity:1;tra
   .hero-slide .hero-title{font-size:clamp(2rem,5vw,3.8rem)}
   .mock-hero{grid-template-columns:1.05fr .95fr;gap:24px}
   .mock-hero .hero-title{font-size:clamp(2.1rem,5.2vw,3.5rem)}
-  .welcome{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:26px}
+  /* Tablet: same order as mobile, content first and the account card below it at full width. */
+  .welcome{grid-template-columns:1fr;gap:26px;min-height:0}
+  .welcome-copy,.welcome-value{grid-column:1;grid-row:auto}
+  .welcome-value{max-width:none;justify-self:stretch}
   .welcome-copy h1{font-size:clamp(2.65rem,5.4vw,3.7rem)}
-  .welcome-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:24px}
+  .welcome-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;margin-top:24px}
   .footer-main{grid-template-columns:minmax(0,1.2fr) minmax(120px,.8fr) minmax(140px,.8fr);gap:22px}
   .footer-newsletter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
   .footer-newsletter form{max-width:380px}
@@ -1128,7 +1131,7 @@ html.supports-reveal .reveal-section.is-revealed .journey-steps li{opacity:1;tra
   .welcome-copy,.welcome-value{grid-column:1;grid-row:auto}
   .welcome-copy h1{font-size:clamp(2.25rem,8vw,3rem)}
   .welcome-copy>p:not(.eyebrow){margin:14px 0}
-  .welcome-stats{margin-top:22px;padding-top:16px}
+  .welcome-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;padding-top:16px}
   .welcome-value{max-width:none;justify-self:stretch;padding:22px}
   .landing-benefits{padding:8px 0 36px}
   .landing-benefits>.landing-section-heading{margin-bottom:22px}
@@ -1628,7 +1631,17 @@ html[data-theme="light"] .welcome-keypoints li::before{border-color:#b9d77a;back
 .welcome-keypoints strong{font-size:.87rem;line-height:1.3}
 .welcome-keypoints span{color:var(--muted);font-size:.76rem;line-height:1.5}
 @keyframes welcomePanelIn{from{opacity:0;transform:translateY(4px)}}
-@container (max-width:620px){.welcome-keypoints{grid-template-columns:1fr;gap:12px}}
+/* Laptop and tablet widths: the three keypoints stay in one row, with the check above each title so the text keeps its width. */
+@container (max-width:620px){
+  .welcome-tabpanel{padding:16px}
+  .welcome-keypoints{gap:14px}
+  .welcome-keypoints li{padding:27px 0 0}
+}
+/* Phones: one keypoint per line. */
+@container (max-width:440px){
+  .welcome-keypoints{grid-template-columns:1fr;gap:12px}
+  .welcome-keypoints li{padding:0 0 0 29px}
+}
 @media(max-width:640px){.welcome-copy h1{font-size:clamp(2.05rem,8.4vw,2.7rem)}.welcome-tabs{margin:18px 0 22px}}
 @media(prefers-reduced-motion:reduce){.welcome-tabpanel:not([hidden]){animation:none}}
 
