@@ -58,7 +58,8 @@ The homepage carousel shows clearly labelled testimonial placeholders until genu
 | `npm start` | Starts the server and serves the app |
 | `npm run sync` | Runs one recruitment-updates sync and exits |
 | `npm run admin:password -- you@example.com` | Sets an admin password (typed at a hidden prompt) |
-| `npm test` | Runs the automated tests (admin system and recruitment logic) |
+| `npm test` | Runs the automated tests |
+| `npm run stamp` | Writes content-hash `?v=` numbers into `index.html` and `admin/index.html` (run before committing, so static hosting such as GitHub Pages gets fresh files) |
 
 ## Admin console
 
@@ -101,10 +102,12 @@ To keep syncing while your computer is off, deploy the server to an always-on ho
 
 Opening `index.html` directly in a browser still runs practice and mock tests, but only as a local test mode. Accounts and progress are kept in that browser only, and recruitment updates do not load. This mode is not secure authentication. Use `npm start` for real use.
 
+The same applies to **GitHub Pages** (https://abhishekcoding1.github.io/exam-crack/). Pages serves only static files, with no Node server and no MySQL. An account created on one device or browser does not exist on another, so the same email cannot sign in on a second device. Admin, sync across devices and recruitment updates need the Node server hosted with a MySQL database.
+
 ## Performance and caching
 
 - The server compresses HTML, CSS, JavaScript and SVG with Brotli or gzip.
-- **Automatic versions:** when the server sends `index.html` or `admin/index.html`, it replaces each `?v=` on the main CSS, JS and logo files with a hash of that file. Browsers keep these files for a year, and any change gets a new URL straight away. You never need to bump `?v=` by hand.
+- **Automatic versions:** when the server sends `index.html` or `admin/index.html`, it replaces each `?v=` on the main CSS, JS and logo files with a hash of that file. Browsers keep these files for a year, and any change gets a new URL straight away. You never need to bump `?v=` by hand. Static hosting such as GitHub Pages has no server to do this, so run `npm run stamp` before committing.
 - Pages are rechecked on every visit, and other images are cached for a day.
 - **Service worker (`sw.js`):** repeat visits load from the device. The landing page is always fetched fresh when online (the saved copy is used only offline). Versioned files are served from the device, images refresh in the background, and API, login and admin requests are never cached. To clear every cache on all devices, change `CACHE_VERSION` in `sw.js`. Service workers run only on HTTPS or on localhost.
 - The pages use resized WebP images (`logo-full.webp` and `illustration-*.webp`). The large PNG originals are kept for the downloadable certificate and as sources.

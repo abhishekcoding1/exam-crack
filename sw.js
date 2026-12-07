@@ -9,10 +9,12 @@
  *
  * To clear every cache on all devices, change CACHE_VERSION.
  */
-const CACHE_VERSION = "ec-1";
+const CACHE_VERSION = "ec-2";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const NETWORK_TIMEOUT_MS = 4000;
+// The folder the site is served from: "/" on the Exam Crack server, "/exam-crack/" on GitHub Pages.
+const BASE = new URL(self.registration.scope).pathname;
 
 self.addEventListener("install", event => {
   event.waitUntil(self.skipWaiting());
@@ -28,12 +30,14 @@ self.addEventListener("activate", event => {
 });
 
 function isExcluded(url) {
-  return url.pathname.startsWith("/api/")
-    || url.pathname === "/admin"
-    || url.pathname.startsWith("/admin/")
-    || url.pathname === "/sw.js"
-    || url.pathname === "/robots.txt"
-    || url.pathname === "/sitemap.xml";
+  const local = url.pathname.startsWith(BASE) ? url.pathname.slice(BASE.length - 1) : null;
+  return local === null
+    || local.startsWith("/api/")
+    || local === "/admin"
+    || local.startsWith("/admin/")
+    || local === "/sw.js"
+    || local === "/robots.txt"
+    || local === "/sitemap.xml";
 }
 
 async function pageResponse(event) {
@@ -44,10 +48,10 @@ async function pageResponse(event) {
       fetch(event.request),
       new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), NETWORK_TIMEOUT_MS))
     ]);
-    if (network.ok) await cache.put("/", network.clone());
+    if (network.ok) await cache.put(BASE, network.clone());
     return network;
   } catch {
-    const cached = await cache.match("/");
+    const cached = await cache.match(BASE);
     if (cached) return cached;
     return fetch(event.request);
   }
@@ -94,14 +98,14 @@ self.addEventListener("fetch", event => {
 
   if (request.mode === "navigate") {
     // Only the landing page is a cacheable page; anything else goes straight to the network.
-    if (url.pathname === "/" || url.pathname === "/index.html") event.respondWith(pageResponse(event));
+    if (url.pathname === BASE || url.pathname === `${BASE}index.html`) event.respondWith(pageResponse(event));
     return;
   }
   if (url.searchParams.has("v")) {
     event.respondWith(versionedResponse(request));
     return;
   }
-  if (url.pathname.startsWith("/assets/")) {
+  if (url.pathname.startsWith(`${BASE}assets/`)) {
     event.respondWith(imageResponse(event));
   }
 });

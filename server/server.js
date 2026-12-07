@@ -21,6 +21,7 @@ const mailer = require("nodemailer");
 const { createAdminSystem } = require("./admin-system");
 const { createLearnerSystem } = require("./learner-system");
 const { buildHomepageSeoTags, buildRobotsTxt, buildSitemapXml, normalizeSiteOrigin } = require("./seo");
+const { createAssetVersioner } = require("./asset-versions");
 const database = createDb(process.env.DATABASE_URL, mysql);
 const adminSystem = createAdminSystem({ pool: database, mailer, rootDir: ROOT });
 const learnerSystem = createLearnerSystem({ pool: database, rootDir: ROOT });
@@ -76,35 +77,8 @@ const CONTENT_TYPES = {
   ".png": "image/png",
   ".webp": "image/webp"
 };
-// Files the pages link with "?v=". The server replaces that number with a hash of the file,
-// so any change reaches visitors at once and long browser caching never serves an old copy.
-const VERSIONED_ASSETS = [
-  "styles/style.css",
-  "scripts/app.js",
-  "admin/admin.css",
-  "admin/admin.js",
-  "assets/brand/logo-full.webp",
-  "assets/brand/logo.svg"
-];
-const assetVersions = new Map();
-
-async function assetVersion(file) {
-  const stat = await fs.stat(path.join(ROOT, file));
-  const known = assetVersions.get(file);
-  if (known && known.mtimeMs === stat.mtimeMs && known.size === stat.size) return known.hash;
-  const hash = crypto.createHash("sha1").update(await fs.readFile(path.join(ROOT, file))).digest("hex").slice(0, 10);
-  assetVersions.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, hash });
-  return hash;
-}
-
-async function stampAssetVersions(html) {
-  for (const file of VERSIONED_ASSETS) {
-    const pattern = new RegExp(`(["'(]/?${file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\?v=[^"')\\s]*`, "g");
-    if (pattern.test(html)) html = html.replace(pattern, `$1?v=${await assetVersion(file)}`);
-  }
-  return html;
-}
-
+// Pages get content-hash ?v= numbers, so year-long browser caching never serves an old file.
+const { stampAssetVersions } = createAssetVersioner(ROOT);
 // Text files are compressed before sending; images are already compressed.
 const COMPRESSIBLE = new Set([".html", ".css", ".js", ".svg"]);
 const compressedCache = new Map();

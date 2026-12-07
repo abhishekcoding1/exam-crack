@@ -918,7 +918,8 @@ async function signInTestAccount(form) {
     const account=readTestAccounts().find(saved=>saved.email===email);
     const password=form.elements.password.value;
     if(!account) {
-      updateAuthMessage(messageId,"Email or password is incorrect. Check your details or create an account.");
+      // Without the Exam Crack server (for example on GitHub Pages) accounts live only in the browser that created them.
+      updateAuthMessage(messageId,"No account with this email is saved on this device. In this preview version, accounts are kept only in the browser where they were created, so please sign up here.");
       return;
     }
     const result=await passwordHash(password,account.salt);
@@ -2667,6 +2668,7 @@ $("themeToggle").addEventListener("click",()=>{
 // Service worker: repeat visits load from the device; pages are always fetched fresh when online (see /sw.js).
 if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol.startsWith("http")) {
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("/sw.js").catch(()=>{});
+    // Relative path, so it also works when the site lives in a sub-folder (GitHub Pages: /exam-crack/).
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
   });
 }
