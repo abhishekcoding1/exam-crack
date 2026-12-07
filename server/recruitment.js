@@ -1,24 +1,40 @@
 "use strict";
 
+// Official sources the notice bot reads (see server/notice-sources.js for how each one is fetched).
 const SOURCE_DETAILS = {
   ssc: {
     name: "Staff Selection Commission",
-    note: "The public SSC notice endpoint returned HTTP 203 because query parameters are missing. Its required query contract could not be verified, so automatic requests are paused rather than guessed."
+    site: "https://ssc.gov.in/",
+    note: "Read from the official SSC notice board."
   },
   upsc: {
     name: "Union Public Service Commission",
-    note: "Official RSS feed: recruitment advertisements. Notices are matched only when their official title identifies this exact exam."
+    site: "https://www.upsc.gov.in/active-examinations/",
+    note: "Read from UPSC Active Examinations and the official advertisements feed."
   },
-  railways: {
-    name: "Railway Recruitment Boards",
-    note: "The checked official RRB sites failed TLS certificate validation from this machine. Certificate checks are not bypassed."
+  ibps: {
+    name: "Institute of Banking Personnel Selection",
+    site: "https://www.ibps.in/",
+    note: "Read from the latest notices on the official IBPS website."
+  },
+  nta: {
+    name: "National Testing Agency · UGC NET",
+    site: "https://ugcnet.nta.ac.in/",
+    note: "Read from the official UGC NET website."
+  },
+  mppsc: {
+    name: "Madhya Pradesh Public Service Commission",
+    site: "https://mppsc.mp.gov.in/",
+    note: "Read from the official MPPSC website."
   }
 };
 
 const EXAMS_BY_SOURCE = {
-  ssc: ["SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD", "SSC CPO", "SSC Selection Post"],
-  upsc: ["UPSC Civil Services · CSAT"],
-  railways: ["RRB NTPC", "RRB Group D", "RRB ALP", "RRB Technician", "RRB JE", "RPF Constable", "RPF SI"]
+  ssc: ["SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD", "SSC CPO", "SSC Selection Post", "Delhi Police Constable"],
+  upsc: ["UPSC Civil Services · CSAT", "NDA · GAT Practice", "CDS", "CAPF AC"],
+  ibps: ["IBPS PO", "IBPS Clerk / CSA", "IBPS RRB Officer Scale I", "IBPS RRB Office Assistant", "SBI PO", "SBI Clerk"],
+  nta: ["UGC NET · Paper 1"],
+  mppsc: ["MPPSC State Service"]
 };
 
 const EXAM_PATTERNS = {
@@ -26,29 +42,77 @@ const EXAM_PATTERNS = {
     ["SSC CGL", /\b(?:ssc\s+cgl|combined\s+graduate\s+level)\b/i],
     ["SSC CHSL", /\b(?:ssc\s+chsl|combined\s+higher\s+secondary(?:\s+level)?)\b/i],
     ["SSC MTS", /\b(?:ssc\s+)?mts\b|\bmulti[-\s]tasking\b/i],
-    ["SSC GD", /\b(?:ssc\s+gd|constable\s+gd|general\s+duty\s+constable)\b/i],
-    ["SSC CPO", /\bssc\s+cpo\b|\bsub[-\s]inspector\s+in\s+(?:delhi\s+police|capfs)\b/i],
-    ["SSC Selection Post", /\b(?:ssc\s+)?selection\s+post\b/i]
+    ["SSC GD", /\b(?:ssc\s+gd|constable\s*\(?\s*gd\b|general\s+duty\s+constable)/i],
+    ["SSC CPO", /\bssc\s+cpo\b|\b(?:sub[-\s]inspectors?|si)\s+in\s+(?:delhi\s+police|dp|capfs)\b/i],
+    ["SSC Selection Post", /\b(?:ssc\s+)?selection\s+post\b/i],
+    ["Delhi Police Constable", /\bconstable\b.{0,40}\bdelhi\s+police\b|\bdelhi\s+police\b.{0,40}\bconstable\b/i]
   ],
   upsc: [
-    ["UPSC Civil Services · CSAT", /\bupsc\s+cse\b|\b(?:upsc\s+)?civil\s+services(?:\s*(?:\(\s*(?:preliminary|mains)\s*\)|(?:\s+(?:preliminary|mains))))?\s+(?:examination|exam)\b/i]
+    ["UPSC Civil Services · CSAT", /\bupsc\s+cse\b|\b(?:upsc\s+)?civil\s+services(?:\s*(?:\(\s*(?:preliminary|prelims?|mains?)\s*\)|(?:\s+(?:preliminary|prelims?|mains?))))?\s*,?\s+(?:examination|exam)\b/i],
+    ["NDA · GAT Practice", /\bnational\s+defence\s+academy\b|\bnda\b/i],
+    ["CDS", /\bcombined\s+defence\s+services\b|\bcds\b/i],
+    ["CAPF AC", /\bcentral\s+armed\s+police\s+forces\b|\bcapfs?\s*\(\s*acs?\s*\)/i]
   ],
-  railways: [
-    ["RRB NTPC", /\b(?:rrb\s+ntpc|non[-\s]technical\s+popular\s+categories)\b/i],
-    ["RRB Group D", /\b(?:rrb\s+group\s*d|level[\s-]*1)\b/i],
-    ["RRB ALP", /\b(?:rrb\s+alp|assistant\s+locomotive\s+pilot)\b/i],
-    ["RRB Technician", /\brrb\s+technician\b/i],
-    ["RRB JE", /\b(?:rrb\s+je|junior\s+engineer)\b/i],
-    ["RPF Constable", /\brpf\b.{0,50}\bconstable\b|\bconstable\b.{0,50}\brpf\b/i],
-    ["RPF SI", /\brpf\b.{0,50}\bsub[-\s]inspector\b|\bsub[-\s]inspector\b.{0,50}\brpf\b/i]
+  ibps: [
+    ["IBPS PO", /\bcrp[\s-]*po\b|\bibps\b.{0,40}\b(?:po|probationary\s+officers?)\b/i],
+    ["IBPS Clerk / CSA", /\bcrp[\s-]*(?:clerks?|csa)\b|\bcustomer\s+service\s+associates?\b|\bibps\b.{0,30}\bclerks?\b/i],
+    ["IBPS RRB Officer Scale I", /\brrbs?\b.{0,60}\bofficers?[\s–-]*(?:scale)?[\s–-]*(?:i|1)\b(?![iv])/i],
+    ["IBPS RRB Office Assistant", /\brrbs?\b.{0,60}\boffice\s+assistants?\b/i],
+    ["SBI PO", /\bsbi\b.{0,40}\b(?:po|probationary\s+officers?)\b/i],
+    ["SBI Clerk", /\bsbi\b.{0,40}\b(?:junior\s+associates?|clerks?)\b/i]
+  ],
+  nta: [
+    ["UGC NET · Paper 1", /\bugc\s*[–—-]?\s*net\b/i]
+  ],
+  mppsc: [
+    ["MPPSC State Service", /\bstate\s+service\s+(?:\(?(?:preliminary|prelims|main|mains)\)?\s+)?exam(?:ination)?\b/i]
   ]
 };
+
+// Official websites shown for every exam, so learners can always reach the source.
+// Only addresses that were checked to open are listed.
+const OFFICIAL_SITES = {
+  ...Object.fromEntries(EXAMS_BY_SOURCE.ssc.map(name => [name, { name: "Staff Selection Commission", url: "https://ssc.gov.in/" }])),
+  ...Object.fromEntries(["RRB NTPC", "RRB Group D", "RRB ALP", "RRB Technician", "RRB JE"].map(name => [name, { name: "Railway Recruitment Boards", url: "https://www.rrbapply.gov.in/" }])),
+  "RPF Constable": { name: "Railway Protection Force", url: "https://rpf.indianrailways.gov.in/RPF/" },
+  "RPF SI": { name: "Railway Protection Force", url: "https://rpf.indianrailways.gov.in/RPF/" },
+  ...Object.fromEntries(["IBPS PO", "IBPS Clerk / CSA", "IBPS RRB Officer Scale I", "IBPS RRB Office Assistant"].map(name => [name, { name: "IBPS", url: "https://www.ibps.in/" }])),
+  "SBI PO": { name: "SBI Careers", url: "https://sbi.bank.in/web/careers/current-openings" },
+  "SBI Clerk": { name: "SBI Careers", url: "https://sbi.bank.in/web/careers/current-openings" },
+  "RBI Assistant": { name: "RBI Opportunities", url: "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx" },
+  "RBI Grade B": { name: "RBI Opportunities", url: "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx" },
+  "NABARD Grade A": { name: "NABARD", url: "https://www.nabard.org/" },
+  ...Object.fromEntries(EXAMS_BY_SOURCE.upsc.map(name => [name, { name: "UPSC", url: "https://www.upsc.gov.in/active-examinations/" }])),
+  "UPPSC PCS · Aptitude": { name: "UPPSC", url: "https://uppsc.up.nic.in/" },
+  "BPSC CCE · General Studies": { name: "BPSC", url: "https://bpsc.bihar.gov.in/" },
+  "MPPSC State Service": { name: "MPPSC", url: "https://mppsc.mp.gov.in/" },
+  "RPSC RAS": { name: "RPSC", url: "https://rpsc.rajasthan.gov.in/" },
+  "MPSC State Services": { name: "MPSC", url: "https://mpsc.gov.in/" },
+  "TNPSC Group I": { name: "TNPSC", url: "https://www.tnpsc.gov.in/" },
+  "Kerala PSC": { name: "Kerala PSC", url: "https://www.keralapsc.gov.in/" },
+  "AFCAT": { name: "AFCAT", url: "https://afcat.edcil.co.in/" },
+  "Army Agniveer": { name: "Join Indian Army", url: "https://joinindianarmy.nic.in/" },
+  "UP Police Constable": { name: "UP Police Recruitment Board", url: "https://uppbpb.gov.in/" },
+  "Bihar Police Constable": { name: "CSBC Bihar", url: "https://csbc.bihar.gov.in/" },
+  "Punjab Police Constable": { name: "Punjab Police", url: "https://www.punjabpolice.gov.in/" },
+  "CTET": { name: "CTET", url: "https://ctet.nic.in/" },
+  "REET": { name: "Rajasthan Board", url: "https://rajeduboard.rajasthan.gov.in/" },
+  "KVS PRT": { name: "Kendriya Vidyalaya Sangathan", url: "https://kvs.gov.in/" },
+  "DSSSB Teaching": { name: "DSSSB", url: "https://dsssb.delhi.gov.in/" },
+  "UGC NET · Paper 1": { name: "UGC NET (NTA)", url: "https://ugcnet.nta.ac.in/" }
+};
+
+// How many notices each source keeps; older ones drop off.
+const MAX_NOTICES_PER_SOURCE = 60;
+const LATEST_FROM_SOURCE = 5;
+const MATCHING_PER_EXAM = 8;
 
 function createEmptySnapshot() {
   const sources = {};
   for (const [id, details] of Object.entries(SOURCE_DETAILS)) {
     sources[id] = {
       name: details.name,
+      site: details.site,
       note: details.note,
       state: "not-synced",
       lastUpdated: null,
@@ -130,10 +194,13 @@ function officialUrl(value, sourceId) {
     const url = new URL(value);
     if (url.protocol !== "https:") return null;
     const host = url.hostname.toLowerCase();
+    const within = domain => host === domain || host.endsWith(`.${domain}`);
     const allowed = {
-      ssc: host === "ssc.gov.in" || host.endsWith(".ssc.gov.in"),
-      upsc: host === "upsc.gov.in" || host.endsWith(".upsc.gov.in"),
-      railways: host === "indianrailways.gov.in" || /^rrb[a-z0-9-]*\.gov\.in$/.test(host)
+      ssc: within("ssc.gov.in"),
+      upsc: within("upsc.gov.in") || within("upsconline.nic.in") || within("upsconline.gov.in"),
+      ibps: within("ibps.in"),
+      nta: within("nta.ac.in") || within("nta.nic.in"),
+      mppsc: within("mppsc.mp.gov.in") || within("mppsc.mponline.gov.in")
     }[sourceId];
     return allowed ? url.href : null;
   } catch {
@@ -201,10 +268,15 @@ function mergeSourceResult(snapshot, sourceId, result, attemptedAt) {
   const source = snapshot.sources[sourceId] || {
     ...createEmptySnapshot().sources[sourceId]
   };
+  const details = SOURCE_DETAILS[sourceId] || {};
   const sources = {
     ...snapshot.sources,
     [sourceId]: {
       ...source,
+      // Names and notes come from the current code, so older caches pick up wording changes.
+      name: details.name || source.name,
+      site: details.site || source.site,
+      note: details.note || source.note,
       lastAttemptAt: attemptedAt,
       state: result.ok ? "ok" : "unavailable",
       error: result.ok ? null : String(result.error || "The source could not be synced.")
@@ -225,39 +297,69 @@ function mergeSourceResult(snapshot, sourceId, result, attemptedAt) {
       sourceId,
       deadline: normalizeDeadline(incoming.deadline) || previous?.deadline || null,
       applyUrl: incoming.applyUrl || null,
+      // Pages without dates are ordered by when the bot first saw each notice.
+      firstSeenAt: previous?.firstSeenAt || attemptedAt,
       examNames: [...new Set(incoming.examNames || previous?.examNames || [])]
     });
   }
+  const kept = [...merged.values()].sort(newestFirst).slice(0, MAX_NOTICES_PER_SOURCE);
   const otherSources = snapshot.updates.filter(notice => notice.sourceId !== sourceId);
-  return { ...snapshot, sources, updates: [...otherSources, ...merged.values()] };
+  return { ...snapshot, sources, updates: [...otherSources, ...kept] };
+}
+
+function noticeTime(notice) {
+  return String(notice.publishedAt || notice.firstSeenAt || "");
+}
+
+function newestFirst(a, b) {
+  return noticeTime(b).localeCompare(noticeTime(a));
 }
 
 function updatesForExam(snapshot, examName, now = new Date()) {
   const sourceId = sourceForExam(examName);
+  const officialSite = OFFICIAL_SITES[examName] || null;
   if (!sourceId) {
     return {
       exam: examName,
       source: null,
       updates: [],
+      latest: [],
+      officialSite,
       message: "Automatic official recruitment sync is not configured for this exam."
     };
   }
   const source = snapshot.sources[sourceId] || createEmptySnapshot().sources[sourceId];
-  const updates = snapshot.updates
-    .filter(notice => notice.sourceId === sourceId && notice.examNames.includes(examName))
-    .map(notice => ({ ...notice, applicationStatus: applicationStatus(notice.deadline, notice.applyUrl, now) }))
-    .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
-  return { exam: examName, source, updates };
+  const withStatus = notice => ({ ...notice, applicationStatus: applicationStatus(notice.deadline, notice.applyUrl, now) });
+  const fromSource = snapshot.updates.filter(notice => notice.sourceId === sourceId).sort(newestFirst);
+  const updates = fromSource.filter(notice => notice.examNames.includes(examName)).slice(0, MATCHING_PER_EXAM).map(withStatus);
+  // The board's newest notices that did not name this exam, for learners who want everything from the board.
+  const latest = fromSource.filter(notice => !notice.examNames.includes(examName)).slice(0, LATEST_FROM_SOURCE).map(withStatus);
+  return { exam: examName, source, updates, latest, officialSite };
+}
+
+// The static file published for hosts without the Node server (GitHub Pages): one entry per exam.
+function buildPublicFeed(snapshot, now = new Date()) {
+  const examNames = [...new Set([...Object.values(EXAMS_BY_SOURCE).flat(), ...Object.keys(OFFICIAL_SITES)])];
+  return {
+    version: 1,
+    generatedAt: now.toISOString(),
+    exams: Object.fromEntries(examNames.map(name => [name, updatesForExam(snapshot, name, now)]))
+  };
 }
 
 module.exports = {
   EXAMS_BY_SOURCE,
+  OFFICIAL_SITES,
   SOURCE_DETAILS,
   applicationStatus,
+  buildPublicFeed,
   createEmptySnapshot,
+  dedupeNotices,
+  decodeXml,
   matchExamNames,
   mergeSourceResult,
   normalizeDeadline,
+  officialUrl,
   parseUpscFeed,
   sourceForExam,
   updatesForExam

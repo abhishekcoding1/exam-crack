@@ -7,7 +7,8 @@
     "sync": "node server/server.js --sync-once",
     "admin:password": "node server/admin-password.js",
     "test": "node --test tests/",
-    "stamp": "node server/asset-versions.js"
+    "stamp": "node server/asset-versions.js",
+    "bot": "node server/notice-bot.js --cache feed/recruitment-cache.json --feed feed/recruitment.json"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

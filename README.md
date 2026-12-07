@@ -56,7 +56,8 @@ The homepage carousel shows clearly labelled testimonial placeholders until genu
 | Command | What it does |
 | --- | --- |
 | `npm start` | Starts the server and serves the app |
-| `npm run sync` | Runs one recruitment-updates sync and exits |
+| `npm run sync` | Runs the notice bot once through the server and exits |
+| `npm run bot` | Runs the notice bot and writes `feed/recruitment.json` for GitHub Pages |
 | `npm run admin:password -- you@example.com` | Sets an admin password (typed at a hidden prompt) |
 | `npm test` | Runs the automated tests |
 | `npm run stamp` | Writes content-hash `?v=` numbers into `index.html` and `admin/index.html` (run before committing, so static hosting such as GitHub Pages gets fresh files) |
@@ -90,19 +91,38 @@ Open `/admin` to reach the console.
 
 ## Recruitment updates
 
-While it is running, the server syncs official notices at startup and then every six hours. The last successful result is saved in `data/recruitment-cache.json` and stays available if a source later fails. Each source reports its status honestly:
+The **notice bot** reads the official websites itself and shows each new notice on the exam's preparation screen: its official title on one line, the publish date or last date, whether applications are open or closed, and a **View official notice** link straight to the official PDF or page. Every exam also gets a link to its official website.
 
-- **UPSC:** synced from the [official RSS feed](https://upsc.gov.in/rss-feed/). A notice is linked to an exam only when its title names that exam.
-- **SSC:** paused. The [public notice endpoint](https://ssc.gov.in/api/general-website/portal/notice-boards) returns HTTP 203 and needs query parameters that are not documented.
-- **RRB:** paused. The official sites failed TLS certificate validation, and the check is not bypassed.
+| Source | What the bot reads |
+| --- | --- |
+| SSC | The [official notice board](https://ssc.gov.in/), the same list the SSC website shows |
+| UPSC | [Active Examinations](https://www.upsc.gov.in/active-examinations/) (notice number and last date) and the official advertisements feed |
+| IBPS | The latest notices on [ibps.in](https://www.ibps.in/) |
+| UGC NET | Public notices on [ugcnet.nta.ac.in](https://ugcnet.nta.ac.in/) |
+| MPPSC | Notices and advertisements on [mppsc.mp.gov.in](https://mppsc.mp.gov.in/) |
 
-To keep syncing while your computer is off, deploy the server to an always-on host with persistent storage for `data/` and set `HOST=0.0.0.0`.
+A notice is listed under an exam only when its title names that exam. When nothing names the exam, the box shows the latest five notices from the same board. Links are accepted only on the board's own domain.
+
+Not read automatically, so these exams show their official website link only:
+
+- **RRB:** the application portal is a JavaScript app, and the regional RRB sites failed TLS certificate validation (the check is not bypassed).
+- **RBI:** the vacancies page sits behind a bot-protection challenge, which the bot does not try to get around.
+- State commissions other than MPPSC, police and teaching boards: links to their official sites.
+
+**Where it runs**
+
+- **Server (`npm start`):** the bot runs at startup and then every six hours. Results are saved in `data/recruitment-cache.json`.
+- **GitHub Pages:** the `Notice bot` workflow (`.github/workflows/notice-bot.yml`) runs every six hours on GitHub, writes `feed/recruitment.json` and commits it only when the notices changed. The page reads that file when there is no server. You can also run it by hand from the repository's **Actions** tab (**Notice bot → Run workflow**), or locally with `npm run bot`.
+
+If a website cannot be reached (government sites sometimes block or time out), its last good notices are kept. Because the workflow commits to `main`, run `git pull` before pushing your own changes.
+
+The bot matches notices with rules on the official titles; it does not rewrite or summarise them, so what learners see is always the board's own wording.
 
 ## Opening without the server
 
-Opening `index.html` directly in a browser still runs practice and mock tests, but only as a local test mode. Accounts and progress are kept in that browser only, and recruitment updates do not load. This mode is not secure authentication. Use `npm start` for real use.
+Opening `index.html` directly in a browser still runs practice and mock tests, but only as a local test mode. Accounts and progress are kept in that browser only, and recruitment updates show only the official website links. This mode is not secure authentication. Use `npm start` for real use.
 
-The same applies to **GitHub Pages** (https://abhishekcoding1.github.io/exam-crack/). Pages serves only static files, with no Node server and no MySQL. An account created on one device or browser does not exist on another, so the same email cannot sign in on a second device. Admin, sync across devices and recruitment updates need the Node server hosted with a MySQL database.
+The same applies to **GitHub Pages** (https://abhishekcoding1.github.io/exam-crack/). Pages serves only static files, with no Node server and no MySQL. An account created on one device or browser does not exist on another, so the same email cannot sign in on a second device. Admin and sync across devices need the Node server hosted with a MySQL database. Recruitment updates work on Pages through the notice bot feed (see [Recruitment updates](#recruitment-updates)).
 
 ## Performance and caching
 
@@ -119,10 +139,11 @@ admin/      Admin console (HTML, CSS, JS)
 assets/     Brand, hero, landing, tour and study-mode artwork
 scripts/    Browser app (app.js): exams, question banks, practice, mock, interview, certificate
 styles/     Site styles, including the light and dark themes
-server/     Node server, MySQL schemas, admin and learner systems, recruitment sync
+server/     Node server, MySQL schemas, admin and learner systems, notice bot (notice-bot.js, notice-sources.js)
 tests/      Automated tests (node --test)
 sw.js       Service worker for fast repeat visits
-data/       Recruitment cache, created at runtime (not in Git)
+feed/       Notice bot output for GitHub Pages (recruitment.json), updated by the workflow
+data/       Server recruitment cache, created at runtime (not in Git)
 ```
 
 ## Content scope

@@ -1,0 +1,61 @@
+# Exam Crack notice bot: every 6 hours it reads the official recruitment websites (SSC, UPSC,
+# IBPS, UGC NET, MPPSC), updates feed/recruitment.json and publishes it with the site.
+# A website that cannot be reached keeps the notices from its last good read.
+name: Notice bot
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: notice-bot
+  cancel-in-progress: false
+
+jobs:
+  update-notices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read the official websites
+        run: node server/notice-bot.js --cache feed/recruitment-cache.json --feed feed/recruitment.json
+
+      - name: Publish new notices
+        id: publish
+        run: |
+          # Commit only when the notices changed, not when only the check time did.
+          if node -e '
+            const fs = require("fs");
+            const { execSync } = require("child_process");
+            let before = [];
+            try { before = JSON.parse(execSync("git show HEAD:feed/recruitment-cache.json")).updates; } catch {}
+            const after = JSON.parse(fs.readFileSync("feed/recruitment-cache.json", "utf8")).updates;
+            process.exit(JSON.stringify(before) === JSON.stringify(after) ? 0 : 1);
+          '; then
+            echo "No new notices."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed/recruitment-cache.json feed/recruitment.json
+          git commit -m "Update official recruitment notices"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild GitHub Pages
+        if: steps.publish.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"

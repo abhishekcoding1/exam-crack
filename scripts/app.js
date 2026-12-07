@@ -1512,74 +1512,105 @@ function renderRecruitmentUpdates(parent,exam) {
   const section=add(parent,"section",undefined,"recruitment-updates");
   add(section,"p","OFFICIAL NOTICES","eyebrow");
   add(section,"h3","Latest Recruitment Updates");
-  const freshness=add(section,"p","Checking official source…","recruitment-freshness");
+  const freshness=add(section,"p","Checking the official website…","recruitment-freshness");
   const sourceNote=add(section,"p",undefined,"recruitment-source-note");
+  sourceNote.hidden=true;
   const list=add(section,"div",undefined,"recruitment-update-list");
-  const showError=error=>{
-    freshness.textContent="Recruitment updates could not be loaded.";
-    sourceNote.textContent=error.message;
-    add(list,"p","Start the app with “npm start” and open http://127.0.0.1:3000 to load official updates. Your preparation questions and mock tests remain unchanged.","recruitment-empty");
-    button(section,"Retry updates",()=>{
+  const footer=add(section,"div",undefined,"recruitment-links");
+  const officialLink=site=>{
+    if(site?.url) addOfficialLink(footer,`Visit ${site.name} ↗`,site.url);
+  };
+  const noticeCard=notice=>{
+    const card=add(list,"article",undefined,"recruitment-update");
+    add(card,"h4",notice.title);
+    const facts=[];
+    if(notice.publishedAt) facts.push(`Published ${formatRecruitmentDate(notice.publishedAt)}`);
+    if(notice.deadline) facts.push(`Last date ${formatRecruitmentDate(notice.deadline)}`);
+    if(facts.length) add(card,"p",facts.join(" · "),"recruitment-deadline");
+    if(notice.deadline) {
+      const closed=notice.deadline<recruitmentToday();
+      add(card,"p",closed?"Applications closed":"Applications open",`recruitment-status ${closed?"closed":"open"}`);
+    }
+    const links=add(card,"div",undefined,"recruitment-links");
+    if(notice.noticeUrl) addOfficialLink(links,"View official notice ↗",notice.noticeUrl);
+  };
+  const showUpdates=data=>{
+    const site=data?.officialSite||(data?.source?.site?{name:data.source.name,url:data.source.site}:null);
+    if(!data||!data.source) {
+      freshness.textContent=site
+        ?`Notices for ${exam.name} are published on the ${site.name} website.`
+        :`Official notices for ${exam.name} are not tracked yet.`;
+      officialLink(site);
+      return;
+    }
+    const checked=data.source.lastUpdated||data.checkedAt;
+    freshness.textContent=checked
+      ?`Updated from the official ${data.source.name} website · ${formatRecruitmentTime(checked)}`
+      :`From the official ${data.source.name} website`;
+    const matching=(data.updates||[]).slice(0,5);
+    const latest=(data.latest||[]).slice(0,5);
+    if(matching.length) {
+      matching.forEach(noticeCard);
+    } else {
+      add(list,"p",latest.length
+        ?`No new notice for ${exam.name} right now. Latest from ${data.source.name}:`
+        :`No new notice for ${exam.name} right now.`,"recruitment-empty");
+      latest.forEach(noticeCard);
+    }
+    officialLink(site);
+  };
+  const showError=()=>{
+    freshness.textContent="Official notices could not be loaded right now.";
+    button(footer,"Try again",()=>{
       recruitmentRequests.delete(exam.name);
+      recruitmentFeed=null;
       section.remove();
       renderRecruitmentUpdates(parent,exam);
     },"quiet");
   };
-  const showUpdates=data=>{
-      if(data.source) {
-        freshness.textContent=data.source.lastUpdated
-          ?`Last updated ${formatRecruitmentTime(data.source.lastUpdated)}${data.source.state==="unavailable"?" · showing last successful sync":""}`
-          :`Last successful sync: not available${data.source.lastAttemptAt?` · last attempted ${formatRecruitmentTime(data.source.lastAttemptAt)}`:""}`;
-        sourceNote.textContent=data.source.error||data.source.note||"Official source syncs every 6 hours while the server is running.";
-      } else {
-        freshness.textContent="Last updated: not available";
-        sourceNote.textContent=data.message||"This exam is not covered by an automated official source.";
-      }
-      if(!data.updates.length) {
-        const emptyMessage=data.source?.state==="unavailable"&&!data.source.lastUpdated
-          ?"No verified cached updates are available for this exam yet."
-          :"No verified recruitment updates matched this exam. We do not display notices without an exact exam match and an official notification link.";
-        add(list,"p",emptyMessage,"recruitment-empty");
-        return;
-      }
-      data.updates.forEach(notice=>{
-        const card=add(list,"article",undefined,"recruitment-update");
-        add(card,"h4",notice.title);
-        const deadline=notice.deadline
-          ?`Application deadline: ${formatRecruitmentDate(notice.deadline)}`
-          :"Application deadline: not listed in the official source";
-        add(card,"p",deadline,"recruitment-deadline");
-        const statusText=notice.applicationStatus==="closed"
-          ?"Applications closed"
-          :notice.applicationStatus==="open"
-            ?"Applications open"
-            :"Application status not verified";
-        add(card,"p",statusText,`recruitment-status ${notice.applicationStatus}`);
-        const links=add(card,"div",undefined,"recruitment-links");
-        if(notice.noticeUrl) addOfficialLink(links,"View Notification",notice.noticeUrl);
-        if(notice.applicationStatus==="open"&&notice.applyUrl) addOfficialLink(links,"Apply Now",notice.applyUrl);
-      });
-  };
   if(window.location.protocol==="file:") {
-    freshness.textContent="Live updates are unavailable in this file view.";
-    sourceNote.textContent="Start the app with “npm start”, then open http://127.0.0.1:3000 to load official updates.";
-    add(list,"p","Preparation questions and mock tests are unchanged.","recruitment-empty");
+    freshness.textContent="Open the website online to see the latest official notices.";
     return;
   }
   let request=recruitmentRequests.get(exam.name);
   if(!request) {
-    request=fetch(`/api/recruitment-updates?exam=${encodeURIComponent(exam.name)}`)
+    // The Exam Crack server answers from its live notice bot; static hosting (GitHub Pages)
+    // uses the feed file the notice bot publishes every few hours.
+    request=fetch(`api/recruitment-updates?exam=${encodeURIComponent(exam.name)}`)
       .then(response=>{
-        if(!response.ok) throw new Error(`Request failed with HTTP ${response.status}.`);
+        if(!response.ok||!(response.headers.get("content-type")||"").includes("json")) throw new Error("No server");
         return response.json();
+      })
+      .catch(()=>loadRecruitmentFeed().then(feed=>({...(feed.exams?.[exam.name]||{}),checkedAt:feed.generatedAt})))
+      .catch(error=>{
+        recruitmentRequests.delete(exam.name);
+        throw error;
       });
     recruitmentRequests.set(exam.name,request);
   }
   request.then(data=>{
     if(section.isConnected) showUpdates(data);
-  }).catch(error=>{
-    if(section.isConnected) showError(error);
+  }).catch(()=>{
+    if(section.isConnected) showError();
   });
+}
+let recruitmentFeed=null;
+function loadRecruitmentFeed() {
+  if(!recruitmentFeed) {
+    recruitmentFeed=fetch("feed/recruitment.json",{cache:"no-cache"})
+      .then(response=>{
+        if(!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .catch(error=>{
+        recruitmentFeed=null;
+        throw error;
+      });
+  }
+  return recruitmentFeed;
+}
+function recruitmentToday() {
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
 }
 function addOfficialLink(parent,label,url) {
   const link=document.createElement("a");
@@ -1591,7 +1622,7 @@ function addOfficialLink(parent,label,url) {
   parent.append(link);
 }
 function formatRecruitmentDate(value) {
-  const date=new Date(`${value}T00:00:00+05:30`);
+  const date=new Date(/^\d{4}-\d{2}-\d{2}$/.test(value)?`${value}T00:00:00+05:30`:value);
   return Number.isNaN(date.getTime())?value:new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeZone:"Asia/Kolkata"}).format(date);
 }
 function formatRecruitmentTime(value) {

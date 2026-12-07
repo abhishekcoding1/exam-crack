@@ -1,0 +1,2160 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-07T09:08:46.648Z",
+  "exams": {
+    "SSC CGL": {
+      "exam": "SSC CGL",
+      "source": {
+        "name": "Staff Selection Commission",
+        "site": "https://ssc.gov.in/",
+        "note": "Read from the official SSC notice board.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [],
+      "latest": [
+        {
+          "id": "ssc:3y05f9ekri4734l7ll64m",
+          "sourceId": "ssc",
+          "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:59:34.503Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xnxhrivdagiofzwictihz",
+          "sourceId": "ssc",
+          "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:54:24.357Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+          "sourceId": "ssc",
+          "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-03T11:46:27.548Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:i7px8qppgfnhih0zf4jdq",
+          "sourceId": "ssc",
+          "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T06:36:56.777Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+          "sourceId": "ssc",
+          "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T14:36:35.863Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "Staff Selection Commission",
+        "url": "https://ssc.gov.in/"
+      }
+    },
+    "SSC CHSL": {
+      "exam": "SSC CHSL",
+      "source": {
+        "name": "Staff Selection Commission",
+        "site": "https://ssc.gov.in/",
+        "note": "Read from the official SSC notice board.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "ssc:9celr6829nkfg1aviocx0",
+          "sourceId": "ssc",
+          "title": "Information regarding the city of examination and Admission Certificate for the candidates of Combined Higher Secondary (10+2) Level Examination, 2026 (Computer Based Examination) (Tier-I)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-23T17:27:12.964Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CHSL"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "ssc:3y05f9ekri4734l7ll64m",
+          "sourceId": "ssc",
+          "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:59:34.503Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xnxhrivdagiofzwictihz",
+          "sourceId": "ssc",
+          "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:54:24.357Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+          "sourceId": "ssc",
+          "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-03T11:46:27.548Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:i7px8qppgfnhih0zf4jdq",
+          "sourceId": "ssc",
+          "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T06:36:56.777Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+          "sourceId": "ssc",
+          "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T14:36:35.863Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "Staff Selection Commission",
+        "url": "https://ssc.gov.in/"
+      }
+    },
+    "SSC MTS": {
+      "exam": "SSC MTS",
+      "source": {
+        "name": "Staff Selection Commission",
+        "site": "https://ssc.gov.in/",
+        "note": "Read from the official SSC notice board.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "ssc:ka1og84ljrqco2e7kvwm0",
+          "sourceId": "ssc",
+          "title": "Final Vacancy for Multi-Tasking(Non-Technical) and Havaldar (CBIC and CBN) Examination 2025",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/vacancy_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T06:01:36.142Z",
+          "deadline": null,
+          "examNames": [
+            "SSC MTS"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "ssc:3y05f9ekri4734l7ll64m",
+          "sourceId": "ssc",
+          "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:59:34.503Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xnxhrivdagiofzwictihz",
+          "sourceId": "ssc",
+          "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:54:24.357Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+          "sourceId": "ssc",
+          "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-03T11:46:27.548Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:i7px8qppgfnhih0zf4jdq",
+          "sourceId": "ssc",
+          "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T06:36:56.777Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+          "sourceId": "ssc",
+          "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T14:36:35.863Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "Staff Selection Commission",
+        "url": "https://ssc.gov.in/"
+      }
+    },
+    "SSC GD": {
+      "exam": "SSC GD",
+      "source": {
+        "name": "Staff Selection Commission",
+        "site": "https://ssc.gov.in/",
+        "note": "Read from the official SSC notice board.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "ssc:y89fpqyet8skzs4i1y96a",
+          "sourceId": "ssc",
+          "title": "Important Notice - Change in PET/PST Centre of candidates in Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20notice%20GD%20Constable%202026_25112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-25T12:13:36.519Z",
+          "deadline": null,
+          "examNames": [
+            "SSC GD"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "ssc:3y05f9ekri4734l7ll64m",
+          "sourceId": "ssc",
+          "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:59:34.503Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xnxhrivdagiofzwictihz",
+          "sourceId": "ssc",
+          "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:54:24.357Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+          "sourceId": "ssc",
+          "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-03T11:46:27.548Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:i7px8qppgfnhih0zf4jdq",
+          "sourceId": "ssc",
+          "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T06:36:56.777Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+          "sourceId": "ssc",
+          "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T14:36:35.863Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "Staff Selection Commission",
+        "url": "https://ssc.gov.in/"
+      }
+    },
+    "SSC CPO": {
+      "exam": "SSC CPO",
+      "source": {
+        "name": "Staff Selection Commission",
+        "site": "https://ssc.gov.in/",
+        "note": "Read from the official SSC notice board.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "ssc:3y05f9ekri4734l7ll64m",
+          "sourceId": "ssc",
+          "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:59:34.503Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+          "sourceId": "ssc",
+          "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T14:36:35.863Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:a943569wwhss5h8uedrgu",
+          "sourceId": "ssc",
+          "title": "Information regarding the city of examination and admission certificate for the candidates of Sub-Inspector in Delhi Police and Central Armed Police Forces Examination, 2025 (Paper-II)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_18112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-18T12:57:13.219Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "ssc:xnxhrivdagiofzwictihz",
+          "sourceId": "ssc",
+          "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:54:24.357Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+          "sourceId": "ssc",
+          "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-03T11:46:27.548Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:i7px8qppgfnhih0zf4jdq",
+          "sourceId": "ssc",
+          "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T06:36:56.777Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:ka1og84ljrqco2e7kvwm0",
+          "sourceId": "ssc",
+          "title": "Final Vacancy for Multi-Tasking(Non-Technical) and Havaldar (CBIC and CBN) Examination 2025",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/vacancy_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T06:01:36.142Z",
+          "deadline": null,
+          "examNames": [
+            "SSC MTS"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:y89fpqyet8skzs4i1y96a",
+          "sourceId": "ssc",
+          "title": "Important Notice - Change in PET/PST Centre of candidates in Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20notice%20GD%20Constable%202026_25112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-25T12:13:36.519Z",
+          "deadline": null,
+          "examNames": [
+            "SSC GD"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "Staff Selection Commission",
+        "url": "https://ssc.gov.in/"
+      }
+    },
+    "SSC Selection Post": {
+      "exam": "SSC Selection Post",
+      "source": {
+        "name": "Staff Selection Commission",
+        "site": "https://ssc.gov.in/",
+        "note": "Read from the official SSC notice board.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [],
+      "latest": [
+        {
+          "id": "ssc:3y05f9ekri4734l7ll64m",
+          "sourceId": "ssc",
+          "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:59:34.503Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xnxhrivdagiofzwictihz",
+          "sourceId": "ssc",
+          "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:54:24.357Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+          "sourceId": "ssc",
+          "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-03T11:46:27.548Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:i7px8qppgfnhih0zf4jdq",
+          "sourceId": "ssc",
+          "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T06:36:56.777Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+          "sourceId": "ssc",
+          "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T14:36:35.863Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "Staff Selection Commission",
+        "url": "https://ssc.gov.in/"
+      }
+    },
+    "Delhi Police Constable": {
+      "exam": "Delhi Police Constable",
+      "source": {
+        "name": "Staff Selection Commission",
+        "site": "https://ssc.gov.in/",
+        "note": "Read from the official SSC notice board.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [],
+      "latest": [
+        {
+          "id": "ssc:3y05f9ekri4734l7ll64m",
+          "sourceId": "ssc",
+          "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:59:34.503Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xnxhrivdagiofzwictihz",
+          "sourceId": "ssc",
+          "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-04T11:54:24.357Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+          "sourceId": "ssc",
+          "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-03T11:46:27.548Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:i7px8qppgfnhih0zf4jdq",
+          "sourceId": "ssc",
+          "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T06:36:56.777Z",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+          "sourceId": "ssc",
+          "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+          "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T14:36:35.863Z",
+          "deadline": null,
+          "examNames": [
+            "SSC CPO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "Staff Selection Commission",
+        "url": "https://ssc.gov.in/"
+      }
+    },
+    "UPSC Civil Services · CSAT": {
+      "exam": "UPSC Civil Services · CSAT",
+      "source": {
+        "name": "Union Public Service Commission",
+        "site": "https://www.upsc.gov.in/active-examinations/",
+        "note": "Read from UPSC Active Examinations and the official advertisements feed.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/civil-services-main-examination-2026/",
+          "sourceId": "upsc",
+          "title": "Civil Services (Main) Examination, 2026 (Notice 4-2026)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/civil-services-main-examination-2026/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UPSC Civil Services · CSAT"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "Combined Defence Services Examination (I), 2027 (Notice 04/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "CDS"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "National Defence Academy and Naval Academy Examination (I), 2027 (Notice 03/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "NDA · GAT Practice"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "sourceId": "upsc",
+          "title": "CISF AC(EXE) LDCE-2027",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-15",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "sourceId": "upsc",
+          "title": "Indian Forest Service (Main) Examination, 2026 (Notice 06/2026-IFoSE)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "sourceId": "upsc",
+          "title": "Combined Section Officers (Grade-‘B’) LDCE – 2026 and Combined Stenographers (Grade – ‘B’ – Grade – ‘I’) LDCE – 2022, 2023 and 2024",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-10-06",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "closed"
+        }
+      ],
+      "officialSite": {
+        "name": "UPSC",
+        "url": "https://www.upsc.gov.in/active-examinations/"
+      }
+    },
+    "NDA · GAT Practice": {
+      "exam": "NDA · GAT Practice",
+      "source": {
+        "name": "Union Public Service Commission",
+        "site": "https://www.upsc.gov.in/active-examinations/",
+        "note": "Read from UPSC Active Examinations and the official advertisements feed.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "National Defence Academy and Naval Academy Examination (I), 2027 (Notice 03/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "NDA · GAT Practice"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "Combined Defence Services Examination (I), 2027 (Notice 04/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "CDS"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "sourceId": "upsc",
+          "title": "CISF AC(EXE) LDCE-2027",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-15",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "sourceId": "upsc",
+          "title": "Indian Forest Service (Main) Examination, 2026 (Notice 06/2026-IFoSE)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "sourceId": "upsc",
+          "title": "Combined Section Officers (Grade-‘B’) LDCE – 2026 and Combined Stenographers (Grade – ‘B’ – Grade – ‘I’) LDCE – 2022, 2023 and 2024",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-10-06",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "closed"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+          "sourceId": "upsc",
+          "title": "Engineering Services (Preliminary) Examination, 2027 (Notice 02/2027-ENGG)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-10-06",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "closed"
+        }
+      ],
+      "officialSite": {
+        "name": "UPSC",
+        "url": "https://www.upsc.gov.in/active-examinations/"
+      }
+    },
+    "CDS": {
+      "exam": "CDS",
+      "source": {
+        "name": "Union Public Service Commission",
+        "site": "https://www.upsc.gov.in/active-examinations/",
+        "note": "Read from UPSC Active Examinations and the official advertisements feed.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "Combined Defence Services Examination (I), 2027 (Notice 04/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "CDS"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-ii-2026/",
+          "sourceId": "upsc",
+          "title": "Combined Defence Services Examination (II), 2026 (Notice 11/2026-CDS-II)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-ii-2026/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-06-11",
+          "examNames": [
+            "CDS"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "closed"
+        }
+      ],
+      "latest": [
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "National Defence Academy and Naval Academy Examination (I), 2027 (Notice 03/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "NDA · GAT Practice"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "sourceId": "upsc",
+          "title": "CISF AC(EXE) LDCE-2027",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-15",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "sourceId": "upsc",
+          "title": "Indian Forest Service (Main) Examination, 2026 (Notice 06/2026-IFoSE)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "sourceId": "upsc",
+          "title": "Combined Section Officers (Grade-‘B’) LDCE – 2026 and Combined Stenographers (Grade – ‘B’ – Grade – ‘I’) LDCE – 2022, 2023 and 2024",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-10-06",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "closed"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+          "sourceId": "upsc",
+          "title": "Engineering Services (Preliminary) Examination, 2027 (Notice 02/2027-ENGG)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-10-06",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "closed"
+        }
+      ],
+      "officialSite": {
+        "name": "UPSC",
+        "url": "https://www.upsc.gov.in/active-examinations/"
+      }
+    },
+    "CAPF AC": {
+      "exam": "CAPF AC",
+      "source": {
+        "name": "Union Public Service Commission",
+        "site": "https://www.upsc.gov.in/active-examinations/",
+        "note": "Read from UPSC Active Examinations and the official advertisements feed.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [],
+      "latest": [
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "Combined Defence Services Examination (I), 2027 (Notice 04/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "CDS"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "sourceId": "upsc",
+          "title": "National Defence Academy and Naval Academy Examination (I), 2027 (Notice 03/2027)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-22",
+          "examNames": [
+            "NDA · GAT Practice"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "sourceId": "upsc",
+          "title": "CISF AC(EXE) LDCE-2027",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-12-15",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "sourceId": "upsc",
+          "title": "Indian Forest Service (Main) Examination, 2026 (Notice 06/2026-IFoSE)",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "sourceId": "upsc",
+          "title": "Combined Section Officers (Grade-‘B’) LDCE – 2026 and Combined Stenographers (Grade – ‘B’ – Grade – ‘I’) LDCE – 2022, 2023 and 2024",
+          "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": "2026-10-06",
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "closed"
+        }
+      ],
+      "officialSite": {
+        "name": "UPSC",
+        "url": "https://www.upsc.gov.in/active-examinations/"
+      }
+    },
+    "IBPS PO": {
+      "exam": "IBPS PO",
+      "source": {
+        "name": "Institute of Banking Personnel Selection",
+        "site": "https://www.ibps.in/",
+        "note": "Read from the latest notices on the official IBPS website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "sourceId": "ibps",
+          "title": "Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+          "noticeUrl": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS PO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xiv/",
+          "sourceId": "ibps",
+          "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xiv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Officer Scale I"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xv/",
+          "sourceId": "ibps",
+          "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Office Assistant"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/psbltoct26/",
+          "sourceId": "ibps",
+          "title": "PSB Lateral Recruitment of Specialist Officers",
+          "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/sbirajmoct26/",
+          "sourceId": "ibps",
+          "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+          "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-30T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/iebmtmnov26/",
+          "sourceId": "ibps",
+          "title": "IEB Direct Recruitment Drive for Management Trainees and Managers",
+          "noticeUrl": "https://ibpsreg.ibps.in/iebmtmnov26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "IBPS",
+        "url": "https://www.ibps.in/"
+      }
+    },
+    "IBPS Clerk / CSA": {
+      "exam": "IBPS Clerk / CSA",
+      "source": {
+        "name": "Institute of Banking Personnel Selection",
+        "site": "https://www.ibps.in/",
+        "note": "Read from the latest notices on the official IBPS website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [],
+      "latest": [
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "sourceId": "ibps",
+          "title": "Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+          "noticeUrl": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS PO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xiv/",
+          "sourceId": "ibps",
+          "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xiv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Officer Scale I"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xv/",
+          "sourceId": "ibps",
+          "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Office Assistant"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/psbltoct26/",
+          "sourceId": "ibps",
+          "title": "PSB Lateral Recruitment of Specialist Officers",
+          "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/sbirajmoct26/",
+          "sourceId": "ibps",
+          "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+          "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-30T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "IBPS",
+        "url": "https://www.ibps.in/"
+      }
+    },
+    "IBPS RRB Officer Scale I": {
+      "exam": "IBPS RRB Officer Scale I",
+      "source": {
+        "name": "Institute of Banking Personnel Selection",
+        "site": "https://www.ibps.in/",
+        "note": "Read from the latest notices on the official IBPS website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xiv/",
+          "sourceId": "ibps",
+          "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xiv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Officer Scale I"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "sourceId": "ibps",
+          "title": "Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+          "noticeUrl": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS PO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xv/",
+          "sourceId": "ibps",
+          "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Office Assistant"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/psbltoct26/",
+          "sourceId": "ibps",
+          "title": "PSB Lateral Recruitment of Specialist Officers",
+          "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/sbirajmoct26/",
+          "sourceId": "ibps",
+          "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+          "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-30T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/iebmtmnov26/",
+          "sourceId": "ibps",
+          "title": "IEB Direct Recruitment Drive for Management Trainees and Managers",
+          "noticeUrl": "https://ibpsreg.ibps.in/iebmtmnov26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "IBPS",
+        "url": "https://www.ibps.in/"
+      }
+    },
+    "IBPS RRB Office Assistant": {
+      "exam": "IBPS RRB Office Assistant",
+      "source": {
+        "name": "Institute of Banking Personnel Selection",
+        "site": "https://www.ibps.in/",
+        "note": "Read from the latest notices on the official IBPS website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xv/",
+          "sourceId": "ibps",
+          "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Office Assistant"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "sourceId": "ibps",
+          "title": "Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+          "noticeUrl": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS PO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xiv/",
+          "sourceId": "ibps",
+          "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xiv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Officer Scale I"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/psbltoct26/",
+          "sourceId": "ibps",
+          "title": "PSB Lateral Recruitment of Specialist Officers",
+          "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/sbirajmoct26/",
+          "sourceId": "ibps",
+          "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+          "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-30T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/iebmtmnov26/",
+          "sourceId": "ibps",
+          "title": "IEB Direct Recruitment Drive for Management Trainees and Managers",
+          "noticeUrl": "https://ibpsreg.ibps.in/iebmtmnov26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "IBPS",
+        "url": "https://www.ibps.in/"
+      }
+    },
+    "SBI PO": {
+      "exam": "SBI PO",
+      "source": {
+        "name": "Institute of Banking Personnel Selection",
+        "site": "https://www.ibps.in/",
+        "note": "Read from the latest notices on the official IBPS website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [],
+      "latest": [
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "sourceId": "ibps",
+          "title": "Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+          "noticeUrl": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS PO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xiv/",
+          "sourceId": "ibps",
+          "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xiv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Officer Scale I"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xv/",
+          "sourceId": "ibps",
+          "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Office Assistant"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/psbltoct26/",
+          "sourceId": "ibps",
+          "title": "PSB Lateral Recruitment of Specialist Officers",
+          "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/sbirajmoct26/",
+          "sourceId": "ibps",
+          "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+          "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-30T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "SBI Careers",
+        "url": "https://sbi.bank.in/web/careers/current-openings"
+      }
+    },
+    "SBI Clerk": {
+      "exam": "SBI Clerk",
+      "source": {
+        "name": "Institute of Banking Personnel Selection",
+        "site": "https://www.ibps.in/",
+        "note": "Read from the latest notices on the official IBPS website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [],
+      "latest": [
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "sourceId": "ibps",
+          "title": "Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+          "noticeUrl": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS PO"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xiv/",
+          "sourceId": "ibps",
+          "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xiv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Officer Scale I"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://www.ibps.in/index.php/rural-bank-xv/",
+          "sourceId": "ibps",
+          "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+          "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "IBPS RRB Office Assistant"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/psbltoct26/",
+          "sourceId": "ibps",
+          "title": "PSB Lateral Recruitment of Specialist Officers",
+          "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "ibps:https://ibpsreg.ibps.in/sbirajmoct26/",
+          "sourceId": "ibps",
+          "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+          "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+          "applyUrl": null,
+          "publishedAt": "2026-11-30T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "SBI Careers",
+        "url": "https://sbi.bank.in/web/careers/current-openings"
+      }
+    },
+    "UGC NET · Paper 1": {
+      "exam": "UGC NET · Paper 1",
+      "source": {
+        "name": "National Testing Agency · UGC NET",
+        "site": "https://ugcnet.nta.ac.in/",
+        "note": "Read from the official UGC NET website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-issuance-certificate-june-2025.pdf",
+          "sourceId": "nta",
+          "title": "Issuance of Certificates for UGC-NET June 2025-reg.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-issuance-certificate-june-2025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
+          "sourceId": "nta",
+          "title": "Declaration of results of UGC NET June 2025 -reg.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+          "sourceId": "nta",
+          "title": "UGC NET EXAM JUNE 2025 SUBJECT/CATEGORY WISE CUTOFF MARKS.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/public_noticeanswer_key_challengeugc_net_june_2025.pdf",
+          "sourceId": "nta",
+          "title": "Display of Provisional Answer Key(s) and Question Paper with Recorded Responses for inviting Challenges to the Provisional Answer Key(s) of UGC - NET June 2025 Examination.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/public_noticeanswer_key_challengeugc_net_june_2025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
+          "sourceId": "nta",
+          "title": "Release of Admit Card for UGC - NET June 2025 - reg.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
+          "sourceId": "nta",
+          "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - reg.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
+          "sourceId": "nta",
+          "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
+          "sourceId": "nta",
+          "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [
+            "UGC NET · Paper 1"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2025-16042025.pdf",
+          "sourceId": "nta",
+          "title": "Information Bulletin June 2025",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2025-16042025.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-hrvplurnzjd47qa6oja9ksy6m5x6aq19112024.pdf",
+          "sourceId": "nta",
+          "title": "Information Bulletin December 2024",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-hrvplurnzjd47qa6oja9ksy6m5x6aq19112024.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2024.pdf",
+          "sourceId": "nta",
+          "title": "Information Bulletin June 2024",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2024.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-2023.pdf",
+          "sourceId": "nta",
+          "title": "Information Bulletin December 2023",
+          "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-2023.pdf",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "UGC NET (NTA)",
+        "url": "https://ugcnet.nta.ac.in/"
+      }
+    },
+    "MPPSC State Service": {
+      "exam": "MPPSC State Service",
+      "source": {
+        "name": "Madhya Pradesh Public Service Commission",
+        "site": "https://mppsc.mp.gov.in/",
+        "note": "Read from the official MPPSC website.",
+        "state": "ok",
+        "lastUpdated": "2026-12-07T09:08:46.234Z",
+        "lastAttemptAt": "2026-12-07T09:08:46.234Z",
+        "error": null
+      },
+      "updates": [
+        {
+          "id": "mppsc:https://mppsc.mp.gov.in/uploads/files/exam_plan_and_syllabus_state_service_examination_2027_dated_26_11_2026.pdf",
+          "sourceId": "mppsc",
+          "title": "Exam Plan and Syllabus - State Service Examination 2027, Dated 26/11/2026",
+          "noticeUrl": "https://mppsc.mp.gov.in/uploads/files/Exam_Plan_and_Syllabus_State_Service_Examination_2027_Dated_26_11_2026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-26T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [
+            "MPPSC State Service"
+          ],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "latest": [
+        {
+          "id": "mppsc:https://mppsc.mponline.gov.in/portal/examinations/mppsc/2026/admitcard/lo26login.aspx",
+          "sourceId": "mppsc",
+          "title": "Admit Card- Law Officer Exam 2026",
+          "noticeUrl": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/2026/AdmitCard/LO26Login.aspx",
+          "applyUrl": null,
+          "publishedAt": null,
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_librarian_exam_2024_dated_02_12_2026.pdf",
+          "sourceId": "mppsc",
+          "title": "ग्रंथपाल परीक्षा - 2024 के पद हेतु साक्षात्‍कार आयोजन संबंधी सूचना, दिनांक 02/12/2026",
+          "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Librarian_Exam_2024_Dated_02_12_2026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-02T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_candidature_rejection_librarian_exam_2024_dated_01_12_2026.pdf",
+          "sourceId": "mppsc",
+          "title": "ग्रंथपाल परीक्षा - 2024 के पद हेतु उम्‍मीदवारी निरस्‍त किए जाने संबंधी सूचना, दिनांक 01/12/2026",
+          "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Candidature_Rejection_Librarian_Exam_2024_Dated_01_12_2026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_assistant_professor_chemistry_exam_2024_dated_01_12_2026.pdf",
+          "sourceId": "mppsc",
+          "title": "सहायक प्राध्‍यापक (रसायनशास्‍त्र) परीक्षा - 2024 के पद हेतु उम्‍मीदवारी निरस्‍त किए आवेदकों से प्राप्‍त आपत्ति अभ्‍यावेदनो का निराकरण किए जाने की सूचना, दिनांक 01/12/2026",
+          "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Assistant_Professor_Chemistry_Exam_2024_Dated_01_12_2026.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-12-01T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        },
+        {
+          "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_internal_accounts_examiner_officer_exam_2026_dated_27_11_20261.pdf",
+          "sourceId": "mppsc",
+          "title": "आंतरिक लेखा परीक्षण अधिकारी - 2026 के रिक्त पदों हेतु साक्षात्‍कार आयोजित किए जाने संबंधी सूचना, दिनांक 27/11/2026",
+          "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Internal_Accounts_Examiner_Officer_Exam_2026_Dated_27_11_20261.pdf",
+          "applyUrl": null,
+          "publishedAt": "2026-11-27T00:00:00.000+05:30",
+          "deadline": null,
+          "examNames": [],
+          "firstSeenAt": "2026-12-07T09:06:07.691Z",
+          "applicationStatus": "unverified"
+        }
+      ],
+      "officialSite": {
+        "name": "MPPSC",
+        "url": "https://mppsc.mp.gov.in/"
+      }
+    },
+    "RRB NTPC": {
+      "exam": "RRB NTPC",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Railway Recruitment Boards",
+        "url": "https://www.rrbapply.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RRB Group D": {
+      "exam": "RRB Group D",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Railway Recruitment Boards",
+        "url": "https://www.rrbapply.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RRB ALP": {
+      "exam": "RRB ALP",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Railway Recruitment Boards",
+        "url": "https://www.rrbapply.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RRB Technician": {
+      "exam": "RRB Technician",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Railway Recruitment Boards",
+        "url": "https://www.rrbapply.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RRB JE": {
+      "exam": "RRB JE",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Railway Recruitment Boards",
+        "url": "https://www.rrbapply.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RPF Constable": {
+      "exam": "RPF Constable",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Railway Protection Force",
+        "url": "https://rpf.indianrailways.gov.in/RPF/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RPF SI": {
+      "exam": "RPF SI",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Railway Protection Force",
+        "url": "https://rpf.indianrailways.gov.in/RPF/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RBI Assistant": {
+      "exam": "RBI Assistant",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "RBI Opportunities",
+        "url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RBI Grade B": {
+      "exam": "RBI Grade B",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "RBI Opportunities",
+        "url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "NABARD Grade A": {
+      "exam": "NABARD Grade A",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "NABARD",
+        "url": "https://www.nabard.org/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "UPPSC PCS · Aptitude": {
+      "exam": "UPPSC PCS · Aptitude",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "UPPSC",
+        "url": "https://uppsc.up.nic.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "BPSC CCE · General Studies": {
+      "exam": "BPSC CCE · General Studies",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "BPSC",
+        "url": "https://bpsc.bihar.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "RPSC RAS": {
+      "exam": "RPSC RAS",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "RPSC",
+        "url": "https://rpsc.rajasthan.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "MPSC State Services": {
+      "exam": "MPSC State Services",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "MPSC",
+        "url": "https://mpsc.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "TNPSC Group I": {
+      "exam": "TNPSC Group I",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "TNPSC",
+        "url": "https://www.tnpsc.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "Kerala PSC": {
+      "exam": "Kerala PSC",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Kerala PSC",
+        "url": "https://www.keralapsc.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "AFCAT": {
+      "exam": "AFCAT",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "AFCAT",
+        "url": "https://afcat.edcil.co.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "Army Agniveer": {
+      "exam": "Army Agniveer",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Join Indian Army",
+        "url": "https://joinindianarmy.nic.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "UP Police Constable": {
+      "exam": "UP Police Constable",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "UP Police Recruitment Board",
+        "url": "https://uppbpb.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "Bihar Police Constable": {
+      "exam": "Bihar Police Constable",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "CSBC Bihar",
+        "url": "https://csbc.bihar.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "Punjab Police Constable": {
+      "exam": "Punjab Police Constable",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Punjab Police",
+        "url": "https://www.punjabpolice.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "CTET": {
+      "exam": "CTET",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "CTET",
+        "url": "https://ctet.nic.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "REET": {
+      "exam": "REET",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Rajasthan Board",
+        "url": "https://rajeduboard.rajasthan.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "KVS PRT": {
+      "exam": "KVS PRT",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "Kendriya Vidyalaya Sangathan",
+        "url": "https://kvs.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    },
+    "DSSSB Teaching": {
+      "exam": "DSSSB Teaching",
+      "source": null,
+      "updates": [],
+      "latest": [],
+      "officialSite": {
+        "name": "DSSSB",
+        "url": "https://dsssb.delhi.gov.in/"
+      },
+      "message": "Automatic official recruitment sync is not configured for this exam."
+    }
+  }
+}
