@@ -1,0 +1,1041 @@
+{
+  "version": 1,
+  "sources": {
+    "ssc": {
+      "name": "Staff Selection Commission",
+      "site": "https://ssc.gov.in/",
+      "note": "Read from the official SSC notice board.",
+      "state": "ok",
+      "lastUpdated": "2026-12-12T13:42:12.441Z",
+      "lastAttemptAt": "2026-12-12T13:42:12.441Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
+    },
+    "upsc": {
+      "name": "Union Public Service Commission",
+      "site": "https://www.upsc.gov.in/active-examinations/",
+      "note": "Read from UPSC Active Examinations and the official advertisements feed.",
+      "state": "ok",
+      "lastUpdated": "2026-12-12T13:42:12.441Z",
+      "lastAttemptAt": "2026-12-12T13:42:12.441Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
+    },
+    "ibps": {
+      "name": "Institute of Banking Personnel Selection",
+      "site": "https://www.ibps.in/",
+      "note": "Read from the latest notices on the official IBPS website.",
+      "state": "ok",
+      "lastUpdated": "2026-12-12T13:42:12.441Z",
+      "lastAttemptAt": "2026-12-12T13:42:12.441Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
+    },
+    "nta": {
+      "name": "National Testing Agency · UGC NET",
+      "site": "https://ugcnet.nta.ac.in/",
+      "note": "Read from the official UGC NET website.",
+      "state": "ok",
+      "lastUpdated": "2026-12-12T13:42:12.441Z",
+      "lastAttemptAt": "2026-12-12T13:42:12.441Z",
+      "error": null,
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
+    },
+    "mppsc": {
+      "name": "Madhya Pradesh Public Service Commission",
+      "site": "https://mppsc.mp.gov.in/",
+      "note": "Read from the official MPPSC website.",
+      "state": "unavailable",
+      "lastUpdated": "2026-12-07T09:49:50.930Z",
+      "lastAttemptAt": "2026-12-12T13:42:12.441Z",
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "firstSyncedAt": "2026-12-07T09:49:50.930Z"
+    }
+  },
+  "updates": [
+    {
+      "id": "mppsc:https://mppsc.mponline.gov.in/portal/examinations/mppsc/2026/admitcard/lo26login.aspx",
+      "sourceId": "mppsc",
+      "title": "Admit Card- Law Officer Exam 2026",
+      "noticeUrl": "https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/2026/AdmitCard/LO26Login.aspx",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_librarian_exam_2024_dated_02_12_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "ग्रंथपाल परीक्षा - 2024 के पद हेतु साक्षात्‍कार आयोजन संबंधी सूचना, दिनांक 02/12/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Librarian_Exam_2024_Dated_02_12_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-02T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_candidature_rejection_librarian_exam_2024_dated_01_12_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "ग्रंथपाल परीक्षा - 2024 के पद हेतु उम्‍मीदवारी निरस्‍त किए जाने संबंधी सूचना, दिनांक 01/12/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Candidature_Rejection_Librarian_Exam_2024_Dated_01_12_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-01T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_assistant_professor_chemistry_exam_2024_dated_01_12_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "सहायक प्राध्‍यापक (रसायनशास्‍त्र) परीक्षा - 2024 के पद हेतु उम्‍मीदवारी निरस्‍त किए आवेदकों से प्राप्‍त आपत्ति अभ्‍यावेदनो का निराकरण किए जाने की सूचना, दिनांक 01/12/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Assistant_Professor_Chemistry_Exam_2024_Dated_01_12_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-01T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_internal_accounts_examiner_officer_exam_2026_dated_27_11_20261.pdf",
+      "sourceId": "mppsc",
+      "title": "आंतरिक लेखा परीक्षण अधिकारी - 2026 के रिक्त पदों हेतु साक्षात्‍कार आयोजित किए जाने संबंधी सूचना, दिनांक 27/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Internal_Accounts_Examiner_Officer_Exam_2026_Dated_27_11_20261.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-27T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_candidature_rejection_internal_accounts_examiner_officer_exam_2026_dated_27_11_20261.pdf",
+      "sourceId": "mppsc",
+      "title": "आंतरिक लेखा परीक्षण अधिकारी - 2026 के पद हेतु उम्‍मीदवारी निरस्‍त किए जाने के उपरांत प्राप्‍त आपत्ति अभ्यावेदनों के निराकरण संबंधी सूचना, दिनांक 27/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Candidature_Rejection_Internal_Accounts_Examiner_Officer_Exam_2026_Dated_27_11_20261.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-27T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/files/exam_plan_and_syllabus_state_forest_service_main_examination_2027_dated_26_11_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Exam Plan and Syllabus - State Forest Service (Main) Examination 2027, Dated 26/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/files/Exam_Plan_and_Syllabus_State_Forest_Service_Main_Examination_2027_Dated_26_11_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-26T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/files/exam_plan_and_syllabus_state_service_examination_2027_dated_26_11_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Exam Plan and Syllabus - State Service Examination 2027, Dated 26/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/files/Exam_Plan_and_Syllabus_State_Service_Examination_2027_Dated_26_11_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-26T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [
+        "MPPSC State Service"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/files/prov_ans_key_ad_farmer_welfare_agri_dev_dept__field_ext_exam_2025_26_11_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Provisional Answer Key - Assistant Director Farmer Welfare and Agriculture Development Department (Field and Extension) Exam 2025, Dated 26/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/files/Prov_Ans_Key_AD_Farmer_Welfare_Agri_Dev_Dept__Field_Ext_Exam_2025_26_11_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-26T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/files/provisional_answer_key_scientific_officer_exam_2026_dated_26_11_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Provisional Answer Key - Scientific Officer (Physics, Chemistry, Biology) Exam 2026, Dated 26/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/files/Provisional_Answer_Key_Scientific_Officer_Exam_2026_Dated_26_11_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-26T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/vigyapti_assistant_professor_chemistry_exam_2024_dated_23_11_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "सहायक प्राध्‍यापक (रसायनशास्त्र) परीक्षा - 2024 के पद हेतु साक्षात्‍कार आयोजन संबंधी सूचना, दिनांक 23/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Vigyapti_Assistant_Professor_Chemistry_Exam_2024_Dated_23_11_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-23T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_law_officer_exam_2026_dated_04_11_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Law Officer Exam 2026 (Madhya Pradesh Public Service Commission - Government of Madhya Pradesh) (Advt. No./14/2026), Dated 04/11/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Law_Officer_Exam_2026_Dated_04_11_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-04T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_law_officer_exam_2026_dated_08_10_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Law Officer Exam 2026 (Jail Department - Government of Madhya Pradesh) (Advt. No./13/2026), Dated 08/10/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Law_Officer_Exam_2026_Dated_08_10_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-10-08T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_director_2026_dated_06_07_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Director 2026, Department of Higher Education, Government of Madhya Pradesh (Advt. No. 12/2026), Dated 06/07/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Director_2026_Dated_06_07_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-07-06T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_director_fisheries_2026_dated_06_07_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Director Fisheries 2026, Department of Fishermen Welfare and Fisheries Development Government of Madhya Pradesh (Advt. No. 11/2026), Dated 06/07/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Director_Fisheries_2026_Dated_06_07_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-07-06T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_internal_accounts_examiner_officer__2026_dated_10_04_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Internal Accounts Examiner Officer Exam 2026 (Advt. No./10/2026), Dated 10/04/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Internal_Accounts_Examiner_Officer__2026_Dated_10_04_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-04-10T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_accounts_officer_ad_farmer_welfare_2026_dated_10_04_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Accounts Officer/Assistant Director Farmer Welfare and Agriculture Development Department (Accounts and Establishment) 2026 (Advt. No. 08/2026), Dated 10/04/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Accounts_Officer_AD_Farmer_Welfare_2026_Dated_10_04_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-04-10T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_ad_farmers_welfare_and_agriculture_development_statistics_2026_dated_10_04_2026.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Director, Farmers Welfare and Agriculture Development (Statistics) 2026 (Advt. No./09/2026), Dated 10/04/2026",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_AD_Farmers_Welfare_and_Agriculture_Development_Statistics_2026_Dated_10_04_2026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-04-10T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_ad_farmer_welfare_agri_dev_dept_field_extension_exam_2025_dated_31_12_2025.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Director, Farmer Welfare and Agriculture Development Department (Field and Extension) 2025 (Advt. No. 35/2025), Dated 31/12/2025",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_AD_Farmer_Welfare_Agri_Dev_Dept_Field_Extension_Exam_2025_Dated_31_12_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": "2025-12-31T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_professor_history_exam_2025_dated_30_12_2025.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Professor (History) Exam 2025 (Higher Education Department - Government of Madhya Pradesh) (Advt. No./14/2025), Dated 30/12/2025",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Professor_History_Exam_2025_Dated_30_12_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": "2025-12-30T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_professor_physics_exam_2025_dated_30_12_2025.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Professor (Physics) Exam 2025 (Higher Education Department - Government of Madhya Pradesh) (Advt. No./23/2025), Dated 30/12/2025",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Professor_Physics_Exam_2025_Dated_30_12_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": "2025-12-30T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_professor_chemistry_exam_2025_dated_30_12_2025.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Professor (Chemistry) Exam 2025 (Higher Education Department - Government of Madhya Pradesh) (Advt. No./24/2025), Dated 30/12/2025",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Professor_Chemistry_Exam_2025_Dated_30_12_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": "2025-12-30T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_professor_botany_exam_2025_dated_30_12_2025.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Professor (Botany) Exam 2025 (Higher Education Department - Government of Madhya Pradesh) (Advt. No./25/2025), Dated 30/12/2025",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Professor_Botany_Exam_2025_Dated_30_12_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": "2025-12-30T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_professor_mathematics_exam_2025_dated_30_12_2025.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Professor (Mathematics) Exam 2025 (Higher Education Department - Government of Madhya Pradesh) (Advt. No./27/2025), Dated 30/12/2025",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Professor_Mathematics_Exam_2025_Dated_30_12_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": "2025-12-30T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "mppsc:https://mppsc.mp.gov.in/uploads/advertisement/advt_assistant_research_officer_2024_dated_28_12_2024.pdf",
+      "sourceId": "mppsc",
+      "title": "Recruitment Advertisement for Assistant Research Officer Exam 2024 (Advt. No./12/2024) Dated 28/12/2024",
+      "noticeUrl": "https://mppsc.mp.gov.in/uploads/advertisement/Advt_Assistant_Research_Officer_2024_Dated_28_12_2024.pdf",
+      "applyUrl": null,
+      "publishedAt": "2024-12-28T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:lwakzde8cc3my8uoounkp",
+      "sourceId": "ssc",
+      "title": "Junior Engineer Examination, 2026: Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) of Paper-I (Telecommunication)",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/JE_Telecommunication_tentative_answer%20key_09122026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-09T12:35:45.713Z",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-09T14:04:36.156Z"
+    },
+    {
+      "id": "ssc:3y05f9ekri4734l7ll64m",
+      "sourceId": "ssc",
+      "title": "Sub Inspector in Delhi Police and CAPFs Examination 2025 (Paper-II): Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s) and inviting challenges thereon",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Writeup_tentative_04122026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-04T11:59:34.503Z",
+      "deadline": null,
+      "examNames": [
+        "SSC CPO"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:xnxhrivdagiofzwictihz",
+      "sourceId": "ssc",
+      "title": "Corrigendum to the Notice of Grade 'C' Stenographers Limited Departmental Competitive Examination, 2026",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-04T11:54:24.357Z",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:oq7h0jzdnhomfj32ifbb4",
+      "sourceId": "ssc",
+      "title": "Important Notice - Scheduling of CAG - SAS/RA/I/CPD-I, II and III Examination-2 of 2026",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_03122026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-03T11:46:27.548Z",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:i7px8qppgfnhih0zf4jdq",
+      "sourceId": "ssc",
+      "title": "Annual Departmental Typing Test (English/Hindi) and Stenographer Skill Test (English/Hindi) (80/100/ 120 WPM) Examination 2026 is to be held in the 1st week of March-2027-reg",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_02122026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-12-02T06:36:56.777Z",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:xb5t52wyekmgvo9uwwtzk",
+      "sourceId": "ssc",
+      "title": "Important Notice-Re-Exam of SI in DP and CAPFs Examination, 2026 (Paper-1)",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-27T14:36:35.863Z",
+      "deadline": null,
+      "examNames": [
+        "SSC CPO"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:ka1og84ljrqco2e7kvwm0",
+      "sourceId": "ssc",
+      "title": "Final Vacancy for Multi-Tasking(Non-Technical) and Havaldar (CBIC and CBN) Examination 2025",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/vacancy_27112026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-27T06:01:36.142Z",
+      "deadline": null,
+      "examNames": [
+        "SSC MTS"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:y89fpqyet8skzs4i1y96a",
+      "sourceId": "ssc",
+      "title": "Important Notice - Change in PET/PST Centre of candidates in Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20notice%20GD%20Constable%202026_25112026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-25T12:13:36.519Z",
+      "deadline": null,
+      "examNames": [
+        "SSC GD"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:9celr6829nkfg1aviocx0",
+      "sourceId": "ssc",
+      "title": "Information regarding the city of examination and Admission Certificate for the candidates of Combined Higher Secondary (10+2) Level Examination, 2026 (Computer Based Examination) (Tier-I)",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-23T17:27:12.964Z",
+      "deadline": null,
+      "examNames": [
+        "SSC CHSL"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:o426fheoi6b23wairdt3k",
+      "sourceId": "ssc",
+      "title": "Junior Engineer Examination, 2026: Uploading of Tentative Answer Keys along with Candidates’ Response Sheet(s).",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Tentative%20answer%20key%20of%20JE_2026_P_1_19112026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-19T12:47:25.161Z",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ssc:a943569wwhss5h8uedrgu",
+      "sourceId": "ssc",
+      "title": "Information regarding the city of examination and admission certificate for the candidates of Sub-Inspector in Delhi Police and Central Armed Police Forces Examination, 2025 (Paper-II)",
+      "noticeUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_18112026.pdf",
+      "applyUrl": null,
+      "publishedAt": "2026-11-18T12:57:13.219Z",
+      "deadline": null,
+      "examNames": [
+        "SSC CPO"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:advertisement no. 15 - 2026",
+      "sourceId": "upsc",
+      "title": "Advertisement No. 15 - 2026",
+      "noticeUrl": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
+      "deadline": null,
+      "applyUrl": null,
+      "publishedAt": "2026-12-11T16:55:00.000Z",
+      "examNames": [],
+      "firstSeenAt": "2026-12-11T13:59:51.035Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+      "sourceId": "upsc",
+      "title": "Combined Defence Services Examination (I), 2027 (Notice 04/2027)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": "2026-12-22",
+      "examNames": [
+        "CDS"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+      "sourceId": "upsc",
+      "title": "National Defence Academy and Naval Academy Examination (I), 2027 (Notice 03/2027)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": "2026-12-22",
+      "examNames": [
+        "NDA · GAT Practice"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+      "sourceId": "upsc",
+      "title": "CISF AC(EXE) LDCE-2027",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": "2026-12-15",
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+      "sourceId": "upsc",
+      "title": "Indian Forest Service (Main) Examination, 2026 (Notice 06/2026-IFoSE)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+      "sourceId": "upsc",
+      "title": "Combined Section Officers (Grade-‘B’) LDCE – 2026 and Combined Stenographers (Grade – ‘B’ – Grade – ‘I’) LDCE – 2022, 2023 and 2024",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-section-officers-grade-b-ldce-2026-and-combined-stenographers-grade-b-grade-i-ldce-2022-2023-and-2024/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": "2026-10-06",
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+      "sourceId": "upsc",
+      "title": "Engineering Services (Preliminary) Examination, 2027 (Notice 02/2027-ENGG)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": "2026-10-06",
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-geo-scientist-preliminary-examination-2027-2/",
+      "sourceId": "upsc",
+      "title": "Combined Geo-Scientist (Preliminary) Examination, 2027 (Notice 01/2027-GEOL)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-geo-scientist-preliminary-examination-2027-2/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": "2026-09-22",
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/civil-services-main-examination-2026/",
+      "sourceId": "upsc",
+      "title": "Civil Services (Main) Examination, 2026 (Notice 4-2026)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/civil-services-main-examination-2026/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UPSC Civil Services · CSAT"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-ii-2026/",
+      "sourceId": "upsc",
+      "title": "Combined Defence Services Examination (II), 2026 (Notice 11/2026-CDS-II)",
+      "noticeUrl": "https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-ii-2026/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": "2026-06-11",
+      "examNames": [
+        "CDS"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "upsc:advertisement no. 14 - 2026",
+      "sourceId": "upsc",
+      "title": "Advertisement No. 14 - 2026",
+      "noticeUrl": "https://www.upsc.gov.in/uploads/2026/11/AdvtNo-14-2026-Engl-271126.pdf",
+      "deadline": null,
+      "applyUrl": null,
+      "publishedAt": "2026-11-27T16:50:00.000Z",
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/ibpsafeb26/dcm_nove26/",
+      "sourceId": "ibps",
+      "title": "Link for Selecting Examination Centre for Direct Recruitment of Server Administrator, Assistant & Programming Assistant on Regular Basis in IBPS",
+      "noticeUrl": "https://ibpsreg.ibps.in/ibpsafeb26/dcm_nove26/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-08T07:42:43.294Z"
+    },
+    {
+      "id": "ibps:https://www.ibps.in/services/",
+      "sourceId": "ibps",
+      "title": "Personnel Selection Services for Recruitment, Promotion and Placement",
+      "noticeUrl": "https://www.ibps.in/services/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T19:47:04.240Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+      "sourceId": "ibps",
+      "title": "Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+      "noticeUrl": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "IBPS PO"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://www.ibps.in/index.php/rural-bank-xiv/",
+      "sourceId": "ibps",
+      "title": "Provisional Allotment under Reserve List for CRP-RRBs–XIV-Officer Scale –I, II & III",
+      "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xiv/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "IBPS RRB Officer Scale I"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://www.ibps.in/index.php/rural-bank-xv/",
+      "sourceId": "ibps",
+      "title": "Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+      "noticeUrl": "https://www.ibps.in/index.php/rural-bank-xv/",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "IBPS RRB Office Assistant"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/rcfvpjul26/",
+      "sourceId": "ibps",
+      "title": "RCF Recruitment of Various Posts",
+      "noticeUrl": "https://ibpsreg.ibps.in/rcfvpjul26/",
+      "applyUrl": null,
+      "publishedAt": "2026-12-05T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-08T13:39:15.701Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/ippbcsenov26/",
+      "sourceId": "ibps",
+      "title": "IPPB Recruitment of Cyber Security Experts",
+      "noticeUrl": "https://ibpsreg.ibps.in/ippbcsenov26/",
+      "applyUrl": null,
+      "publishedAt": "2026-12-05T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-08T13:39:15.701Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/dpaaaesep26/",
+      "sourceId": "ibps",
+      "title": "DPA Recruitment of AEE and ATM",
+      "noticeUrl": "https://ibpsreg.ibps.in/dpaaaesep26/",
+      "applyUrl": null,
+      "publishedAt": "2026-12-05T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-08T13:39:15.701Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/rbiocsgaug26/",
+      "sourceId": "ibps",
+      "title": "RBI Recruitment for the Post of Officers",
+      "noticeUrl": "https://ibpsreg.ibps.in/rbiocsgaug26/",
+      "applyUrl": null,
+      "publishedAt": "2026-12-04T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-08T13:39:15.701Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/psbltoct26/",
+      "sourceId": "ibps",
+      "title": "PSB Lateral Recruitment of Specialist Officers",
+      "noticeUrl": "https://ibpsreg.ibps.in/psbltoct26/",
+      "applyUrl": null,
+      "publishedAt": "2026-12-01T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/sbirajmoct26/",
+      "sourceId": "ibps",
+      "title": "SBI Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+      "noticeUrl": "https://ibpsreg.ibps.in/sbirajmoct26/",
+      "applyUrl": null,
+      "publishedAt": "2026-11-30T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/iebmtmnov26/",
+      "sourceId": "ibps",
+      "title": "IEB Direct Recruitment Drive for Management Trainees and Managers",
+      "noticeUrl": "https://ibpsreg.ibps.in/iebmtmnov26/",
+      "applyUrl": null,
+      "publishedAt": "2026-11-27T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/bmcsioct26/",
+      "sourceId": "ibps",
+      "title": "BMC Promotion for the post of Senior Inspector (Licence) Qualified",
+      "noticeUrl": "https://ibpsreg.ibps.in/bmcsioct26/",
+      "applyUrl": null,
+      "publishedAt": "2026-11-26T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/sidbimay26/",
+      "sourceId": "ibps",
+      "title": "SIDBI Recruitment of Officers",
+      "noticeUrl": "https://ibpsreg.ibps.in/sidbimay26/",
+      "applyUrl": null,
+      "publishedAt": "2026-11-21T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/sbifteoct26/",
+      "sourceId": "ibps",
+      "title": "SBI Recruitment Of Specialist Cadre Officers on Regular Basis",
+      "noticeUrl": "https://ibpsreg.ibps.in/sbifteoct26/",
+      "applyUrl": null,
+      "publishedAt": "2026-11-20T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/manitboct26/",
+      "sourceId": "ibps",
+      "title": "MANIT Recruitment of various Group ‘B’ & ‘C’ Non-Teaching Positions",
+      "noticeUrl": "https://ibpsreg.ibps.in/manitboct26/",
+      "applyUrl": null,
+      "publishedAt": "2026-11-13T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "ibps:https://ibpsreg.ibps.in/sbirscooct26/",
+      "sourceId": "ibps",
+      "title": "SBI Recruitment of Specialist Cadre Officers (Manager (Security) / Deputy Manager (Security))",
+      "noticeUrl": "https://ibpsreg.ibps.in/sbirscooct26/",
+      "applyUrl": null,
+      "publishedAt": "2026-11-04T00:00:00.000+05:30",
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2025-16042025.pdf",
+      "sourceId": "nta",
+      "title": "Information Bulletin June 2025",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2025-16042025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-hrvplurnzjd47qa6oja9ksy6m5x6aq19112024.pdf",
+      "sourceId": "nta",
+      "title": "Information Bulletin December 2024",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-hrvplurnzjd47qa6oja9ksy6m5x6aq19112024.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2024.pdf",
+      "sourceId": "nta",
+      "title": "Information Bulletin June 2024",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2024.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-2023.pdf",
+      "sourceId": "nta",
+      "title": "Information Bulletin December 2023",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-december-2023.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-issuance-certificate-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Issuance of Certificates for UGC-NET June 2025-reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-issuance-certificate-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
+      "sourceId": "nta",
+      "title": "Declaration of results of UGC NET June 2025 -reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+      "sourceId": "nta",
+      "title": "UGC NET EXAM JUNE 2025 SUBJECT/CATEGORY WISE CUTOFF MARKS.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public_noticeanswer_key_challengeugc_net_june_2025.pdf",
+      "sourceId": "nta",
+      "title": "Display of Provisional Answer Key(s) and Question Paper with Recorded Responses for inviting Challenges to the Provisional Answer Key(s) of UGC - NET June 2025 Examination.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public_noticeanswer_key_challengeugc_net_june_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Release of Admit Card for UGC - NET June 2025 - reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202529-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Release of Admit Card for UGC – NET June 2025 – reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC – NET June 2025 – reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202528-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202526and27-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC - NET June 2025 - reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-advance-city-intimation-of-ugc-net-june-202526and27-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
+      "sourceId": "nta",
+      "title": "Advance Intimation for Allotment of Examination City to the Applicants of UGC NET June 2025 - Reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public_notice_for_advance_city_intimation_of_ugc_net_june_2025_to_be_conducted_on_25_june_2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Examination Schedule of UGC - NET June 2025 - reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Correction in particulars of the Online Application Form for UGC – NET June 2025.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-for-extension-of-dates-for-ugc-net-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Extension of last date for submission of online application form for UGC – NET June 2025.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-for-extension-of-dates-for-ugc-net-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
+      "sourceId": "nta",
+      "title": "Opening of the online portal for submission of Online Application Form for UGC-NET June 2025 - reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/public-notice-opening-of-the-online-portal-for-submission-of-online-application-form-for-ugc-net-june-2025.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    },
+    {
+      "id": "nta:https://ugcnet.nta.ac.in/images/skm_558e24032713300.pdf",
+      "sourceId": "nta",
+      "title": "Issuance of Certificate for UGC-NET December 2024-reg.",
+      "noticeUrl": "https://ugcnet.nta.ac.in/images/SKM_558e24032713300.pdf",
+      "applyUrl": null,
+      "publishedAt": null,
+      "deadline": null,
+      "examNames": [
+        "UGC NET · Paper 1"
+      ],
+      "firstSeenAt": "2026-12-07T09:06:07.691Z"
+    }
+  ]
+}
