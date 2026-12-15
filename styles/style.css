@@ -223,7 +223,7 @@ nav button[aria-pressed=true]{
 .welcome-value-note{margin:12px 0 0;color:var(--muted);font-size:.7rem;text-align:center}
 .landing-benefits{padding:12px 0 56px}
 /* Latest notifications ticker (landing page) */
-.landing-notices{position:sticky;top:77px;z-index:2;display:flex;align-items:center;gap:14px;width:100%;max-width:none;margin:0;padding:8px max(24px,calc((100% - 1400px) / 2 + 24px));border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;transition:background .24s ease,border-color .24s ease,backdrop-filter .24s ease,box-shadow .24s ease}
+.landing-notices{position:sticky;top:var(--header-h,77px);z-index:2;display:flex;align-items:center;gap:14px;width:100%;max-width:none;margin:0;padding:8px max(24px,calc((100% - 1400px) / 2 + 24px));border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;transition:background .24s ease,border-color .24s ease,backdrop-filter .24s ease,box-shadow .24s ease}
 /* Once the page scrolls, the strip gets the same solid, blurred backing as the header so content never shows through. */
 header.scrolled~.landing-notices{border-bottom-color:rgba(44,52,65,.78);background:rgba(13,17,23,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .landing-notices-label{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0;padding:5px 10px;border:1px solid rgba(215,250,121,.4);border-radius:999px;background:rgba(215,250,121,.1);color:var(--lime-ink);font-size:.66rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
@@ -1154,7 +1154,7 @@ html.supports-reveal .reveal-section.is-revealed .journey-steps li{opacity:1;tra
   .benefit-visual-timer{width:92px;height:92px}
 }
 @media(max-width:640px){
-  .bar{flex-wrap:wrap;gap:8px;padding-block:10px}
+  .bar{flex-wrap:wrap;gap:8px;min-height:62px;padding-block:6px}
   .brand{font-size:1.2rem}
   .brand-logo{width:40px;height:40px}
   .brand-logo img{width:34px}

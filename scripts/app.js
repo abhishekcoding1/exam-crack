@@ -2427,6 +2427,10 @@ window.addEventListener("scroll",()=>{
 },{passive:true});
 siteHeader.classList.toggle("scrolled",window.scrollY>16);
 backToTop.classList.toggle("is-visible",window.scrollY>360);
+// The latest-updates strip sticks right under the header, whatever height the header has on this screen.
+const syncHeaderHeight=()=>document.documentElement.style.setProperty("--header-h",`${siteHeader.getBoundingClientRect().height}px`);
+syncHeaderHeight();
+if("ResizeObserver" in window) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
 
 if(window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
   const field=document.createElement("canvas");
