@@ -1894,3 +1894,13 @@ html,body{max-width:100%;overflow-x:clip}
     #progress{max-height:calc(100dvh - 24px)}
   }
 }
+
+/* Sticky header + latest-updates strip: solid once the page scrolls, so page text never shows through,
+   and joined into one block (the strip carries the single bottom edge). */
+header.scrolled,
+header.scrolled::before,
+header.scrolled~.landing-notices{background:#0f141b}
+html[data-theme="light"] header.scrolled,
+html[data-theme="light"] header.scrolled::before,
+html[data-theme="light"] header.scrolled~.landing-notices{background:#fbfcf9}
+header.scrolled:has(~ .landing-notices:not([hidden])){border-bottom-color:transparent;box-shadow:none}
