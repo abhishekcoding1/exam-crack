@@ -679,7 +679,7 @@ function renderLandingTestimonials(testimonials) {
 }
 const svgNamespace="http://www.w3.org/2000/svg";
 const iconPaths={
-  "arrow-right":"M5 12h14m-7-7 7 7-7 7",
+  "arrow-right":"M7 17 17 7M8 7h9v9",
   "arrow-left":"M19 12H5m7 7-7-7 7-7",
   interview:"M3 8h18v12H3zM8 8V5h8v3M3 12h18M10 12v2h4v-2"
 };
@@ -693,10 +693,12 @@ function svgIcon(name) {
   svg.append(path);
   return svg;
 }
-function button(parent,label,callback,style,iconName) {
+// Every action button carries the round arrow badge; pass iconName false for chips,
+// and answer choices (style "choice") never get one.
+function button(parent,label,callback,style,iconName=String(style||"").split(" ").includes("choice")?undefined:"arrow-right") {
   const el=add(parent,"button",undefined,style);
   if(iconName) {
-    el.classList.add("has-icon");
+    el.classList.add("has-icon","arrow-btn");
     add(el,"span",label,"button-label");
     const icon=svgIcon(iconName);
     if(iconName==="arrow-left") {
@@ -1132,7 +1134,7 @@ function renderCatalog() {
       filter=category;
       renderCatalog();
       [...filters.children].find(child=>child.textContent===category).focus();
-    });
+    },undefined,false);
     chip.setAttribute("aria-pressed",String(filter===category));
   });
   const term=$("search").value.toLowerCase().trim();
@@ -1157,7 +1159,7 @@ function renderInterviewCatalog() {
       interviewFilter=title;
       renderCatalog();
       [...filters.children].find(child=>child.textContent===title).focus();
-    });
+    },undefined,false);
     chip.setAttribute("aria-pressed",String(interviewFilter===title));
   });
   const term=$("search").value.toLowerCase().trim();

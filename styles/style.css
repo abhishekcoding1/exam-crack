@@ -1904,3 +1904,53 @@ html[data-theme="light"] header.scrolled,
 html[data-theme="light"] header.scrolled::before,
 html[data-theme="light"] header.scrolled~.landing-notices{background:#fbfcf9}
 header.scrolled:has(~ .landing-notices:not([hidden])){border-bottom-color:transparent;box-shadow:none}
+
+/* ---------- Pill action buttons with a round arrow badge ---------- */
+:is(button,a).arrow-btn{
+  --badge-size:28px;
+  --badge-bg:var(--lime);
+  --badge-ink:#11170b;
+  gap:10px;
+  padding-block:5px;
+  padding-inline:1.05rem 5px;
+  border-radius:999px;
+  text-decoration:none;
+}
+:is(button,a).arrow-btn.icon-left{padding-inline:5px 1.05rem}
+:is(button,a).arrow-btn:is(.primary,.hero-cta){--badge-bg:#11170b;--badge-ink:var(--lime)}
+.arrow-btn .button-icon{
+  width:var(--badge-size);
+  height:var(--badge-size);
+  padding:calc(var(--badge-size)*.25);
+  border-radius:50%;
+  background:var(--badge-bg);
+  color:var(--badge-ink);
+  stroke-width:2.3;
+  transition:transform .25s var(--btn-ease),background-color .2s var(--btn-ease),color .2s var(--btn-ease);
+}
+.arrow-btn.has-icon:not(.icon-left):hover:not(:disabled) .button-icon{transform:rotate(45deg)}
+.arrow-btn.has-icon.icon-left:hover:not(:disabled) .button-icon{transform:translateX(-2px)}
+.hero-slide .primary.arrow-btn{border-radius:999px;padding-block:6px;padding-inline:1.15rem 6px}
+.hero-slide .arrow-btn .button-icon{margin-left:0}
+.hero-cta.arrow-btn{padding-block:6px;padding-inline:1.15rem 6px;border-radius:999px}
+.hero-cta.arrow-btn::after{content:none}
+:is(.hero-next,.welcome-cta,.journey-cta,.hero-cta,.footer-cta-button,.auth-form .primary).arrow-btn{--badge-size:36px}
+.newsletter-input-row:has(.arrow-btn){border-radius:999px;padding-left:16px}
+.newsletter-input-row button.arrow-btn{--badge-size:30px;flex:none;min-width:0;padding-inline:16px 5px;border-radius:999px}
+:is(#headerLogin,#headerSignup,#logoutBtn).arrow-btn .button-icon{width:var(--badge-size);height:var(--badge-size)}
+#headerLogin.arrow-btn,#headerSignup.arrow-btn,#logoutBtn.arrow-btn{border-radius:999px;padding-block:5px;padding-inline:1rem 5px}
+html[data-theme="light"] :is(button,a).arrow-btn:not(.primary,.hero-cta){--badge-bg:#141b23;--badge-ink:var(--lime)}
+@media(max-width:640px){
+  #headerLogin.arrow-btn,#headerSignup.arrow-btn,#logoutBtn.arrow-btn{--badge-size:24px;gap:6px;padding-block:3px;padding-inline:.6rem 3px}
+}
+@media(max-width:420px){
+  #headerLogin.arrow-btn,#headerSignup.arrow-btn,#logoutBtn.arrow-btn{--badge-size:22px;gap:5px;padding-inline:.5rem 3px}
+}
+@media(max-width:380px){
+  #headerLogin.arrow-btn,#headerSignup.arrow-btn,#logoutBtn.arrow-btn{--badge-size:20px;gap:4px;padding-inline:.42rem 3px}
+}
+/* Phones: "Sign out" is the round badge alone, keeping its door icon so it stays recognisable. */
+@media(max-width:480px){
+  #logoutBtn.arrow-btn{--badge-size:30px;width:38px;min-width:38px;padding:0;border-color:transparent;background:transparent;box-shadow:none}
+}
+#logoutBtn.arrow-btn:hover:not(:disabled) .button-icon{transform:translateX(2px)}
