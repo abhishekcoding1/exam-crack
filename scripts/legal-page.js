@@ -102,3 +102,10 @@ if (newsletterForm) {
       : `Thanks! ${email} is now subscribed to Exam Crack study updates.`;
   });
 }
+
+const footerCta = document.getElementById("footerCta");
+if (footerCta) {
+  footerCta.addEventListener("click", () => {
+    window.location.href = "./index.html#catalog";
+  });
+}

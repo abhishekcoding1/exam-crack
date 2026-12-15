@@ -8,8 +8,8 @@
   <title>Privacy Policy | Exam Crack</title>
   <meta name="description" content="Read how Exam Crack handles account details, study activity, newsletter sign-ups and essential browser storage.">
   <link rel="icon" href="assets/brand/logo.svg?v=a07e5989c2">
-  <link rel="stylesheet" href="styles/style.css?v=3914dc94f8">
-  <script defer src="scripts/legal-page.js?v=25c64c86f5"></script>
+  <link rel="stylesheet" href="styles/style.css?v=dec8fa5780">
+  <script defer src="scripts/legal-page.js?v=ed36727e30"></script>
 </head>
 <body>
   <header><div class="bar">
@@ -77,22 +77,17 @@
     </article>
   </main>
   <footer class="site-footer">
-    <div class="footer-main">
-      <div class="footer-newsletter">
-        <div class="newsletter-copy">
-          <span class="newsletter-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="m4 7 8 6 8-6"/></svg></span>
-          <div><p class="eyebrow">EXAM CRACK LETTER</p><h2>A little focus, straight to your inbox.</h2><p>Fresh study tips and practice updates, occasionally.</p></div>
+    <section class="footer-cta" aria-labelledby="footerCtaTitle">
+      <div class="footer-cta-copy">
+        <span class="footer-cta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+        <div>
+          <h2 id="footerCtaTitle">Start your exam preparation today</h2>
+          <p>Pick your exam, practise topic by topic and check your readiness with timed mock tests.</p>
         </div>
-        <form id="newsletterForm">
-          <label class="newsletter-field-label" for="newsletterEmail">Your email address</label>
-          <div class="newsletter-input-row">
-            <svg class="newsletter-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
-            <input id="newsletterEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
-            <button class="primary" type="submit">Join</button>
-          </div>
-          <p class="newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></p>
-        </form>
       </div>
+      <button class="primary has-icon footer-cta-button" id="footerCta" type="button"><span class="button-label">Start practising</span><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+    </section>
+    <div class="footer-main">
       <div class="footer-brand">
         <a class="brand" href="./index.html"><img class="brand-wordmark" src="assets/brand/logo-full.webp?v=53fde79767" alt="Exam Crack" width="216" height="72" loading="lazy" decoding="async"></a>
         <p>Build confidence with focused exam practice, timed mocks and interview preparation.</p>
@@ -103,6 +98,19 @@
       </div>
       <div class="footer-column footer-study-links"><h2>Explore</h2><a href="./index.html#catalog">Exam catalogue</a><a href="./index.html#catalog">Preparation</a><a href="./index.html#catalog">Mock test</a><a href="./index.html#catalog">Interview</a></div>
       <div class="footer-column footer-study-links"><h2>Study smarter</h2><a href="./index.html#catalog">Choose your exam</a><a href="./index.html#catalog">Practise by subject</a></div>
+      <div class="footer-column footer-subscribe">
+        <h2>Newsletter</h2>
+        <p>Study tips and practice updates, now and then.</p>
+        <form id="newsletterForm">
+          <label class="newsletter-field-label" for="newsletterEmail">Your email address</label>
+          <div class="newsletter-input-row">
+            <svg class="newsletter-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+            <input id="newsletterEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+            <button class="primary" type="submit">Join</button>
+          </div>
+          <p class="newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
     <div class="footer-bottom">
       <span>© <span id="footerYear"></span> Exam Crack. All rights reserved.</span>

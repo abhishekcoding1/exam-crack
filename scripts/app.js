@@ -2197,6 +2197,13 @@ document.querySelectorAll('.footer-study-links a[href="#catalog"]').forEach(link
     }
   };
 });
+$("footerCta").onclick=()=>{
+  if(!document.body.classList.contains("authenticated")) {
+    openAuthDialog("signup");
+    return;
+  }
+  $("catalog").scrollIntoView({behavior:"smooth"});
+};
 document.querySelector("[data-footer-progress]").onclick=()=>{
   if(!document.body.classList.contains("authenticated")) {
     openAuthDialog("signup");
@@ -2206,7 +2213,7 @@ document.querySelector("[data-footer-progress]").onclick=()=>{
 };
 function setupSectionReveals() {
   const sections=[...document.querySelectorAll(
-    "#landing > section, #home > section, footer > .footer-newsletter, footer > .footer-main, footer > .footer-bottom"
+    "#landing > section, #home > section, footer > .footer-cta, footer > .footer-main, footer > .footer-bottom"
   )];
   sections.forEach(section=>{
     section.classList.add("reveal-section");
