@@ -95,8 +95,9 @@ header{
 }
 header.scrolled{
   border-bottom-color:rgba(44,52,65,.78);
-  background:rgba(13,17,23,.82);
-  backdrop-filter:blur(14px);
+  background:rgba(13,17,23,.92);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
   box-shadow:0 12px 30px rgba(0,0,0,.2);
 }
 .bar,main,footer{max-width:1400px;margin:auto;padding-inline:24px}
@@ -224,7 +225,7 @@ nav button[aria-pressed=true]{
 /* Latest notifications ticker (landing page) */
 .landing-notices{position:sticky;top:77px;z-index:2;display:flex;align-items:center;gap:14px;width:100%;max-width:none;margin:0;padding:8px max(24px,calc((100% - 1400px) / 2 + 24px));border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;transition:background .24s ease,border-color .24s ease,backdrop-filter .24s ease,box-shadow .24s ease}
 /* Once the page scrolls, the strip gets the same solid, blurred backing as the header so content never shows through. */
-header.scrolled~.landing-notices{border-bottom-color:rgba(44,52,65,.78);background:rgba(13,17,23,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+header.scrolled~.landing-notices{border-bottom-color:rgba(44,52,65,.78);background:rgba(13,17,23,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .landing-notices-label{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0;padding:5px 10px;border:1px solid rgba(215,250,121,.4);border-radius:999px;background:rgba(215,250,121,.1);color:var(--lime-ink);font-size:.66rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .landing-notices-label svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .landing-notices-viewport{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
@@ -1435,7 +1436,7 @@ html[data-theme="light"] body{
   background-attachment:fixed;
 }
 html[data-theme="light"] :focus-visible{outline-color:var(--lime-ink)}
-html[data-theme="light"] header.scrolled{border-bottom-color:var(--line);background:rgba(255,255,255,.86);box-shadow:0 8px 24px rgba(20,27,35,.06)}
+html[data-theme="light"] header.scrolled{border-bottom-color:var(--line);background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(20,27,35,.06)}
 html[data-theme="light"] .progress-button small{color:var(--muted)}
 html[data-theme="light"] .progress-ring{background:var(--panel-2);border-color:var(--line)}
 html[data-theme="light"] nav button[aria-pressed=true],
@@ -1820,7 +1821,11 @@ html[data-theme="light"] .tour-screen[data-tour-theme=light]{display:block}
   .bar nav button .ui-icon{width:15px;height:15px}
 }
 @media(max-width:900px){
-  header.scrolled{backdrop-filter:none}
+  /* No blur on the header itself here: it would move the fixed bottom nav. A backing layer carries the blur instead. */
+  header.scrolled{-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent}
+  header.scrolled::before{position:absolute;inset:0;z-index:-1;background:rgba(13,17,23,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);pointer-events:none;content:""}
+  html[data-theme="light"] header.scrolled{background:transparent}
+  html[data-theme="light"] header.scrolled::before{background:rgba(255,255,255,.95)}
   .bar{flex-wrap:nowrap}
   .bar nav{
     position:fixed;
